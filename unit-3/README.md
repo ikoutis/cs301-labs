@@ -75,6 +75,8 @@ two-model teacher, with half the parameters and a measured accuracy tradeoff.
 
 - [Interactive lecture](slides/m26-decision-trees.html)
 - [Student classroom sheet (PDF)](slides/meeting-26-classwork.pdf)
+- [Scikit-learn demonstration: saved run](notebooks/meeting-26-regression-trees.html)
+- [Run the notebook in Colab](https://colab.research.google.com/github/ikoutis/cs301-labs/blob/main/unit-3/notebooks/meeting-26-regression-trees.ipynb)
 
 Build a regression tree, trace its predictions, and combine trees in an
 ensemble. Compare attribute-importance scores across trees, check reliance by
