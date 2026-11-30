@@ -70,3 +70,13 @@ The 40-slide, 80-minute lecture develops regression ensembles, bootstrap
 sampling, classifier disagreement and probability averaging, then distillation
 with cross-entropy and KL. A final experiment shows one student replacing a
 two-model teacher, with half the parameters and a measured accuracy tradeoff.
+
+## Meeting 6 (course meeting 26) · Decision trees and attribute importance
+
+- [Interactive lecture](slides/m26-decision-trees.html)
+- [Student classroom sheet (PDF)](slides/meeting-26-classwork.pdf)
+
+Build a regression tree, trace its predictions, and combine trees in an
+ensemble. Compare attribute-importance scores across trees, check reliance by
+shuffling validation inputs, and evaluate models using fewer attributes.
+The two-page sheet follows work groups A–E in the lecture.
