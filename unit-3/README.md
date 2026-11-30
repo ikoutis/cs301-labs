@@ -74,6 +74,7 @@ two-model teacher, with half the parameters and a measured accuracy tradeoff.
 ## Meeting 6 (course meeting 26) · Decision trees and attribute importance
 
 - [Interactive lecture](slides/m26-decision-trees.html)
+- [Course notes · November 30, 2026](notes/meeting-26.html) · [PDF](notes/meeting-26.pdf)
 - [Student classroom sheet (PDF)](slides/meeting-26-classwork.pdf)
 - [Canvas classwork quiz](https://njit.instructure.com/courses/67357/quizzes/171675)
 - [Scikit-learn demonstration: saved run](notebooks/meeting-26-regression-trees.html)
@@ -81,9 +82,10 @@ two-model teacher, with half the parameters and a measured accuracy tradeoff.
 
 Build a regression tree, trace its predictions, and combine trees in an
 ensemble. Compare attribute-importance scores across trees, check reliance by
-shuffling validation inputs, and evaluate models using fewer attributes.
+shuffling validation inputs, and examine correlated measurements.
 The four-page handout follows work groups A–E in class order, including the
 two-input attribute choice and prediction trace. Print on two US Letter sheets,
 double-sided with long-edge binding.
-The Canvas version offers the same classwork as an ungraded activity with
-grouped response boxes, no timer, and no deadline.
+The Canvas activity preserves the responses from class. Its description marks
+the dropped attribute-elimination prompt as omitted; the revised paper follows
+the current scope. The activity has no timer or deadline.
