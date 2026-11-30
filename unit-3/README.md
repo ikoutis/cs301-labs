@@ -75,6 +75,7 @@ two-model teacher, with half the parameters and a measured accuracy tradeoff.
 
 - [Interactive lecture](slides/m26-decision-trees.html)
 - [Student classroom sheet (PDF)](slides/meeting-26-classwork.pdf)
+- [Canvas classwork quiz](https://njit.instructure.com/courses/67357/quizzes/171675)
 - [Scikit-learn demonstration: saved run](notebooks/meeting-26-regression-trees.html)
 - [Run the notebook in Colab](https://colab.research.google.com/github/ikoutis/cs301-labs/blob/main/unit-3/notebooks/meeting-26-regression-trees.ipynb)
 
@@ -84,3 +85,5 @@ shuffling validation inputs, and evaluate models using fewer attributes.
 The four-page handout follows work groups A–E in class order, including the
 two-input attribute choice and prediction trace. Print on two US Letter sheets,
 double-sided with long-edge binding.
+The Canvas version offers the same classwork as an ungraded activity with
+grouped response boxes, no timer, and no deadline.
