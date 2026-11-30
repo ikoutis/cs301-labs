@@ -3,7 +3,7 @@
 ## Meeting 1 (course meeting 21) · Models, data, and validation
 
 - [Interactive lecture](slides/m21-data-validation.html)
-- [Accessible course notes · November 4, 2026](notes/meeting-21.html) · [PDF](notes/meeting-21.pdf)
+- [Course notes · November 4, 2026](notes/meeting-21.html) · [PDF](notes/meeting-21.pdf)
 - [Optional notebook](notebooks/meeting-21-data-validation.ipynb)
 - [Data and attribution](data/SOURCES.md)
 
@@ -11,8 +11,55 @@ Download the lecture to use it offline. The notebook contains its data and runs 
 
 ## Meeting 2 (course meeting 22) · Neural machines
 
-- [Accessible course notes](notes/meeting-22.html) · [PDF](notes/meeting-22.pdf)
+- [Course notes](notes/meeting-22.html) · [PDF](notes/meeting-22.pdf)
 - [Open the companion notebook in Colab](https://colab.research.google.com/github/ikoutis/cs301-labs/blob/main/unit-3/notebooks/meeting-22-neural-machines.ipynb)
 - [Notebook source and saved outputs](notebooks/meeting-22-neural-machines.ipynb)
 
 The notebook follows the lecture: fit/predict, a tiny forward/backward/update example, downhill search and local minima, batches, sigmoid/ReLU comparisons, random-label memorization, noisy regression and validation checkpoints, and a short PyTorch training/inference loop. All datasets are generated in the notebook. The measured scikit-learn experiments use seed 22; the notebook runs on CPU without external data downloads. The moons test set remains reserved.
+
+## Meeting 3 (course meeting 23) · Memory, similarity, and search
+
+- [Interactive lecture](slides/m23-memory-and-retrieval.html)
+- [Course notes](notes/meeting-23.html) · [PDF](notes/meeting-23.pdf)
+- [Open the companion notebook in Colab](https://colab.research.google.com/github/ikoutis/cs301-labs/blob/main/unit-3/notebooks/meeting-23-memory-and-retrieval.ipynb)
+- [Notebook source and saved outputs](notebooks/meeting-23-memory-and-retrieval.ipynb)
+
+Explore retrieval through audio fingerprints and word embeddings, then use
+k-nearest neighbors for classification and regression. Build a kd-tree one
+partition at a time, step through exact search and pruning, and compare the
+cost of search across dimensions. The notebook includes synthetic audio,
+executed experiments, exercises, and an embedded word-vector subset; its main
+route runs on CPU without external data downloads.
+
+The lecture also lets you compare construction costs, count search work, explore
+when an index repays its build cost, inspect projected word neighbors, and move
+a distant neighbor to see how its prediction weight changes.
+[Original November 16 lecture](slides/m23-memory-and-retrieval-2026-11-16.html)
+remains available for annotations saved on that version.
+
+## Meeting 4 (course meeting 24) · Learning how to use memory
+
+- [Interactive lecture](slides/m24-learning-to-use-memory.html)
+- [Course notes](notes/meeting-24.html) · [PDF](notes/meeting-24.pdf)
+- [One-parameter PyTorch demo (download)](slides/meeting-24-pytorch.zip)
+
+The 30-slide, 80-minute lecture develops attention from queries, keys, and
+values, learns a positive temperature by minimizing prediction error, and
+combines stored examples with learned feature relevance. Three PyTorch slides
+show the scalar parameter, forward calculation, and automatic differentiation.
+
+## Meeting 5 (course meeting 25) · Learning together
+
+- [Interactive lecture](slides/m25-learning-from-others.html)
+- [Course notes · November 23, 2026](notes/meeting-25.html) · [PDF](notes/meeting-25.pdf)
+
+
+## Meeting 6 (course meeting 26) · Decision trees and attribute importance
+
+- [Interactive lecture](slides/m26-decision-trees.html)
+- [Student classroom sheet (PDF)](slides/meeting-26-classwork.pdf)
+
+Build a regression tree, trace its predictions, and combine trees in an
+ensemble. Compare attribute-importance scores across trees, check reliance by
+shuffling validation inputs, and evaluate models using fewer attributes.
+The two-page sheet follows work groups A–E in the lecture.
