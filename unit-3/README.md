@@ -62,6 +62,7 @@ See Canvas for the submission deadline and grading instructions.
 ## Meeting 5 (course meeting 25) · Learning together
 
 - [Interactive lecture](slides/m25-learning-from-others.html)
+- [Course notes · November 23, 2026](notes/meeting-25.html) · [PDF](notes/meeting-25.pdf)
 - [Instructor guide](slides/m25-instructor-guide.html)
 - [Offline lecture and guide](slides/meeting-25-offline.zip)
 
