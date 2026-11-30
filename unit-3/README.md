@@ -81,4 +81,6 @@ two-model teacher, with half the parameters and a measured accuracy tradeoff.
 Build a regression tree, trace its predictions, and combine trees in an
 ensemble. Compare attribute-importance scores across trees, check reliance by
 shuffling validation inputs, and evaluate models using fewer attributes.
-The two-page sheet follows work groups A–E in the lecture.
+The four-page handout follows work groups A–E in class order, including the
+two-input attribute choice and prediction trace. Print on two US Letter sheets,
+double-sided with long-edge binding.
