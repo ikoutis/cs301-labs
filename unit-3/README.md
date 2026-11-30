@@ -48,11 +48,28 @@ values, learns a positive temperature by minimizing prediction error, and
 combines stored examples with learned feature relevance. Three PyTorch slides
 show the scalar parameter, forward calculation, and automatic differentiation.
 
+## Assignment 1 · Train, validate, test
+
+- [Open the assignment in Colab](https://colab.research.google.com/github/ikoutis/cs301-labs/blob/main/unit-3/assignments/train-validate-test.ipynb)
+- [Read the assignment](assignments/train-validate-test.html)
+- [Download the notebook](assignments/train-validate-test.ipynb)
+
+Choose digits, wine, or breast cancer data; train scikit-learn MLP classifiers;
+compare hyperparameters on validation data; repeat the strongest candidates
+across initialization seeds; then freeze a choice and evaluate the test set.
+See Canvas for the submission deadline and grading instructions.
+
 ## Meeting 5 (course meeting 25) · Learning together
 
 - [Interactive lecture](slides/m25-learning-from-others.html)
 - [Course notes · November 23, 2026](notes/meeting-25.html) · [PDF](notes/meeting-25.pdf)
+- [Instructor guide](slides/m25-instructor-guide.html)
+- [Offline lecture and guide](slides/meeting-25-offline.zip)
 
+The 40-slide, 80-minute lecture develops regression ensembles, bootstrap
+sampling, classifier disagreement and probability averaging, then distillation
+with cross-entropy and KL. A final experiment shows one student replacing a
+two-model teacher, with half the parameters and a measured accuracy tradeoff.
 
 ## Meeting 6 (course meeting 26) · Decision trees and attribute importance
 
