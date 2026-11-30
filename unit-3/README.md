@@ -77,6 +77,7 @@ two-model teacher, with half the parameters and a measured accuracy tradeoff.
 - [Course notes · November 30, 2026](notes/meeting-26.html) · [PDF](notes/meeting-26.pdf)
 - [Student classroom sheet (PDF)](slides/meeting-26-classwork.pdf)
 - [Canvas classwork quiz](https://njit.instructure.com/courses/67357/quizzes/171675)
+- [Review Quiz 26](https://njit.instructure.com/courses/67357/quizzes/171663)
 - [Scikit-learn demonstration: saved run](notebooks/meeting-26-regression-trees.html)
 - [Run the notebook in Colab](https://colab.research.google.com/github/ikoutis/cs301-labs/blob/main/unit-3/notebooks/meeting-26-regression-trees.ipynb)
 
@@ -89,3 +90,8 @@ double-sided with long-edge binding.
 The Canvas activity preserves the responses from class. Its description marks
 the dropped attribute-elimination prompt as omitted; the revised paper follows
 the current scope. The activity has no timer or deadline.
+
+The review quiz covers the recorded regression-tree and ensemble discussion,
+including error before and after a split, credited reduction, why averaged
+normalized importances sum to one, and the interpretation of permutation
+scores. It is due December 6, 2026, at 11:59 p.m. Eastern.
