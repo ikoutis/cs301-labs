@@ -11,6 +11,8 @@ Download the lecture to use it offline. The notebook contains its data and runs 
 
 ## Meeting 2 (course meeting 22) · Neural machines
 
+- [Interactive lecture](slides/m22-neural-machines.html) · [Slides PDF](slides/m22-neural-machines.pdf)
+- [Instructor talking points](slides/m22-instructor-guide.html) · [PDF](slides/m22-instructor-guide.pdf)
 - [Course notes](notes/meeting-22.html) · [PDF](notes/meeting-22.pdf)
 - [Open the companion notebook in Colab](https://colab.research.google.com/github/ikoutis/cs301-labs/blob/main/unit-3/notebooks/meeting-22-neural-machines.ipynb)
 - [Notebook source and saved outputs](notebooks/meeting-22-neural-machines.ipynb)
