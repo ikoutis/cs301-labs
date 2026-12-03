@@ -955,4 +955,74 @@ function createTextTools(){
  if(loadedWarning)status('Use backup',true);else status(Object.keys(ink).length?(TEXT_ENABLED?'Notes restored':'Ink restored'):'Ready');
 })();
 
-</script></body></html>
+</script><!-- CS301_ANNOTATION_TOOLBAR_START -->
+<style>
+/* The Meeting 27 toolbar is the course default. Scope every rule to annotation UI. */
+#ink-tools.cs301-toolbar{display:flex;flex-direction:row;align-items:center;gap:5px;width:auto;height:56px;padding:6px 8px;border:1px solid #c3ccda;border-radius:9px;background:#f4f7fb;box-shadow:0 3px 12px #17243912;color:#172439;font:16px Georgia,'Times New Roman',serif;z-index:50}
+#ink-tools.cs301-toolbar:not(.legacy-ink-tools){left:54px;top:auto;bottom:18px;transform:none}
+#ink-tools.cs301-toolbar button{box-sizing:border-box;flex:0 0 40px;width:40px;height:40px;min-width:0;display:grid;place-items:center;margin:0;padding:7px;border:1px solid transparent;border-radius:6px;background:transparent;color:#172439;font:22px/1 Georgia,serif;cursor:pointer}
+#ink-tools.cs301-toolbar button:hover{background:#e3eaf4}
+#ink-tools.cs301-toolbar button[aria-pressed=true]{background:#d9e9ff;border-color:#1b65b4;color:#154e8c}
+#ink-tools.cs301-toolbar button:disabled{opacity:.3;cursor:default}
+#ink-tools.cs301-toolbar button:focus-visible,#ink-tools.cs301-toolbar select:focus-visible{outline:3px solid #1b65b4;outline-offset:2px}
+#ink-tools.cs301-toolbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#ink-tools.cs301-toolbar hr{flex:0 0 1px;width:1px;height:30px;margin:0 4px;border:0;border-left:1px solid #c3ccda}
+#ink-tools.cs301-toolbar .cs301-native-tool,#ink-tools.cs301-toolbar .cs301-native-palette,#ink-tools.cs301-toolbar #ink-color{display:none!important}
+#ink-tools.cs301-toolbar .cs301-swatches,#ink-tools.cs301-toolbar .ink-swatches{display:flex;align-items:center;gap:3px}
+#ink-tools.cs301-toolbar .cs301-swatches button,#ink-tools.cs301-toolbar .ink-swatches button{flex:0 0 32px;width:32px;min-width:32px;padding:5px}
+#ink-tools.cs301-toolbar .cs301-swatch span,#ink-tools.cs301-toolbar .ink-swatch span{display:block;width:21px;height:21px;border:1px solid #fff;border-radius:50%;box-sizing:border-box}
+#ink-tools.cs301-toolbar [data-cs301-tool=highlight] span,#ink-tools.cs301-toolbar [data-ink-tool=highlight] span{border-radius:2px}
+#ink-tools.cs301-toolbar .cs301-swatch[aria-pressed=true],#ink-tools.cs301-toolbar .ink-swatch[aria-pressed=true]{outline:2px solid #1b65b4;outline-offset:-1px}
+#ink-tools.cs301-toolbar #ink-width{box-sizing:border-box;flex:0 0 88px;width:88px;height:36px;max-width:88px;margin:0;padding:4px 6px;border:1px solid #b5c0cf;border-radius:5px;background:#fff;color:#172439;font:16px Georgia,serif}
+#ink-tools.cs301-toolbar .ink-width-label{font-size:13px;color:#526078;margin:0 2px 0 8px}
+#ink-tools.cs301-toolbar #ink-save-status{flex:0 0 82px;width:82px;min-height:0;padding:0 4px;font-size:12px;line-height:1.3;overflow-wrap:normal}
+.section-break #ink-tools.cs301-toolbar{display:none}
+@media print{#ink-tools.cs301-toolbar{display:none!important}}
+
+</style>
+<script>
+/* Shared CS 301 annotation controls. Existing engines keep their saved data and drawing logic. */
+(()=>{
+ 'use strict';
+ const install=()=>{
+  const bar=document.getElementById('ink-tools');
+  if(!bar||bar.dataset.cs301Toolbar==='1')return;
+  bar.dataset.cs301Toolbar='1';bar.classList.add('cs301-toolbar');
+  if(bar.querySelector('[data-ink-tool="pen"]')&&bar.querySelectorAll('[data-ink-tool="highlight"]').length===3)return;
+  const input=bar.querySelector('#ink-color'),pen=bar.querySelector('#ink-pen'),marker=bar.querySelector('#ink-highlight');
+  if(!input||!pen||!marker)return;
+  pen.classList.add('cs301-native-tool');marker.classList.add('cs301-native-tool');
+  bar.querySelectorAll('[data-palette]').forEach(group=>group.classList.add('cs301-native-palette'));
+  const colors=[['pen','Pens',[['Blue','#1565c0'],['Red','#c62828'],['Black','#111111']]],['highlight','Markers',[['Yellow','#fdd835'],['Orange','#fb8c00'],['Green','#43a047']]]];
+  const controls=[];
+  for(const [tool,label,choices] of colors){
+   const group=document.createElement('div');group.className='cs301-swatches';group.dataset.cs301Palette=tool==='pen'?'ink':'highlight';group.setAttribute('role','group');group.setAttribute('aria-label',label);
+   for(const [name,color] of choices){
+    const button=document.createElement('button');button.type='button';button.className='cs301-swatch';button.dataset.cs301Tool=tool;button.dataset.inkColor=color;
+    button.title=button.ariaLabel=name+' '+(tool==='pen'?'pen':'marker');button.setAttribute('aria-pressed','false');
+    const chip=document.createElement('span');chip.style.background=color;button.append(chip);
+    button.addEventListener('click',()=>{(tool==='pen'?pen:marker).click();input.value=color;input.dispatchEvent(new Event('input',{bubbles:true}));sync();button.blur();});
+    group.append(button);controls.push(button);
+   }
+   input.before(group);
+  }
+  const width=bar.querySelector('#ink-width');
+  if(width){
+   if(!bar.querySelector('label[for="ink-width"]')){const label=document.createElement('label');label.className='ink-width-label';label.htmlFor='ink-width';label.textContent='Width';width.before(label);}
+   for(const option of width.options)option.textContent=({'3':'Thin','5':'Medium','8':'Thick'})[option.value]||option.textContent;
+  }
+  function sync(){
+   const tool=pen.getAttribute('aria-pressed')==='true'?'pen':marker.getAttribute('aria-pressed')==='true'?'highlight':null;
+   for(const button of controls){const value=String(button.dataset.cs301Tool===tool&&button.dataset.inkColor===input.value);if(button.getAttribute('aria-pressed')!==value)button.setAttribute('aria-pressed',value);}
+  }
+  new MutationObserver(sync).observe(bar,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});
+  bar.addEventListener('input',sync);bar.addEventListener('change',sync);sync();
+  const help=document.getElementById('ink-menu');
+  if(help)for(const p of help.querySelectorAll('p')){if(p.innerHTML.includes('Choose <b>Pen</b> or <b>Highlighter</b>'))p.innerHTML=p.innerHTML.replace('Choose <b>Pen</b> or <b>Highlighter</b>','Choose a <b>circle for a pen</b> or a <b>square for a marker</b>');}
+ };
+ window.CS301Toolbar={install};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
+})();
+
+</script>
+<!-- CS301_ANNOTATION_TOOLBAR_END --></body></html>
