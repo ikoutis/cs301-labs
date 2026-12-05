@@ -380,6 +380,7 @@ validation_accuracy = (predictions == y_valid).mean()</pre><p>During inference t
 <figure role="group" class="demo kd-note"><div id="kd-search"></div><figcaption>Step through descent, candidate updates, backtracking, and pruning. The printed snapshot completes the search with k = 1. Change the query or k while keeping the stored tree. Rings identify current candidates; crossed-out tree nodes identify pruned regions. The slots below the tree show each retained point and distance. A separate, large search-radius readout names the farthest retained point or the number of empty slots. The radius stays infinite until all k slots are filled, then equals the farthest retained distance.</figcaption><p class="chart-description" id="kd-search-description"></p></figure>
 
 <h2 class="act" id="cost"><span class="num">8.</span> What does a query actually cost?</h2>
+<p>A full scan computes distances in stored order, A through P in this example, retaining the closest checked points as it goes. The tree uses its partitions to choose a different order. Their provisional candidates can therefore differ during the search. Only after each method finishes can we compare their exact final answers. A scan step computes one point distance; a tree event may instead follow a split or test a region bound. These steps do not represent equal amounts of work or elapsed time.</p>
 <p>For the boundary-crossing example with <var>k</var> = 1, the tree checks four point distances, to D, G, I, and J, rather than all sixteen. It also computes eleven region bounds, traverses nodes, compares values, and updates candidates. To interpret that saving, we must include those other operations and the work inside each distance calculation. In <var>d</var> dimensions, both a dense point distance and a full rectangular-region bound require <code>Θ(d)</code> coordinate work.</p>
 <p>Let <var>m</var> be the number of points whose distances are computed and <var>V</var> the number of regions whose bounds are tested. With a max-heap, the farthest retained candidate is available at the heap's root, and a candidate update takes <code>O(log k)</code> work for <var>k</var> at least two. Sorting the final answers, if requested, adds <code>O(k log k)</code>.</p>
 <div class="math-pair"><div class="math-access" data-spoken="With full rectangular bounds and a max-heap, a useful bound is O of d times V plus d times m plus m log k plus k log k: region bounds, point distances, candidate updates, and sorting the returned neighbors. The heap update cost is constant when k is one."><math tabindex="0" aria-label="With full rectangular bounds and a max-heap, a useful bound is O of d times V plus d times m plus m log k plus k log k: region bounds, point distances, candidate updates, and sorting the returned neighbors. The heap update cost is constant when k is one." xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>d</mi><mi>V</mi><mo>&#x0002B;</mo><mi>d</mi><mi>m</mi><mo>&#x0002B;</mo><mi>m</mi><mi>log</mi><mi>k</mi><mo>&#x0002B;</mo><mi>k</mi><mi>log</mi><mi>k</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math></div><p class="math-words"><strong>In words:</strong> With full rectangular bounds and a max-heap, a useful bound is O of d times V plus d times m plus m log k plus k log k: region bounds, point distances, candidate updates, and sorting the returned neighbors. The heap update cost is constant when k is one.</p></div>
@@ -764,18 +765,20 @@ const PROJECTION={"catalog_n":124,"vocabulary_n":125,"d":300,"k":5,"queries":["p
  const D=(x,y,r,c,extra='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${extra}/>`;
  const S=(s,label)=>`<svg class="explore-svg" viewBox="0 0 1440 390" role="img" aria-label="${E(label)}">${s}</svg>`;
  const pick=(key,choices,value,label)=>`<label>${E(label)} <select data-x-setting="${key}" aria-label="${E(label)}">${choices.map(v=>{const [a,b]=Array.isArray(v)?v:[v,v];return `<option value="${E(a)}" ${String(a)===String(value)?'selected':''}>${E(b)}</option>`;}).join('')}</select></label>`;
- const button=(text,action,disabled=false)=>`<button type="button" data-x-action="${action}" ${['level','traceNext','mapQuery','prepNext','memoryNext'].includes(action)?'data-reveal="true"':''} ${disabled?'disabled':''}>${E(text)}</button>`;
+ const button=(text,action,disabled=false)=>`<button type="button" data-x-action="${action}" ${['level','scanNext','traceNext','mapQuery','prepNext','memoryNext'].includes(action)?'data-reveal="true"':''} ${disabled?'disabled':''}>${E(text)}</button>`;
  const range=(key,value,min,max,step,label)=>`<label>${E(label)} <input type="range" data-x-setting="${key}" aria-label="${E(label)}" value="${value}" min="${min}" max="${max}" step="${step}"></label>`;
  const symbols='<div class="cost-symbols"><span><b>n</b> stored points</span><span><b>d</b> coordinates</span><span><b>k</b> neighbors</span><span><b>Q</b> queries</span></div>';
  const wrap=(drawing,controls,claim,detail='')=>`<div class="explore">${symbols}<div data-diagram-scroll tabindex="0" role="region" aria-label="Search experiment diagram">${drawing}</div><div class="controls">${controls}</div><div class="cost-claim" role="status">${claim}</div>${detail?`<div class="cost-detail">${detail}</div>`:''}</div>`;
  const presets=[[5.95,4.3],[1.1,1.1],[5.5,5],[-1,-1]];
  function query(q){return [q.cx??presets[q.place??0][0],q.cy??presets[q.place??0][1]];}
  function flatten(tree){return [tree,...(tree.left?[...flatten(tree.left),...flatten(tree.right)]:[])];}
- function plot(points,query,checked,best,offset=0,width=490,tree=KD23.TREE){
+ function plot(points,query,checked,best,offset=0,width=490,tree=KD23.TREE,active=null){
    const scale=28,left=offset+(width-11*scale)/2,X=x=>left+x*scale,Y=y=>345-y*scale;
    let out=R(left,65,11*scale,280,'#fafbfd','#dce3eb');
-   for(const node of flatten(tree).filter(n=>n.left)){const b=node.box;out+=node.axis===0?L(X(node.cut),Y(b[2]),X(node.cut),Y(b[3]),'#dbe2eb',1.5):L(X(b[0]),Y(node.cut),X(b[1]),Y(node.cut),'#dbe2eb',1.5);}
+   for(const node of (tree?flatten(tree):[]).filter(n=>n.left)){const b=node.box;out+=node.axis===0?L(X(node.cut),Y(b[2]),X(node.cut),Y(b[3]),'#dbe2eb',1.5):L(X(b[0]),Y(node.cut),X(b[1]),Y(node.cut),'#dbe2eb',1.5);}
+   const current=points.find(p=>p.id===active);if(current)out+=L(X(query[0]),Y(query[1]),X(current.x),Y(current.y),P.gold,3,'data-compare-distance-line="true"');
    points.forEach(p=>{const hit=best.includes(p.id),seen=checked.includes(p.id);out+=D(X(p.x),Y(p.y),hit?9:6,hit?P.green:seen?P.blue:P.gray)+T(X(p.x)+11,Y(p.y)-8,p.id,18,hit?P.green:P.muted);});
+   if(current)out+=D(X(current.x),Y(current.y),13,'none',`stroke="${P.gold}" stroke-width="3"`);
    out+=D(X(query[0]),Y(query[1]),7,P.red)+T(X(query[0])+10,Y(query[1])+23,'q',23,P.red);
    return out;
  }
@@ -798,12 +801,40 @@ const PROJECTION={"catalog_n":124,"vocabulary_n":125,"d":300,"k":5,"queries":["p
    out+=L(1210,70,1210,314,P.gold,4)+T(1235,147,'log₂ n',31,P.gold)+T(1235,184,'levels',24,P.gold)+T(30,380,`n = ${n}  ·  ${levels} levels to singleton leaves; first four shown`,23,P.muted);
    return wrap(S(out,'Points are halved across balanced levels, while their counts still sum to n per level.'),pick('buildN',[32,64,128],n,'Points n')+button('Reveal next level','level',shown===3)+pick('method',[[0,'Median selection'],[1,'Repeated sorting']],q.method||0,'Construction'),sort?'Repeated sorting: <strong>O(n log² n)</strong> partition work':'O(n) per level × O(log n) levels = <strong>O(n log n)</strong>', 'Cyclic split axis; point references; linear-time median selection. Read/store coordinates: Θ(nd).');
  }
+ // The two procedures have independent cursors. A diagram event is not a timing unit.
+ function comparison(q){
+   const p=query(q),k=Number(q.searchK||1),events=KD23.trace(KD23.TREE,p,k);
+   const frame=Math.max(0,Math.min(Math.floor(Number(q.frame)||0),events.length-1));
+   const count=Math.max(0,Math.min(Math.floor(Number(q.scanStep)||0),KD23.DATA.points.length));
+   const checked=KD23.DATA.points.slice(0,count),best=KD23.brute(checked,p,k);
+   return {p,k,frame,maxFrame:events.length-1,tree:events[frame],scan:{tested:count,checked:checked.map(v=>v.id),best,boundTests:0,last:checked.at(-1)},complete:count===KD23.DATA.points.length&&frame===events.length-1};
+ }
+ function comparisonEvent(event,p){
+   const n=flatten(KD23.TREE).find(n=>n.id===event.node);
+   if(event.kind==='start')return 'No points or regions checked yet';
+   if(event.kind==='split')return `${n.axis?'y':'x'} = ${n.cut}: follow ${p[n.axis]<=n.cut?'left':'right'}`;
+   if(event.kind==='leaf')return `Leaf ${n.points.map(v=>v.id).join(', ')}: check stored order`;
+   if(event.kind==='point')return `Check ${event.point}: distance ${F(event.distance,3)}`;
+   if(event.kind==='backtrack')return `Other region: bound ${F(event.lowerBound,3)}`;
+   if(event.kind==='prune')return `Skip region: bound ${F(event.lowerBound,3)}`;
+   return 'Finished: exact neighbors';
+ }
  function compare(q){
-   const p=query(q),k=Number(q.searchK||1),trace=KD23.trace(KD23.TREE,p,k),end=trace.at(-1),t=Math.min(q.frame??trace.length-1,trace.length-1),now=trace[t];
-   let out=T(30,36,'Full scan',29,P.blue)+T(515,36,'Exact kd-tree',29,P.green)+T(1050,36,'Count the work',29);
-   out+=plot(KD23.DATA.points,p,KD23.DATA.points.map(p=>p.id),end.best.map(p=>p.id),0,475)+plot(KD23.DATA.points,p,now.checked,now.best.map(p=>p.id),485,475);
-   out+=T(1045,95,'POINT DISTANCES',18,P.muted)+T(1045,142,`16  →  ${now.tested}`,48,P.green)+T(1045,205,'REGION BOUNDS',18,P.muted)+T(1045,248,`0  →  ${now.boundTests}`,42,P.gold)+T(1045,310,t===trace.length-1?'Same neighbors:':'Candidates so far:',23)+T(1045,350,now.best.map(p=>p.id).join(', ')||'none',34,P.green);
-   return wrap(S(out,'The same query and stored points searched exhaustively and through a kd-tree.'),pick('place',[[0,'Across the split'],[1,'Near a corner'],[2,'Center']],q.place||0,'Query')+pick('searchK',[1,3,5],k,'Neighbors k')+button('Start trace','traceStart')+button('Next event','traceNext',t===trace.length-1)+button('Finish','traceEnd'),`Each d-coordinate distance costs <strong>Θ(d)</strong>. Full-scan distance work: <strong>Θ(nd)</strong>.`, 'Green: current neighbors · blue: other checked points · gray: unchecked · red: query. Bounds and candidate maintenance also cost work.');
+   const c=comparison(q),{p,k,scan,tree:now}=c,scanDone=scan.tested===KD23.DATA.points.length,treeDone=c.frame===c.maxFrame;
+   const scanIDs=scan.best.map(v=>v.id),treeIDs=now.best.map(v=>v.id);
+   const scanMessage=scanDone?'All 16 distances computed':scan.last?`Check ${scan.last.id}: distance ${F(Math.hypot(scan.last.x-p[0],scan.last.y-p[1]),3)}`:'No point distances computed yet';
+   const treeMessage=comparisonEvent(now,p);
+   let out=T(30,36,'Full scan',29,P.blue)+T(515,36,'Exact kd-tree',29,P.green)+T(1045,36,'Work so far',29);
+   out+=`<g data-compare-panel="scan" data-tested="${scan.tested}">`+plot(KD23.DATA.points,p,scan.checked,scanIDs,0,475,null,scanDone?null:scan.last?.id)+T(30,380,scanMessage,21,P.ink)+'</g>';
+   out+=`<g data-compare-panel="tree" data-tested="${now.tested}" data-bounds="${now.boundTests}">`+plot(KD23.DATA.points,p,now.checked,treeIDs,485,475,KD23.TREE,now.point)+T(515,380,treeMessage,21,P.ink)+'</g>';
+   out+=T(1240,88,'Scan',22,P.blue,'middle')+T(1365,88,'Tree',22,P.green,'middle');
+   out+=T(1045,132,'Point distances',20)+T(1240,139,String(scan.tested),36,P.blue,'middle')+T(1365,139,String(now.tested),36,P.green,'middle');
+   out+=T(1045,198,'Region bounds',20)+T(1240,205,'0',32,P.blue,'middle')+T(1365,205,String(now.boundTests),32,P.green,'middle');
+   out+=T(1045,264,'Closest checked points',23)+T(1045,302,'Scan: '+(scanIDs.join(', ')||'none yet'),23,P.blue)+T(1045,338,'Tree: '+(treeIDs.join(', ')||'none yet'),23,P.green)+T(1045,380,c.complete?'Same final neighbors':'Finish each method to compare',20,P.muted);
+   const controls=`<div class="compare-step-controls"><div>${button('Next scan point','scanNext',scanDone)}</div><div>${button('Next tree event','traceNext',treeDone)}</div><div>${button('Reset both','traceStart')}${button('Finish both','traceEnd',c.complete)}</div></div>`;
+   const settings='<div class="compare-settings">'+pick('place',[[0,'Across the split'],[1,'Near a corner'],[2,'Center']],q.place||0,'Query')+pick('searchK',[1,3,5],k,'Neighbors k')+'<span>n = 16 points · d = 2 coordinates</span></div>';
+   const summary=`Full scan: ${scan.tested} point distances, zero region bounds; closest checked: ${scanIDs.join(', ')||'none yet'}. ${scanMessage}. Tree: ${now.tested} point distances, ${now.boundTests} region bounds; closest checked: ${treeIDs.join(', ')||'none yet'}. ${now.message}`;
+   return wrap(S(out,summary),controls,`<span class="sr-only">${E(summary)} </span>Each distance costs <strong>Θ(d)</strong>. The full scan checks all n points: <strong>Θ(nd)</strong>.`,'Green: retained · blue: other checked · gray: unchecked · line/ring: current distance. Independent steps compare procedures, not elapsed time.').replace(symbols,settings).replace('<div class="explore">','<div class="explore compare-experiment">');
  }
  function height(q){
    const circle=Number(q.cloud||0)===1,points=circle?KD23.DATA.points.map((p,i)=>({id:p.id,x:5.5+4*Math.cos(i*2*Math.PI/16),y:5+4*Math.sin(i*2*Math.PI/16)})):KD23.DATA.points;
@@ -937,6 +968,7 @@ const PROJECTION={"catalog_n":124,"vocabulary_n":125,"d":300,"k":5,"queries":["p
        q[key]=key==='projectWord'?el.value:Number(el.value);
        if(key==='place'){delete q.cx;delete q.cy;delete q.frame;}
        if(key==='searchK')delete q.frame;
+       if(slide.experiment==='compare'&&['place','searchK'].includes(key)){q.frame=0;q.scanStep=0;}
        if(key==='cloud')q.place=1;
        if(el.type==='range'){
          // Update the drawing without replacing the native thumb during a drag.
@@ -951,13 +983,14 @@ const PROJECTION={"catalog_n":124,"vocabulary_n":125,"d":300,"k":5,"queries":["p
    container.querySelectorAll('[data-x-action]').forEach(el=>el.addEventListener('click',()=>{
      if(typeof stopPlayback==='function')stopPlayback();const a=el.dataset.xAction;
      if(a==='level')q.level=Math.min((q.level||0)+1,3);
-     if(a==='traceStart')q.frame=0;
-     if(a==='traceNext')q.frame=(q.frame??KD23.trace(KD23.TREE,query(q),Number(q.searchK||1)).length-1)+1;
-     if(a==='traceEnd')delete q.frame;
+     if(a==='traceStart'){q.frame=0;q.scanStep=0;}
+     if(a==='scanNext')q.scanStep=Math.min((q.scanStep||0)+1,KD23.DATA.points.length);
+     if(a==='traceNext')q.frame=Math.min((q.frame||0)+1,comparison(q).maxFrame);
+     if(a==='traceEnd'){q.frame=comparison(q).maxFrame;q.scanStep=KD23.DATA.points.length;}
      if(a==='mapQuery')q.mapStep=q.mapStep?0:1;
      if(a==='prepNext')q.prepStep=((q.prepStep||0)+1)%5;
      if(a==='memoryNext')q.memoryStage=((q.memoryStage||0)+1)%4;
-     redraw();container.querySelector(`[data-x-action="${a}"]`)?.focus({preventScroll:true});
+     redraw();const next=container.querySelector(`[data-x-action="${a}"]`);if(next&&!next.disabled)next.focus({preventScroll:true});else if(slide.experiment==='compare')container.querySelector('[data-x-action="traceStart"]')?.focus({preventScroll:true});
    }));
    const handle=container.querySelector('[data-far-point]');
    if(handle)handle.addEventListener('pointerdown',e=>{
@@ -967,7 +1000,7 @@ const PROJECTION={"catalog_n":124,"vocabulary_n":125,"d":300,"k":5,"queries":["p
      window.addEventListener('pointermove',move);window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);
    });
  }
- host.Explore23={render,bind,budgetSearch,validationStats,weights,query,renderers};
+ host.Explore23={render,bind,budgetSearch,validationStats,weights,query,renderers,comparison};
  if(typeof module!=='undefined'&&module.exports)module.exports=host.Explore23;
 })(typeof window==='undefined'?globalThis:window);
 
