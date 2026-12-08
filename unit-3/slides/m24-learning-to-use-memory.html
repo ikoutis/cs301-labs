@@ -818,7 +818,7 @@ function pytorch(s,q){
  }
  aside+='</div>';
  const controls=phases.length?button('Previous step','torchBack',q.step===0?'disabled':'')+button('Next step','torchNext',`${q.step>=phases.length-1?'disabled':''} data-reveal="true"`)+button('Reset walkthrough','reset'):'';
- return `<div class="torch-layout ${phases.length?'torch-walkthrough':''}">${code}${aside}</div><div class="controls">${controls}<a class="torch-download" href="meeting-24-pytorch.zip" download>Download runnable example</a></div><div class="m24-detail">${esc(s.codeCaption||'One learned scalar; the stored examples remain fixed.')}</div>`;
+ return `<div class="torch-layout ${phases.length?'torch-walkthrough':''}">${code}${aside}</div><div class="controls">${controls}<a class="torch-download" href="https://github.com/ikoutis/cs301-labs/blob/main/unit-3/notebooks/meeting-24-pytorch-temperature.ipynb" target="_blank" rel="noopener" aria-label="Open the PyTorch notebook in a new tab">Open PyTorch notebook</a></div><div class="m24-detail">${esc(s.codeCaption||'One learned scalar; the stored examples remain fixed.')}</div>`;
 }
 
 function comparison(){return validationComparison();}
