@@ -1,21 +1,21 @@
 # Unit III · Learning algorithms
 
-| Meeting | HTML Notes | Demos | HTML Slides |
+| Meeting | Course Notes | Colab | HTML Slides |
 | --- | --- | --- | --- |
-| 1. Models, data, and validation | [Notes](https://ikoutis.github.io/cs301-labs/unit-3/notes/meeting-21.html) | [Colab Demo](notebooks/meeting-21-data-validation.ipynb) | [Slides](https://ikoutis.github.io/cs301-labs/unit-3/slides/m21-data-validation.html) |
-| 2. Neural machines | [Notes](https://ikoutis.github.io/cs301-labs/unit-3/notes/meeting-22.html) | [Colab Demo](notebooks/meeting-22-neural-machines.ipynb) | [Slides](https://ikoutis.github.io/cs301-labs/unit-3/slides/m22-neural-machines.html) |
-| 3. Memory, similarity, and search | [Notes](https://ikoutis.github.io/cs301-labs/unit-3/notes/meeting-23.html) | [Colab Demo](notebooks/meeting-23-memory-and-retrieval.ipynb) · [Word retrieval and random projection (Colab)](notebooks/meeting-23-word-retrieval-and-projection.ipynb) | [Slides](https://ikoutis.github.io/cs301-labs/unit-3/slides/m23-memory-and-retrieval.html) |
-| 4. Attention, Fixed and Learned | [Notes](https://ikoutis.github.io/cs301-labs/unit-3/notes/meeting-24.html) | [Colab Demo](notebooks/meeting-24-attention.ipynb) · [One attention temperature in PyTorch (Colab)](notebooks/meeting-24-pytorch-temperature.ipynb) | [Slides](https://ikoutis.github.io/cs301-labs/unit-3/slides/m24-learning-to-use-memory.html) |
-| 5. Learning together | [Notes](https://ikoutis.github.io/cs301-labs/unit-3/notes/meeting-25.html) | [Colab Demo](notebooks/meeting-25-learning-together.ipynb) | [Slides](https://ikoutis.github.io/cs301-labs/unit-3/slides/m25-learning-from-others.html) |
-| 6. Decision trees and attribute importance | [Notes](https://ikoutis.github.io/cs301-labs/unit-3/notes/meeting-26.html) | [Colab Demo](notebooks/meeting-26-regression-trees.ipynb) · [Regression trees (saved HTML run)](https://ikoutis.github.io/cs301-labs/unit-3/notebooks/meeting-26-regression-trees.html) | [Slides](https://ikoutis.github.io/cs301-labs/unit-3/slides/m26-decision-trees.html) |
-| 7. Learning without teachers | [Notes](https://ikoutis.github.io/cs301-labs/unit-3/notes/meeting-27.html) | [Colab Demo](notebooks/meeting-27-learning-without-teachers.ipynb) · [Three-bit autoencoder (Colab)](slides/meeting-27-demo/autoencoder-colab.ipynb) | [Slides](https://ikoutis.github.io/cs301-labs/unit-3/slides/m27-learning-without-teachers.html) |
+| 1. Models, data, and validation | [HTML](https://ikoutis.github.io/cs301-labs/unit-3/notes/meeting-21.html) · [PDF](https://ikoutis.github.io/cs301-labs/unit-3/notes/meeting-21.pdf) | [Data and validation (Colab)](notebooks/meeting-21-data-validation.ipynb) | [Slides](https://ikoutis.github.io/cs301-labs/unit-3/slides/m21-data-validation.html) |
+| 2. Neural machines | [HTML](https://ikoutis.github.io/cs301-labs/unit-3/notes/meeting-22.html) · [PDF](https://ikoutis.github.io/cs301-labs/unit-3/notes/meeting-22.pdf) | [Neural machines (Colab)](notebooks/meeting-22-neural-machines.ipynb) | [Slides](https://ikoutis.github.io/cs301-labs/unit-3/slides/m22-neural-machines.html) |
+| 3. Memory, similarity, and search | [HTML](https://ikoutis.github.io/cs301-labs/unit-3/notes/meeting-23.html) · [PDF](https://ikoutis.github.io/cs301-labs/unit-3/notes/meeting-23.pdf) | [Memory, similarity, and search (Colab)](notebooks/meeting-23-memory-and-retrieval.ipynb) | [Slides](https://ikoutis.github.io/cs301-labs/unit-3/slides/m23-memory-and-retrieval.html) |
+| 4. Attention, Fixed and Learned | [HTML](https://ikoutis.github.io/cs301-labs/unit-3/notes/meeting-24.html) · [PDF](https://ikoutis.github.io/cs301-labs/unit-3/notes/meeting-24.pdf) | [Attention, Fixed and Learned (Colab)](notebooks/meeting-24-attention.ipynb) | [Slides](https://ikoutis.github.io/cs301-labs/unit-3/slides/m24-learning-to-use-memory.html) |
+| 5. Learning together | [HTML](https://ikoutis.github.io/cs301-labs/unit-3/notes/meeting-25.html) · [PDF](https://ikoutis.github.io/cs301-labs/unit-3/notes/meeting-25.pdf) | [Learning together (Colab)](notebooks/meeting-25-learning-together.ipynb) | [Slides](https://ikoutis.github.io/cs301-labs/unit-3/slides/m25-learning-from-others.html) |
+| 6. Decision trees and attribute importance | [HTML](https://ikoutis.github.io/cs301-labs/unit-3/notes/meeting-26.html) · [PDF](https://ikoutis.github.io/cs301-labs/unit-3/notes/meeting-26.pdf) | [Regression trees with scikit-learn (Colab)](notebooks/meeting-26-regression-trees.ipynb) | [Slides](https://ikoutis.github.io/cs301-labs/unit-3/slides/m26-decision-trees.html) |
+| 7. Learning without teachers | [HTML](https://ikoutis.github.io/cs301-labs/unit-3/notes/meeting-27.html) · [PDF](https://ikoutis.github.io/cs301-labs/unit-3/notes/meeting-27.pdf) | [Learning without teachers (Colab)](notebooks/meeting-27-learning-without-teachers.ipynb) | [Slides](https://ikoutis.github.io/cs301-labs/unit-3/slides/m27-learning-without-teachers.html) |
 
 Open a notebook and select **Open in Colab** to run it. Each review quiz is in its meeting module on Canvas.
 
 ## Meeting 1 (course meeting 21) · Models, data, and validation
 
 - [Interactive lecture](slides/m21-data-validation.html)
-- [Course notes · November 4, 2026](notes/meeting-21.html) · [PDF](notes/meeting-21.pdf)
+- [Course Notes · November 4, 2026](notes/meeting-21.html) · [PDF](notes/meeting-21.pdf)
 - [Optional notebook](notebooks/meeting-21-data-validation.ipynb)
 - [Data and attribution](data/SOURCES.md)
 
@@ -24,8 +24,7 @@ Download the lecture to use it offline. The notebook contains its data and runs 
 ## Meeting 2 (course meeting 22) · Neural machines
 
 - [Interactive lecture](slides/m22-neural-machines.html) · [Slides PDF](slides/m22-neural-machines.pdf)
-- [Instructor talking points](slides/m22-instructor-guide.html) · [PDF](slides/m22-instructor-guide.pdf)
-- [Course notes](notes/meeting-22.html) · [PDF](notes/meeting-22.pdf)
+- [Course Notes](notes/meeting-22.html) · [PDF](notes/meeting-22.pdf)
 - [Open the companion notebook in Colab](https://colab.research.google.com/github/ikoutis/cs301-labs/blob/main/unit-3/notebooks/meeting-22-neural-machines.ipynb)
 - [Notebook source and saved outputs](notebooks/meeting-22-neural-machines.ipynb)
 
@@ -34,8 +33,7 @@ The notebook follows the lecture: fit/predict, a tiny forward/backward/update ex
 ## Meeting 3 (course meeting 23) · Memory, similarity, and search
 
 - [Interactive lecture](slides/m23-memory-and-retrieval.html) · [Slide PDF](slides/m23-memory-and-retrieval.pdf)
-- [Instructor talking points](slides/m23-instructor-guide.html) · [PDF](slides/m23-instructor-guide.pdf)
-- [Course notes](notes/meeting-23.html) · [PDF](notes/meeting-23.pdf)
+- [Course Notes](notes/meeting-23.html) · [PDF](notes/meeting-23.pdf)
 - [Open the companion notebook in Colab](https://colab.research.google.com/github/ikoutis/cs301-labs/blob/main/unit-3/notebooks/meeting-23-memory-and-retrieval.ipynb)
 - [Notebook source and saved outputs](notebooks/meeting-23-memory-and-retrieval.ipynb)
 
@@ -55,7 +53,7 @@ remains available for annotations saved on that version.
 ## Meeting 4 (course meeting 24) · Attention, Fixed and Learned
 
 - [Interactive lecture](slides/m24-learning-to-use-memory.html)
-- [Course notes](notes/meeting-24.html) · [PDF](notes/meeting-24.pdf)
+- [Course Notes](notes/meeting-24.html) · [PDF](notes/meeting-24.pdf)
 - [One attention temperature in PyTorch](notebooks/meeting-24-pytorch-temperature.ipynb) · [Open in Colab](https://colab.research.google.com/github/ikoutis/cs301-labs/blob/main/unit-3/notebooks/meeting-24-pytorch-temperature.ipynb)
 
 The lecture develops attention from queries, keys, and
@@ -77,9 +75,8 @@ See Canvas for the submission deadline and grading instructions.
 ## Meeting 5 (course meeting 25) · Learning together
 
 - [Interactive lecture](slides/m25-learning-from-others.html)
-- [Course notes · November 23, 2026](notes/meeting-25.html) · [PDF](notes/meeting-25.pdf)
-- [Instructor guide](slides/m25-instructor-guide.html)
-- [Offline lecture and guide](slides/meeting-25-offline.zip)
+- [Course Notes · November 23, 2026](notes/meeting-25.html) · [PDF](notes/meeting-25.pdf)
+- [Offline slides and Course Notes](slides/meeting-25-offline.zip)
 
 The 40-slide, 80-minute lecture develops regression ensembles, bootstrap
 sampling, classifier disagreement and probability averaging, then distillation
@@ -89,7 +86,7 @@ two-model teacher, with half the parameters and a measured accuracy tradeoff.
 ## Meeting 6 (course meeting 26) · Decision trees and attribute importance
 
 - [Interactive lecture](slides/m26-decision-trees.html)
-- [Course notes · November 30, 2026](notes/meeting-26.html) · [PDF](notes/meeting-26.pdf)
+- [Course Notes · November 30, 2026](notes/meeting-26.html) · [PDF](notes/meeting-26.pdf)
 - [Student classroom sheet (PDF)](slides/meeting-26-classwork.pdf)
 - [Canvas classwork quiz](https://njit.instructure.com/courses/67357/quizzes/171675)
 - [Review Quiz 26](https://njit.instructure.com/courses/67357/quizzes/171663)
