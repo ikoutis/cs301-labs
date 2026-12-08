@@ -798,7 +798,7 @@ function slideContent(s,q){if(s.scene==='divider')return `<h1>${esc(s.title)}</h
 function render(){const s=DECK.slides[index];$('#lectureResetControls').hidden=index!==0;$('#slide').className=slideClass(s);$('#stage').classList.toggle('section-break',s.scene==='divider');if(s.scene==='divider')document.activeElement?.blur();
  if(activeControl?.isConnected){const fresh=document.createElement('div');fresh.innerHTML=slideContent(s,st());for(const sel of ['.scene-main','.status','.detail']){const old=$('#slide '+sel),next=fresh.querySelector(sel);if(old&&next)old.replaceWith(next);}for(const control of fresh.querySelectorAll('[data-setting]')){const old=$(`[data-setting="${control.dataset.setting}"]`);const a=old?.closest('label')?.querySelector('.control-value'),b=control.closest('label')?.querySelector('.control-value');if(a&&b)a.textContent=b.textContent;}}
  else $('#slide').innerHTML=slideContent(s,st());
- $('#counter').textContent=`${index+1} / ${DECK.slides.length}`;$('#previous').disabled=index===0;$('#next').disabled=index===DECK.slides.length-1;$('#progress').style.width=`${100*(index+1)/DECK.slides.length}%`;$('#act').value=s.act;$('#source').textContent='Instructor guide';$('#source').href=location.pathname.includes('/meeting-25/')?'instructor-guide.html':'m25-instructor-guide.html';document.title=s.title+' · CS 301';}
+ $('#counter').textContent=`${index+1} / ${DECK.slides.length}`;$('#previous').disabled=index===0;$('#next').disabled=index===DECK.slides.length-1;$('#progress').style.width=`${100*(index+1)/DECK.slides.length}%`;$('#act').value=s.act;$('#source').textContent='Instructor guide';$('#source').href=location.pathname.includes('/meeting-25/')?'m25-instructor-guide.html':'m25-instructor-guide.html';document.title=s.title+' · CS 301';}
 function stopPlayback(){if(timer){clearInterval(timer);timer=null;const b=$('[data-action=play]');if(b)b.textContent=DECK.slides[index].scene==='student'?'Replay':'Run';}}
 function go(n){stopPlayback();index=clamp(n,0,DECK.slides.length-1);history.replaceState(null,'','#'+DECK.slides[index].id);render();}
 function notes(){stopPlayback();const s=DECK.slides[index];$('#notesTitle').textContent=`${index+1}. ${s.title}`;$('#notesText').innerHTML=s.note.split('\n\n').map(p=>'<p>'+esc(p)+'</p>').join('');$('#notes').showModal();}
@@ -1208,7 +1208,133 @@ function createTextTools(){
 })();
 
 </script>
-<!-- CS301_ANNOTATION_TOOLBAR_END --><!-- CS301_NAVIGATION_START -->
+<!-- CS301_ANNOTATION_TOOLBAR_END --><!-- CS301_ACCESSIBILITY_START --><script>
+window.CS301_FIGURE_DESCRIPTIONS={"21":{"human-models":"An everyday prediction connects observed dark clouds with an expectation of rain. Experience supplies the connection; the future outcome is not yet observed.","greek-completion":"A Greek sentence has one missing word. The reveal completes the sentence; the instructor notes provide its English translation.","english-completion":"An English sentence has one missing word. Use earlier experience to predict the completion, then reveal the proposed answer.","learning-algorithms":"Examples enter a learning algorithm, which produces a model. A new input then enters the model to produce a prediction. Fitting and prediction are separate operations.","human-interface":"A code analogy separates fitting from prediction: model.fit receives examples and answers; model.predict receives new examples. The reveal introduces the calls in that order.","observations":"Examples of observations emphasize that data record something observed at a particular time. Whether an observation remains useful depends on the prediction task and its time horizon.","clock":"A classroom observation at 09:00 is used to predict the number of empty seats at 09:10. The predicted value and the later observed value are different quantities; revealing the outcome allows comparison.","targets":"A numerical target is a quantity such as a rental count. A categorical target is a class label. The distinction determines what kind of prediction the model must produce.","validation-rehearsal":"Some observations are held outside fitting. First make predictions for those inputs; only afterward reveal their recorded answers and compare prediction with observation.","roles":"Training examples fit the model; validation examples compare modeling choices; test examples remain reserved for a final assessment. Each set has a different job.","future-example":"A timeline asks whether observations from Tuesday would have been available when making a prediction on Monday. A future observation cannot be an input to that earlier prediction.","split":"Time runs left to right. Training uses January through December 2011; validation uses January through June 2012; July through December 2012 is reserved for testing. Fit on the earlier period.","history":"Rental counts are plotted against date. Demand fluctuates over days and seasons, so later observations need not look like earlier ones. The reserved test outcomes are not shown.","shuffle":"Compare a chronological split with a shuffled split of the development observations. With shuffling, some training days follow validation days, changing the question that the validation exercise answers.","runner-example":"Several workouts belong to each runner. Holding out another workout from a known runner differs from predicting for a runner absent from training.","groups":"Rows of boxes represent workouts from runners A, B, and C. The reveal changes a split that shares runners across both sets into one that reserves every workout from runner C.","baseline":"The horizontal axis is training day and the vertical axis is daily rentals. Training observations vary, while the fitted training mean gives one horizontal prediction for every input.","constant":"Four targets are 2, 4, 6, and 8. A movable horizontal prediction line is compared with all four. The vertical segments are residuals, and the displayed mean squared error changes with the selected constant; its minimum occurs at the mean, 5.","error-example":"Two forecasts are compared with the outcomes they attempted to predict. Error records the difference between a prediction and its corresponding observation, using the same units.","residuals":"For observations 10, 20, 30, and 40, the predictions are 8, 22, 26, and 44. Circles mark observations and crosses mark predictions. The revealed vertical differences, observation minus prediction, are 2, minus 2, 4, and minus 4.","metrics":"Bars show the contributions of four residuals, 2, minus 2, 4, and minus 4. Absolute errors are 2, 2, 4, and 4, giving MAE 3. Squared errors are 4, 4, 16, and 16, giving MSE 10. Use the selector to change the metric.","baseline-result":"Observed and predicted rental counts are plotted for the first 60 validation days. The displayed error scores use all 182 validation days. The predictor selector changes the prediction curve and scores together.","compare":"Three horizontal bars compare the training mean, yesterday's count, and a fitted linear model on the same 182 validation days. Shorter bars mean lower error. Yesterday's count has the lowest MAE; the linear model has the lowest MSE.","sensor-example":"Synthetic observations contain noise around a known signal. A flexible curve can pass through all the training observations without reproducing the underlying signal between them.","flexibility":"A fitted polynomial is plotted against its input, with training circles and optional validation squares. The degree selector changes the model family. The vertical scale follows the curve, so compare the numerical errors as well as the apparent shape.","selection":"The horizontal axis is polynomial degree and the vertical axis is mean squared error. Training error falls as capacity increases, but validation error eventually rises. Degree 13 interpolates the training data and predicts validation observations worse than degree 3.","leakage":"Pairs of actual CIFAR images illustrate exact or near duplicates appearing in training and test data. The reveal exposes the matching images. Distinct filenames do not establish independent examples.","preprocess":"The repairs follow the prediction task: use information available at prediction time, separate duplicate or grouped observations appropriately, and fit preprocessing or feature selection only on training data. Evaluate on genuinely held-out observations."},"22":{"s02":"Training observations form two curved groups in the two-dimensional input plane. Circles and triangles distinguish the two classes. The question is whether one straight boundary can separate them; a fitted neural classifier can use a curved boundary.","s05":"Two input values connect to two hidden neurons, which connect to one output neuron. Each connection has a weight, and each neuron adds a bias before applying its activation.","s20":"Activation functions map a neuron's scalar input to its output. Sigmoid is a smooth S-shaped curve bounded between zero and one. ReLU is zero for negative inputs and equals its input for positive inputs.","s12":"A schematic contour map represents loss over two parameters, u and v. Contour lines join equal losses. Only a neighborhood of the current point is visible, and an arrow gives the local downhill direction; the unseen landscape is not known from this local information.","s13":"The loss contour map contains a lower valley on the left and a higher valley on the right. Downhill steps can settle in the higher local minimum, so convergence alone does not establish a global minimum.","s14":"On a loss contour map over parameters u and v, an arrow follows the negative gradient from the current point. The learning rate controls the distance moved in that direction; a large step can cross a valley and increase loss.","s17":"Training rows are grouped into batches. One epoch visits every training row once; it can contain several parameter updates, one for each batch.","s18":"A fitted network applies the same parameters to one input or a batch of inputs. Grouping inference requests changes computation organization without fitting the parameters again.","s22":"The plotted decision regions compare sigmoid and ReLU networks on the same experimental task. Training and validation observations are distinguished so that fitting behavior and held-out performance can be compared.","s23":"The background decision regions change across recorded training checkpoints. Training and validation observations remain in place. The checkpoint controls allow the changing boundary and error measures to be inspected together.","s25":"Training points keep their input positions while their class labels are replaced by random labels. The question is whether a sufficiently flexible network can fit this labeling even though the labels contain no predictive pattern.","s26":"A flexible classifier can form decision regions that fit randomly labeled training examples. Fitting those labels does not create a useful relationship for predicting labels of new examples.","s28":"Synthetic regression observations combine an underlying structure with noise. A fitted prediction curve is compared with the observations to separate learning the structure from fitting individual fluctuations.","s29":"Recorded regression fits and error measures change with training. Later fitting can reduce training error while worsening validation error; the best validation checkpoint can precede the final update.","s32":"The PyTorch model composes linear layers with activation functions. The architecture specifies the computation; its weights and biases are the parameters fitted during training.","s34":"Inference applies the fitted PyTorch model to inputs without an optimizer update. Predictions use the current parameters; computing predictions alone does not train the model.","s35":"Review statements distinguish learned parameters, modeling choices, and the roles of training, validation, and inference. Answers appear with the reveal control.","s36":"After training, the network retains its learned parameter values and uses them in forward computation on new inputs. The model's architecture and the fitted values together determine its predictions."},"23":{"s20":"A KD-tree recursively partitions the input plane. Each step chooses a coordinate and a split value, separating the points in the current region into two groups. The controls reveal the construction in order.","s21":"The completed spatial partition corresponds to a binary tree. Each internal node stores a coordinate test; its two branches select the corresponding subregions. Leaves contain the remaining observations."},"24":{"Temperature changes prediction error":"The input-to-prediction curve and the error landscape share the selected temperature. Lower temperature concentrates attention on nearby memory items; higher temperature spreads attention. The numerical error measures allow comparison without relying only on the plotted curve."},"25":{"estimates":"Three advisers provide adjustable numerical estimates. Their arithmetic mean changes with each estimate and lies between the smallest and largest of them. The controls expose each value and the resulting mean.","errors":"Two model predictions and their average are compared with a common target. The reveal shows squared errors. Predictions on opposite sides of the target can partly cancel when averaged; averaging does not guarantee improvement over the better individual prediction.","paircloud":"Each point represents a pair of classifiers. The horizontal coordinate measures agreement between their hard labels; the vertical coordinate measures the ensemble's accuracy gain. Agreement alone does not determine whether averaging their probabilities improves prediction."},"26":{"cover":"A decision tree asks input-dependent questions until it reaches a leaf. Several trees can supply predictions to an ensemble, and error reductions or validation shuffling can summarize attribute use.","comparison":"A neural network combines weighted numerical computations. A decision tree follows explicit conditional branches to a leaf prediction. These diagrams describe different prediction procedures.","observations":"Six training observations pair an input with a numerical target. The same observations will be used to compare one constant leaf with a split into two leaves.","rootmean":"One unsplit leaf predicts the mean of the six training targets. The constant prediction is compared with each observation to calculate squared errors.","split":"A candidate threshold separates six observations into left and right groups. Each group predicts its own mean. Comparing the combined squared error with the unsplit leaf measures the benefit of this question.","trace":"A query is compared with a fitted threshold, follows the corresponding branch, and receives that leaf's stored prediction. Prediction traverses the existing tree; it does not search for a new split.","recursion":"After the first split, each child can be split again using its own observations. Repeating this procedure produces smaller groups and additional leaf predictions.","bootstrap":"A bootstrap sample draws complete training rows with replacement. Some original rows appear more than once and others are absent. Each tree can receive a different sample.","features":"At a tree node, only a sampled subset of attributes is considered for the next split. This changes the candidate questions, helping different trees follow different fitting paths.","forestpaths":"The same validation input follows a separate path through each of five fitted trees. The leaves can predict different values; their average is the forest's prediction for that input.","heatmap":"Rows and columns compare attributes across individual trees. Cell intensity represents normalized split-credit importance. The optional average combines each attribute's scores across trees.","permutationintro":"One validation attribute is shuffled among rows, while the other columns and targets stay fixed. Recomputing predictions tests how much the fitted model relies on that attribute's original pairing with each observation.","permutation":"Compare the original validation error with errors after shuffling each attribute. The increase over the original error measures predictive reliance under this perturbation; it is not a measure of causal effect."},"27":{"lloyd-updates":"Points are assigned to their nearest center, then each center moves to its group's mean. The recorded objective is the total squared distance from points to assigned centers. Each completed Lloyd update cannot increase that objective.","kpp-demo":"Crosses mark selected centers. Remaining candidates receive weight equal to squared distance from their nearest selected center. A new center is sampled in proportion to those weights, rather than always choosing the farthest point.","tsne-pixels":"PCA and t-SNE map the same digit images to two dimensions. The t-SNE controls show recorded optimization checkpoints. Digit labels can be revealed for interpretation, but they are not used to fit either map."}};
+/* Semantics shared by the offline slides and their tagged print editions.
+   Heading roles preserve the established visual styles and annotation positions. */
+(() => {
+  'use strict';
+  const descriptions = window.CS301_FIGURE_DESCRIPTIONS || {};
+  const modern = typeof DECK !== 'undefined';
+  const slides = modern ? DECK.slides : SLIDES;
+  const meeting = modern ? DECK.meeting : 21;
+  const host = document.querySelector(modern ? '#slide' : '#slides');
+  if (!host) return;
+  const hiddenStyle = 'position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0';
+
+  function headingLevels(scope, firstLevel) {
+    const headings = [...scope.querySelectorAll('h1,h2,h3,h4,h5,h6')];
+    const originalLevel = heading => Number(heading.dataset.originalHeading || heading.tagName[1]);
+    const firstChildLevel = Math.min(...headings.slice(1).map(originalLevel));
+    let previous = firstLevel;
+    headings.forEach((heading, i) => {
+      const original = originalLevel(heading);
+      heading.dataset.originalHeading = original;
+      const level = i === 0 ? firstLevel : Math.min(6, previous + 1, original - firstChildLevel + firstLevel + 1);
+      heading.setAttribute('role', 'heading');
+      heading.setAttribute('aria-level', level);
+      previous = level;
+    });
+  }
+
+  function figures(scope, slide) {
+    const description = descriptions[meeting]?.[slide.id || slide.title];
+    scope.querySelectorAll('svg[role="img"]').forEach((figure, i) => {
+      const extra = Array.isArray(description) ? description[i] : (i === 0 ? description : null);
+      if (!extra) return;
+      const original = figure.dataset.originalLabel ?? figure.getAttribute('aria-label') ?? '';
+      figure.dataset.originalLabel = original;
+      const short = /^(Interactive mathematical diagram|Review answers)$/.test(original) || original === slide.title ? '' : original;
+      figure.setAttribute('aria-label', (short ? short + '. ' : '') + extra);
+    });
+    // Empty drawing layers are decoration, not unnamed figures.
+    scope.querySelectorAll('svg.ink-print-svg,svg.ink-overlay').forEach(svg => {
+      if (!svg.querySelector('path,polyline,line,text,rect,circle,image')) svg.setAttribute('aria-hidden','true');
+    });
+  }
+
+  function enhance(scope, slide, firstLevel=1) {
+    headingLevels(scope, firstLevel);
+    figures(scope, slide);
+    scope.querySelectorAll('input[type="range"]').forEach(input => {
+      const value = input.closest('label')?.querySelector('.control-value')?.textContent.trim();
+      if (value) input.setAttribute('aria-valuetext', value);
+    });
+  }
+
+  const status = document.createElement('p');
+  status.setAttribute('role','status'); status.setAttribute('aria-live','polite');
+  status.setAttribute('aria-atomic','true'); status.style.cssText = hiddenStyle;
+  host.parentElement.append(status);
+  let lastSlide = -1;
+  function refresh() {
+    const number = modern ? index : current;
+    enhance(host, slides[number]);
+    if (number !== lastSlide) {
+      status.textContent = `Slide ${number+1} of ${slides.length}: ${slides[number].title}`;
+      lastSlide = number;
+    }
+  }
+  refresh();
+  new MutationObserver(refresh).observe(host, {childList:true,subtree:true});
+
+  // Several scenes replace their controls when recalculating a diagram.
+  // Keep a keyboard user's place in the replacement control.
+  function preserveControlFocus(event) {
+    const control = event.target.closest('input,select,button');
+    if (!control || !host.contains(control) || document.activeElement !== control) return;
+    const attribute = ['data-setting','data-key','data-action','id'].find(name => control.hasAttribute(name));
+    if (!attribute) return;
+    const value = control.getAttribute(attribute);
+    queueMicrotask(() => {
+      if (control.isConnected) return;
+      const replacement = [...host.querySelectorAll(`[${attribute}]`)].find(e => e.getAttribute(attribute) === value);
+      if (replacement && !replacement.disabled) replacement.focus({preventScroll:true});
+    });
+  }
+  for (const type of ['input','change','click']) document.addEventListener(type, preserveControlFocus, true);
+  document.addEventListener('keydown', event => {
+    const dialog = document.querySelector('dialog[open]');
+    if (!dialog || event.key !== 'Tab') return;
+    const controls = [...dialog.querySelectorAll('button:not(:disabled),a[href],input,select,textarea,[tabindex="0"]')].filter(e => e.getClientRects().length);
+    const first = controls[0], last = controls.at(-1);
+    if ((event.shiftKey && document.activeElement === first) || (!event.shiftKey && document.activeElement === last)) {
+      event.preventDefault(); event.stopImmediatePropagation(); (event.shiftKey ? last : first)?.focus();
+    }
+  }, true);
+
+  // A letter-key shortcut must be possible to turn off (WCAG 2.1.4).
+  let characterKeys = localStorage.getItem('cs301-character-shortcuts') !== 'off';
+  window.addEventListener('keydown', event => {
+    if (!characterKeys && /^[a-z]$/i.test(event.key) && !event.ctrlKey && !event.metaKey && !event.altKey &&
+        !event.target.closest('input,textarea,select,[contenteditable="true"]')) event.stopImmediatePropagation();
+  }, true);
+  function shortcutSetting() {
+    const menu = document.querySelector('#ink-menu, #annotation-menu');
+    if (!menu || menu.querySelector('[data-shortcut-setting]')) return;
+    const paragraph = document.createElement('p'), label = document.createElement('label'), input = document.createElement('input');
+    input.type = 'checkbox'; input.checked = characterKeys; input.dataset.shortcutSetting = 'true';
+    input.addEventListener('change', () => {characterKeys=input.checked;localStorage.setItem('cs301-character-shortcuts',characterKeys?'on':'off');});
+    label.append(input, ' Enable single-letter keyboard shortcuts'); paragraph.append(label); menu.append(paragraph);
+  }
+  shortcutSetting();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', shortcutSetting, {once:true});
+
+  function preparePrint() {
+    const pages = [...document.querySelectorAll('.ink-print-page')];
+    pages.forEach((page, i) => enhance(page, slides[i], i === 0 ? 1 : 2));
+    for (const page of pages) page.querySelectorAll('.katex[data-math-spoken]').forEach(formula => {
+      formula.setAttribute('role','img');
+      formula.setAttribute('aria-label','Mathematical expression: ' + formula.dataset.mathSpoken);
+    });
+    if (modern) document.title = DECK.title + ' · CS 301';
+  }
+  // Deck listeners build the print pages first; this listener supplies semantics.
+  addEventListener('beforeprint', preparePrint);
+  window.CS301Accessibility = {refresh, preparePrint};
+})();
+
+</script><!-- CS301_ACCESSIBILITY_END --><!-- CS301_NAVIGATION_START -->
 <style>
 /* Compact navigation, matched to Unit 3 Meeting 1 at 1600 x 900. */
 #stage>#cs301-navigation{position:absolute;right:53.75px;bottom:21.25px;display:flex;align-items:center;gap:8.75px;z-index:50;font-family:Georgia,'Times New Roman',serif}
@@ -1216,9 +1342,9 @@ function createTextTools(){
 #stage>#cs301-navigation button:hover{border-color:#000;background:white}
 #stage>#cs301-navigation button:disabled{opacity:.45;cursor:default}
 #stage>#cs301-navigation button:focus-visible{outline:3.75px solid #0b57a4;outline-offset:2.5px}
-#stage>#cs301-slide-count{position:absolute;right:375px;bottom:17.5px;z-index:4;color:#000;font:18.75px Georgia,'Times New Roman',serif}
+#stage>#cs301-navigation>#cs301-slide-count{flex:0 0 auto;margin-right:58.75px;white-space:nowrap;color:#000;font:18.75px Georgia,'Times New Roman',serif}
 #stage>.topnav,#stage>.footer{display:none!important}
-#stage.section-break>#cs301-slide-count,#stage.is-divider>#cs301-slide-count{display:none}
+#stage.section-break #cs301-slide-count,#stage.is-divider #cs301-slide-count{display:none}
 #overview .cs301-section-jump{display:flex;align-items:center;gap:14px;margin:0 0 22px;font:20px Georgia,'Times New Roman',serif}
 #overview .cs301-section-jump select{max-width:100%;min-width:220px;font:inherit;color:#000;background:white;border:1px solid #b8b8b2;border-radius:4px;padding:6px 10px}
 @media print{#cs301-navigation,#cs301-slide-count{display:none!important}}
@@ -1245,7 +1371,7 @@ function createTextTools(){
   }
   stage.append(nav);
   const counter=document.getElementById('counter');
-  if(counter){const status=document.createElement('div');status.id='cs301-slide-count';status.append(counter);stage.append(status);}
+  if(counter){const status=document.createElement('div');status.id='cs301-slide-count';status.append(counter);nav.prepend(status);}
   const act=document.getElementById('act'),overview=document.getElementById('overview');
   if(act&&overview){
    const group=document.createElement('div');group.className='cs301-section-jump';
