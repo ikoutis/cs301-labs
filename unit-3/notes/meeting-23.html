@@ -278,7 +278,11 @@ pre.code,pre.snip { overflow-x:auto; }
 @media print{#references{margin-top:18px;margin-bottom:8px}.references{line-height:1.35}.references li{margin-bottom:4px}footer{display:none}}
 
 @media print{#references{break-before:page}}
-</style></head><body><main class="page"><header class="titleblock"><p class="kicker">NJIT · CS 301 · INTRODUCTION TO DATA SCIENCE · FALL 2026 · UNIT III <a class="pdf" href="meeting-23.pdf">PDF</a></p><p class="unit">Learning algorithms</p><h1>Meeting 3. Memory, similarity, and search</h1><p class="acts">Course meeting 23</p></header><p>A predictor can keep examples and consult them when a new observation arrives. It must find relevant examples, decide how their answers should influence the new prediction, and perform that search efficiently. These are the questions behind a predictor that uses an explicit memory of examples.</p>
+
+.meeting-resources { margin: 1em 0; }
+@media print { .meeting-resources { display: none; } }
+</style></head><body><main class="page"><header class="titleblock"><p class="kicker">NJIT · CS 301 · INTRODUCTION TO DATA SCIENCE · FALL 2026 · UNIT III <a class="pdf" href="meeting-23.pdf">PDF</a></p><p class="unit">Learning algorithms</p><h1>Meeting 3. Memory, similarity, and search</h1><p class="acts">Course meeting 23</p></header><nav class="meeting-resources" aria-label="Meeting resources"><a href="https://ikoutis.github.io/cs301-labs/unit-3/slides/m23-memory-and-retrieval.html">HTML Slides</a> · <a href="https://github.com/ikoutis/cs301-labs/blob/main/unit-3/notebooks/meeting-23-memory-and-retrieval.ipynb">Colab Demo</a></nav>
+<p>A predictor can keep examples and consult them when a new observation arrives. It must find relevant examples, decide how their answers should influence the new prediction, and perform that search efficiently. These are the questions behind a predictor that uses an explicit memory of examples.</p>
 <p>A database can answer a request by matching a known key. What happens when an observation does not match anything exactly, but resembles several stored examples? We need a way to compare those examples, combine their answers, and decide which parts of the memory are worth searching. Measured sizes, labeled points, word vectors, and short audio recordings give us different versions of this problem.</p>
 
 <h2 class="act" id="main">The main points</h2>

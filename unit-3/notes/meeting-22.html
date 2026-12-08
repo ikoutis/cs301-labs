@@ -222,7 +222,11 @@ pre.code,pre.snip { overflow-x:auto; }
 
 /* The PDF renderer supplies the course footer and page number on every page. */
 @media print{main.page>footer{display:none}}
-</style></head><body><main class="page"><header class="titleblock"><p class="kicker">NJIT · CS 301 · INTRODUCTION TO DATA SCIENCE · FALL 2026 · UNIT III <a class="pdf" href="meeting-22.pdf">PDF</a></p><p class="unit">Learning algorithms</p><h1>Meeting 2. Neural machines</h1><p class="acts">Course meeting 22</p></header><p>In <a href="https://ikoutis.github.io/cs301-labs/unit-3/notes/meeting-21.html">Meeting 1</a>, we separated learning a model from using it, and asked whether its predictions work on examples it has not studied. We now open up one model family: a neural network. The same questions remain. What changes during fitting? What stays fixed during prediction? Which observations should guide our choices?</p>
+
+.meeting-resources { margin: 1em 0; }
+@media print { .meeting-resources { display: none; } }
+</style></head><body><main class="page"><header class="titleblock"><p class="kicker">NJIT · CS 301 · INTRODUCTION TO DATA SCIENCE · FALL 2026 · UNIT III <a class="pdf" href="meeting-22.pdf">PDF</a></p><p class="unit">Learning algorithms</p><h1>Meeting 2. Neural machines</h1><p class="acts">Course meeting 22</p></header><nav class="meeting-resources" aria-label="Meeting resources"><a href="https://ikoutis.github.io/cs301-labs/unit-3/slides/m22-neural-machines.html">HTML Slides</a> · <a href="https://github.com/ikoutis/cs301-labs/blob/main/unit-3/notebooks/meeting-22-neural-machines.ipynb">Colab Demo</a></nav>
+<p>In <a href="https://ikoutis.github.io/cs301-labs/unit-3/notes/meeting-21.html">Meeting 1</a>, we separated learning a model from using it, and asked whether its predictions work on examples it has not studied. We now open up one model family: a neural network. The same questions remain. What changes during fitting? What stays fixed during prediction? Which observations should guide our choices?</p>
 <p>Recall the single neuron. It takes inputs, computes a weighted sum, and applies an activation function. What changes when we connect many neurons? The computation gets larger, but the basic learning idea stays with us: predict, measure the loss, find gradients, and update the weights. The question is whether those updates teach the model a useful pattern or only the details of the examples it has seen.</p>
 
 <h2 class="act" id="main">The main points</h2>

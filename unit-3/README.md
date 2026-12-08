@@ -1,5 +1,17 @@
 # Unit III · Learning algorithms
 
+| Meeting | HTML Notes | HTML Slides | Colab Demo |
+| --- | --- | --- | --- |
+| 1. Models, data, and validation | [Notes](https://ikoutis.github.io/cs301-labs/unit-3/notes/meeting-21.html) | [Slides](https://ikoutis.github.io/cs301-labs/unit-3/slides/m21-data-validation.html) | [Notebook](notebooks/meeting-21-data-validation.ipynb) |
+| 2. Neural machines | [Notes](https://ikoutis.github.io/cs301-labs/unit-3/notes/meeting-22.html) | [Slides](https://ikoutis.github.io/cs301-labs/unit-3/slides/m22-neural-machines.html) | [Notebook](notebooks/meeting-22-neural-machines.ipynb) |
+| 3. Memory, similarity, and search | [Notes](https://ikoutis.github.io/cs301-labs/unit-3/notes/meeting-23.html) | [Slides](https://ikoutis.github.io/cs301-labs/unit-3/slides/m23-memory-and-retrieval.html) | [Notebook](notebooks/meeting-23-memory-and-retrieval.ipynb) |
+| 4. Attention, Fixed and Learned | [Notes](https://ikoutis.github.io/cs301-labs/unit-3/notes/meeting-24.html) | [Slides](https://ikoutis.github.io/cs301-labs/unit-3/slides/m24-learning-to-use-memory.html) | [Notebook](notebooks/meeting-24-attention.ipynb) |
+| 5. Learning together | [Notes](https://ikoutis.github.io/cs301-labs/unit-3/notes/meeting-25.html) | [Slides](https://ikoutis.github.io/cs301-labs/unit-3/slides/m25-learning-from-others.html) | [Notebook](notebooks/meeting-25-learning-together.ipynb) |
+| 6. Decision trees and attribute importance | [Notes](https://ikoutis.github.io/cs301-labs/unit-3/notes/meeting-26.html) | [Slides](https://ikoutis.github.io/cs301-labs/unit-3/slides/m26-decision-trees.html) | [Notebook](notebooks/meeting-26-regression-trees.ipynb) |
+| 7. Learning without teachers | [Notes](https://ikoutis.github.io/cs301-labs/unit-3/notes/meeting-27.html) | [Slides](https://ikoutis.github.io/cs301-labs/unit-3/slides/m27-learning-without-teachers.html) | [Notebook](notebooks/meeting-27-learning-without-teachers.ipynb) |
+
+Open a notebook and select **Open in Colab** to run it. Each review quiz is in its meeting module on Canvas.
+
 ## Meeting 1 (course meeting 21) · Models, data, and validation
 
 - [Interactive lecture](slides/m21-data-validation.html)
@@ -40,13 +52,13 @@ a distant neighbor to see how its prediction weight changes.
 [Original November 16 lecture](slides/m23-memory-and-retrieval-2026-11-16.html)
 remains available for annotations saved on that version.
 
-## Meeting 4 (course meeting 24) · Learning how to use memory
+## Meeting 4 (course meeting 24) · Attention, Fixed and Learned
 
 - [Interactive lecture](slides/m24-learning-to-use-memory.html)
 - [Course notes](notes/meeting-24.html) · [PDF](notes/meeting-24.pdf)
 - [One-parameter PyTorch demo (download)](slides/meeting-24-pytorch.zip)
 
-The 30-slide, 80-minute lecture develops attention from queries, keys, and
+The lecture develops attention from queries, keys, and
 values, learns a positive temperature by minimizing prediction error, and
 combines stored examples with learned feature relevance. Three PyTorch slides
 show the scalar parameter, forward calculation, and automatic differentiation.
@@ -98,3 +110,7 @@ The review quiz covers the recorded regression-tree and ensemble discussion,
 including error before and after a split, credited reduction, why averaged
 normalized importances sum to one, and the interpretation of permutation
 scores. It is due December 6, 2026, at 11:59 p.m. Eastern.
+
+## Meeting 7 (course meeting 27) · Learning without teachers
+
+The [k-means notebook](notebooks/meeting-27-learning-without-teachers.ipynb) follows the worked example and compares two initializations. The [three-bit autoencoder](slides/meeting-27-demo/autoencoder-colab.ipynb) trains the encoder and decoder from the second half of the lecture.
