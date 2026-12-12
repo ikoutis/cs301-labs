@@ -36,6 +36,13 @@ h3 { font-family: var(--sans); font-size: 15.5px; margin: 30px 0 8px; }
 h4.example { font-family: var(--sans); font-size: 15.5px; margin: 22px 0 6px; }
 h4.example .label { color: var(--njred); }
 .worked { margin: 0 0 22px; }
+.review-answers { margin-top: 24px; border-top: 1px solid var(--faint); }
+.review-answers summary { padding: 12px 0; color: var(--blue); font: bold 1em var(--sans); cursor: pointer; }
+.review-answers li { margin-bottom: 0.8em; }
+@media print {
+  .review-answers { break-before: page; }
+  .review-answers::details-content { display: block; content-visibility: visible; }
+}
 p { margin: 0; }
 p + p { text-indent: 1.6em; }
 .note { background: var(--paper); padding: 14px 18px; margin: 24px 0; }
@@ -583,22 +590,27 @@ table.tt th { background:#f0f4f8; }
 <p>Additional units can produce more flexible decision boundaries, but cannot distinguish examples with identical inputs and different labels. We use validation data to evaluate whether the extra parameters help. These measurements compare the models that were tried. They do not establish the best accuracy that any model could reach.</p>
 <h3 id="s-3-7">3.7 Larger networks</h3>
 <p>The network in this example has 9 parameters. Many classifiers and language models are built from the same parts. They have several layers and end in a softmax, as the model of Act 1 does: an image classifier has one output for each kind of object, and a language model has one output for each token in its vocabulary. They are trained together on a cross-entropy loss by mini-batch gradient descent, often with momentum, and they are judged on held-out data. A large language model can have billions of parameters. As in our small network, earlier layers transform the inputs for later layers, and joint training determines those transformations.</p>
-<h2 class="act" id="act-4">E. Practice</h2>
+<h2 class="act" id="act-4">E. Check your understanding</h2>
+<p>Follow the quantity passed from one unit to the next. A class score, a probability, and a thresholded bit can produce different behavior when they become another unit’s input.</p>
 <h3 id="s-4-1">4.1 Independent one-versus-rest outputs</h3>
-<p><strong>Recognition and explanation.</strong> Three independently trained one-versus-rest sigmoid classifiers output \((0.7,0.6,0.2)\). Can these be valid outputs from the three classifiers? Do they already form a probability distribution over three mutually exclusive classes? Which class would an argmax rule select?</p>
+<p>Three independently trained one-versus-rest sigmoid units produce \((0.7,0.6,0.2)\) on one input. What would their three separate \(0.5\)-cutoff decisions say? For a task requiring exactly one class, which class does argmax choose? A colleague divides every output by their sum. Compute the resulting vector and check its argmax. What does this rescaling guarantee, and what evidence would you still need to interpret the new numbers as reliable class probabilities?</p>
 <h3 id="s-4-2">4.2 Softmax probabilities</h3>
-<p><strong>Mark all that apply.</strong> Softmax is applied to scores \((2,0,-1)\). No exponentials need to be calculated.</p>
-<ol type="A">
-<li>The first class receives the largest probability.</li>
-<li>Adding \(100\) to every score changes the probabilities in exact arithmetic.</li>
-<li>Multiplying every score by \(2\) changes which class has the largest probability.</li>
-<li>The three probabilities sum to \(1\).</li>
-</ol>
+<p>Three class scores are \((\ln 2,0,0)\) and the true class is the second. Compute the softmax probabilities and the loss on this row. Predict what happens to the probabilities if you add \(100\) to every score. Then start again from the original scores and double them. Recompute the probabilities and loss. Which operation makes the model pay more for this row, and how can that happen with the same argmax?</p>
 <h3 id="s-4-3">4.3 The XOR constraints</h3>
-<p><strong>Deeper understanding.</strong> A student tries to learn XOR with a single weighted-threshold neuron and proposes training longer with a smaller learning rate. Explain why these changes cannot solve the representational problem. Use the required outputs at \((0,0)\), \((1,0)\), and \((0,1)\) to show what goes wrong at \((1,1)\).</p>
+<p>A threshold neuron predicts \(1\) when \(w_1x_1+w_2x_2+b\geq0\). Use the three XOR rows \((0,0)\), \((1,0)\), and \((0,1)\) to find a condition on \(b\) and lower bounds on both weights. Combine those bounds to predict the sign of the score on \((1,1)\). A teammate proposes a smaller learning rate and more training. Which part of your argument would that change? What can a hidden layer change instead?</p>
 <h3 id="s-4-4">4.4 Combining separately trained gates</h3>
-<p><strong>Application and explanation.</strong> Two sigmoid neurons are trained separately to implement OR and NAND. A third is trained to implement AND on binary inputs. Each passes its own truth-table classification test, but the assembled network makes an XOR error.</p>
-<p>Explain how this can happen when the intermediate sigmoid outputs are passed directly to the final neuron. What loss should be used to train the assembled network for the actual XOR task?</p>
+<p>On input \((1,0)\), a sigmoid OR unit outputs \(0.55\) and a sigmoid NAND unit outputs \(0.60\). Both pass a \(0.5\)-cutoff test on this row. A final sigmoid unit was trained for AND on binary inputs and has score \(h_1+h_2-1.5\). Predict the output class once using the intermediate bits and once using the raw probabilities. Which version gets XOR right on this row? Write a loss for training all three sigmoid units together on the actual four-row XOR task.</p>
+<h3 id="s-4-5">4.5 Choosing a network after several runs</h3>
+<p>On an illustrative weather task, a single unit gives validation losses \(0.42,0.43,0.41\) over three starts. A two-layer network gives \(0.29,0.68,0.65\) on the same validation days. Compare the mean and best loss for each design. Which design would these runs favor if you can afford only one start and care about typical performance? What would you select if you can save and compare all six trained models? Explain how you would evaluate the selected model and what these six runs establish about the value of adding a layer.</p>
+<details class="review-answers"><summary>Worked explanations</summary>
+<ol>
+<li><strong>Independent one-versus-rest outputs.</strong> The first two units pass the cutoff and the third stays below. Argmax selects the first class. The outputs sum to \(1.5\), so rescaling gives about \((0.467,0.400,0.133)\). They now sum to one, and division by a common positive number preserves their order. Each original unit was fitted to its own binary target. To judge the new probabilities, compare them with observed class frequencies on held-out cases assigned similar probabilities.</li>
+<li><strong>Softmax probabilities.</strong> The exponentials are \(2,1,1\), so the probabilities are \((1/2,1/4,1/4)\) and the loss is \(\ln 4\). Adding \(100\) multiplies every numerator and the denominator by \(e^{100}\), which cancels. Doubling the original scores gives exponentials \(4,1,1\) and probabilities \((2/3,1/6,1/6)\). The loss rises to \(\ln 6\). Class 1 wins throughout, but doubling widens its lead and reduces the probability assigned to the observed class.</li>
+<li><strong>The XOR constraints.</strong> At \((0,0)\) the required zero forces \(b&lt;0\). At the next two rows the required ones force \(w_1\geq-b\) and \(w_2\geq-b\). Thus the fourth score satisfies \(w_1+w_2+b\geq-b&gt;0\), forcing class \(1\) where XOR requires \(0\). Every possible setting faces those same inequalities. A hidden layer can transform the inputs, for example into OR and NAND outputs on which a final AND gives the desired labels.</li>
+<li><strong>Combining separately trained gates.</strong> With bits \((1,1)\) the score is \(0.5\), so the class is \(1\), as XOR requires. With the actual probabilities the score is \(0.55+0.60-1.5=-0.35\), giving class \(0\). The final unit sees a different point from the binary corner used in its individual test. Let \(q_i\) be the final network probability on row \(i\) and \(y_i\) its XOR label. Minimize the mean of \(-[y_i\ln q_i+(1-y_i)\ln(1-q_i)]\) over the four rows, passing the hidden probabilities forward and updating all three units from that final loss.</li>
+<li><strong>Choosing a network after several runs.</strong> The single unit’s mean is \(0.42\) and its best is \(0.41\). The two-layer mean is \(0.54\) and its best is \(0.29\). For a single start the single unit has the lower observed mean and smaller spread. With all six checkpoints available, lowest validation loss selects the two-layer run at \(0.29\). Freeze that checkpoint and evaluate it on test days kept out of the selection. Three starts per design show that the wider range of outcomes matters here. More starts and fresh evaluation data would give a firmer comparison.</li>
+</ol>
+</details>
 <footer>
 <span>The Artificial Neuron · <a href="index.html">all readings</a></span>
 <span>More Than One Neuron</span>

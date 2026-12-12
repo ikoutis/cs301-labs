@@ -36,6 +36,13 @@ h3 { font-family: var(--sans); font-size: 15.5px; margin: 30px 0 8px; }
 h4.example { font-family: var(--sans); font-size: 15.5px; margin: 22px 0 6px; }
 h4.example .label { color: var(--njred); }
 .worked { margin: 0 0 22px; }
+.review-answers { margin-top: 24px; border-top: 1px solid var(--faint); }
+.review-answers summary { padding: 12px 0; color: var(--blue); font: bold 1em var(--sans); cursor: pointer; }
+.review-answers li { margin-bottom: 0.8em; }
+@media print {
+  .review-answers { break-before: page; }
+  .review-answers::details-content { display: block; content-visibility: visible; }
+}
 p { margin: 0; }
 p + p { text-indent: 1.6em; }
 .note { background: var(--paper); padding: 14px 18px; margin: 24px 0; }
@@ -336,17 +343,27 @@ for step in range(n_steps):
 <p class="source">For the method and its motivation: Srivastava et al., <a href="https://www.jmlr.org/papers/v15/srivastava14a.html"><em>Dropout: A Simple Way to Prevent Neural Networks from Overfitting</em></a> (2014).</p>
 <p>In a Transformer’s <strong>attention</strong> mechanism, each position in a sequence assigns numerical weights to information from the available positions. In each calculation, the weights are nonnegative and add to one, and the output is a weighted sum. The model forms many such combinations, each with its own weights.</p>
 <p class="source">For the attention calculation: Vaswani et al., <a href="https://arxiv.org/abs/1706.03762"><em>Attention Is All You Need</em></a> (2017), Section 3.2.</p>
-<h2 class="act" id="act-4">D. Practice</h2>
+<h2 class="act" id="act-4">D. Check your understanding</h2>
+<p>Write the old parameters, the gradient, and the new parameters on separate lines. A check on one input or one row loss can reveal what an update actually changed.</p>
 <h3 id="s-4-1">4.1 One gradient-descent update</h3>
-<p><strong>Short calculation.</strong> The current parameters are</p>
-<div class="math">\[ w=(1,2),\qquad b=-0.5. \]</div>
-<p>At these parameters, the gradient with respect to \((w_1,w_2,b)\) is \((0.2,-0.1,0.4)\). Perform one gradient-descent update with learning rate \(0.5\).</p>
+<p>Start at \(w=(1,2)\) and \(b=-0.5\). At this setting the gradient in the order \((w_1,w_2,b)\) is \((0.2,-0.1,0.4)\). Use learning rate \(0.5\) to update all three parameters. Before computing a sigmoid, predict whether the probability on \(x=(1,0)\) will rise or fall. Verify your prediction by comparing the old and new scores. Why can you leave \(w_2\) out of that last calculation?</p>
 <h3 id="s-4-2">4.2 Learning rate and distance moved</h3>
-<p><strong>True or false, with explanation.</strong> A learning rate of \(0.1\) means that the parameter vector moves a Euclidean distance of \(0.1\) on every update.</p>
+<p>Two training runs use \(\eta=0.1\). At the steps under consideration their gradients are \((3,4)\) and \((0.3,0.4)\). Find the two update vectors and their lengths. A log records only the learning rate. Can you reconstruct how far either run moved from that log? Name one more number you could record per step that would make this possible.</p>
 <h3 id="s-4-3">4.3 Average loss and individual losses</h3>
-<p><strong>Application.</strong> After a full-batch gradient-descent update, the average training loss decreases, but the loss on one training example increases. Is this evidence of an implementation error? Explain what the update is trying to reduce.</p>
+<p>On two training rows the losses are \(0.10\) and \(0.90\) before a step and \(0.25\) and \(0.60\) after it. Compute the change in each row’s loss and in their mean. Now evaluate the <em>same</em> before-and-after models on a dataset containing nine copies of the first row and one of the second. Does the step still improve the mean? Explain what the two results say about the objective the original update was designed to reduce.</p>
 <h3 id="s-4-4">4.4 Correct classifications and further training</h3>
-<p><strong>Deeper understanding.</strong> Every training example lies strictly on the correct side of a sigmoid classifier’s decision boundary. Does this imply zero cross-entropy loss or a zero gradient? Explain whether multiplying all weights and the bias by a factor greater than \(1\) could further reduce the loss without changing any predicted classes.</p>
+<p>Two examples have scores \(+1\) and \(-1\) and labels \(1\) and \(0\), respectively. Find the probability assigned to the observed label on each row and the mean cross-entropy. Now double every weight and the bias. Recompute the two quantities. What happens to accuracy? Use the direction of change to explain why reaching perfect training accuracy does not, by itself, settle when to stop training.</p>
+<h3 id="s-4-5">4.5 Recognizing an overshoot</h3>
+<p>To study step size on paper, use a one-parameter loss \(L(u)=(u-2)^2\) with derivative \(2(u-2)\). Start each experiment at \(u=0\). Take one step at rates \(0.25\), \(0.75\), and \(1.25\). Which steps cross the minimum? Which lower the loss? Take a second step at \(0.75\) and at \(1.25\). Compare the distances from the minimum to distinguish a recovering overshoot from a growing oscillation.</p>
+<details class="review-answers"><summary>Worked explanations</summary>
+<ol>
+<li><strong>One gradient-descent update.</strong> Subtracting half the gradient gives \((0.9,2.05,-0.7)\). In particular the negative derivative makes \(w_2\) increase. For \((1,0)\) the old score is \(1-0.5=0.5\) and the new score is \(0.9-0.7=0.2\). The sigmoid is increasing, so the probability falls. The second feature is zero and its term vanishes at both settings.</li>
+<li><strong>Learning rate and distance moved.</strong> The updates are \((-0.3,-0.4)\) and \((-0.03,-0.04)\), with lengths \(0.5\) and \(0.05\). For this update rule the distance moved equals \(\eta\) times the gradient norm. Recording that norm together with the rate recovers each step length. Recovering the direction would require the gradient components.</li>
+<li><strong>Average loss and individual losses.</strong> The row changes are \(+0.15\) and \(-0.30\). The original mean falls from \(0.50\) to \(0.425\). With nine copies of the first row the mean goes from \((9\cdot0.10+0.90)/10=0.18\) to \((9\cdot0.25+0.60)/10=0.285\). The original objective gave each of the two rows half the weight. The second evaluation gives nine tenths of the weight to the row that became more costly.</li>
+<li><strong>Correct classifications and further training.</strong> Both observed labels receive \(\sigma(1)\approx0.731\), so the mean loss is about \(0.313\). Doubling the parameters doubles the scores. Both observed labels now receive \(\sigma(2)\approx0.881\), and the loss is about \(0.127\). Both settings get both classes right. Scaling still improves the loss here because it increases confidence on every correct row. A stopping rule based on loss can therefore distinguish settings that accuracy ties.</li>
+<li><strong>Recognizing an overshoot.</strong> The initial derivative is \(-4\) and the initial loss is \(4\). The new positions are \(1,3,5\), with losses \(1,1,9\). The last two steps cross \(u=2\). At \(0.75\) the next iterate is \(3-0.75(2)=1.5\), so the distance from the minimum has gone from \(2\) to \(1\) to \(0.5\). At \(1.25\) the next iterate is \(5-1.25(6)=-2.5\), with distances \(2,3,4.5\). Both runs cross back, but only the first is moving closer on each step.</li>
+</ol>
+</details>
 <footer>
 <span>The Artificial Neuron · <a href="index.html">all readings</a></span>
 <span>Training with Gradient Descent</span>

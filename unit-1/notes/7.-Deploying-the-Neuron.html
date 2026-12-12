@@ -36,6 +36,13 @@ h3 { font-family: var(--sans); font-size: 15.5px; margin: 30px 0 8px; }
 h4.example { font-family: var(--sans); font-size: 15.5px; margin: 22px 0 6px; }
 h4.example .label { color: var(--njred); }
 .worked { margin: 0 0 22px; }
+.review-answers { margin-top: 24px; border-top: 1px solid var(--faint); }
+.review-answers summary { padding: 12px 0; color: var(--blue); font: bold 1em var(--sans); cursor: pointer; }
+.review-answers li { margin-bottom: 0.8em; }
+@media print {
+  .review-answers { break-before: page; }
+  .review-answers::details-content { display: block; content-visibility: visible; }
+}
 p { margin: 0; }
 p + p { text-indent: 1.6em; }
 .note { background: var(--paper); padding: 14px 18px; margin: 24px 0; }
@@ -368,19 +375,14 @@ table.tt th { background:#f0f4f8; }
 <p>The test accuracy describes performance on 2022–2024. It helps estimate performance on later days if their relationship between inputs and labels remains similar; it is not a guarantee about every future period.</p>
 <p>There is a limitation to this course example. The earlier whole-dataset experiments and warm November examples already used days from the test years. This training run excludes them from fitting and selection, but they are not entirely untouched data in the course’s development. In a new project, reserve the test set before exploring the data or making model choices. Revising the model in response to test results makes those results part of model selection.</p>
 <p>A truth table enumerates every possible input of a Boolean gate, so checking every row verifies the gate on its entire domain. Weather observations are a sample. We cannot check all future days, and taking more training steps cannot resolve conflicting labels at identical inputs. The fitted filter, the training procedure, and the evaluation split all matter when interpreting what a trained unit can do.</p>
-<h2 class="act" id="act-4">E. Practice</h2>
+<h2 class="act" id="act-4">E. Check your understanding</h2>
+<p>For each deployment decision, identify which observations were available when it was made.</p>
 <h3 id="s-4-1">4.1 Standardizing a new observation</h3>
-<p><strong>Short calculation and explanation.</strong> A feature had training-set mean \(20\) and standard deviation \(5\). A new observation has value \(30\). What standardized value should be passed to the deployed model? Explain why the saved training statistics must be used.</p>
+<p>A feature had training mean \(20\) and standard deviation \(5\). The fitted score is \(s=1.5z-1\). Compute the score and class for a new value of \(30\). Repeat using today’s batch mean \(30\) and standard deviation \(2\). How could changing only its batch companions affect tomorrow’s prediction?</p>
 <h3 id="s-4-2">4.2 Training, validation, and test data</h3>
-<p><strong>Multiple choice.</strong> Which procedure gives the clearest assessment of performance on unseen data?</p>
-<ol type="A">
-<li>Compute normalization statistics on the training set, choose the learning rate using validation results, and evaluate the selected model on the test set.</li>
-<li>Compute normalization statistics using all three sets, then choose the learning rate using validation results.</li>
-<li>Compute normalization statistics on the training set and choose the learning rate that gives the best test accuracy.</li>
-<li>Normalize the training, validation, and test sets independently using each set’s own statistics.</li>
-</ol>
+<p>A team standardizes all records before splitting, tries six learning rates, and reports the highest test accuracy. Which rows should supply the preprocessing statistics, weight updates, learning-rate choice, and final score? If the team already chose its winner using the test scores, how could it obtain an independent evaluation?</p>
 <h3 id="s-4-3">4.3 Choosing a saved checkpoint</h3>
-<p><strong>Application.</strong> Three saved checkpoints have the following losses:</p>
+<p>Three checkpoints from one run give these mean losses.</p>
 <div class="tables">
 <table class="tt">
 <tr><th style="text-align:left">Checkpoint</th><th style="text-align:right">Training loss</th><th style="text-align:right">Validation loss</th></tr>
@@ -389,15 +391,20 @@ table.tt th { background:#f0f4f8; }
 <tr><td style="text-align:left">C</td><td style="text-align:right">0.11</td><td style="text-align:right">0.29</td></tr>
 </table>
 </div>
-<p>Which checkpoint should be retained under early stopping based on validation loss? Explain how training loss can improve while validation loss worsens.</p>
+<p>Choose a checkpoint using validation loss. How did each loss change between your choice and the last checkpoint? Interpret the two changes. What should you save to reproduce the chosen model’s prediction on raw inputs next week?</p>
 <h3 id="s-4-4">4.4 Mini-batch updates</h3>
-<p><strong>Mark all that apply.</strong> Consider mini-batch training.</p>
-<ol type="A">
-<li>Every mini-batch update must decrease the full training loss.</li>
-<li>For equal-sized batches evaluated at the same parameters, averaging their gradients gives the full-batch gradient.</li>
-<li>Two successive mini-batch updates always produce the same parameters as one full-batch update.</li>
-<li>Smaller batches do not necessarily make an epoch faster.</li>
+<p>At a fixed setting, four rows have mean derivative \(+0.50\) for one weight. A fifth row has derivative \(-1.00\). Find the five-row mean and compare its sign with the simple average of the two batch means. Which way does a full-batch step move the weight? Why would two successive mini-batch updates require a fresh derivative?</p>
+<h3 id="s-4-5">4.5 Testing a model on a future year</h3>
+<p>You have six complete years of data and want to classify days in a future year. Propose a chronological training, validation, and test split. What does its test assess more directly than a random split of days from all six years? Why test on a whole year, and what uncertainty remains afterward?</p>
+<details class="review-answers"><summary>Worked explanations</summary>
+<ol>
+<li><strong>Standardizing a new observation.</strong> The saved filter gives \(z=(30-20)/5=2\), score \(2\), and class \(1\). Today’s filter gives \(z=(30-30)/2=0\), score \(-1\), and class \(0\). A feature value of \(30\) has acquired a different meaning for the same fitted weight. Changing the other rows in a batch could flip its prediction again. Saving the training means and standard deviations fixes the coordinate system used by the model.</li>
+<li><strong>Training, validation, and test data.</strong> Split first. Fit the filter on training inputs and apply that same filter to every split. Fit the weights on training rows, compare the six rates on validation rows, and evaluate the selected model on the reserved test rows. Selecting a winner from six test scores has used information from those labels. A fresh set of observations excluded from all the choices can provide an independent final score.</li>
+<li><strong>Choosing a saved checkpoint.</strong> B has the lowest validation loss, \(0.23\). From B to C the training loss falls by \(0.06\) while the validation loss rises by \(0.06\). The extra fitting helped the training sample and hurt performance on this validation sample. Save B’s weights and bias together with the input feature order and fitted preprocessing statistics. A raw observation must pass through the same transform before those parameters can reproduce B’s prediction.</li>
+<li><strong>Mini-batch updates.</strong> The four-row batch contributes a sum of \(4(0.50)=2\), so the five-row mean is \((2-1)/5=0.20\). A simple average of the batch means gives \((0.50-1)/2=-0.25\) and overweights the single last row. The full-batch step decreases the weight. With two successive updates the second gradient is evaluated at new parameters and needs to be computed there.</li>
+<li><strong>Testing a model on a future year.</strong> One split uses years 1 through 4 to fit the filter and weights, year 5 to select settings, and year 6 for the final score. It tests the chosen model on a later year it could never use during development. A random split instead mixes dates from all six years into development and evaluation. A full test year covers both halves of the calendar. Its score is still evidence from one year, whose weather may differ from later years.</li>
 </ol>
+</details>
 <footer>
 <span>The Artificial Neuron · <a href="index.html">all readings</a></span>
 <span>Deploying the Neuron</span>

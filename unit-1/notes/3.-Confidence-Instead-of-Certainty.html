@@ -36,6 +36,13 @@ h3 { font-family: var(--sans); font-size: 15.5px; margin: 30px 0 8px; }
 h4.example { font-family: var(--sans); font-size: 15.5px; margin: 22px 0 6px; }
 h4.example .label { color: var(--njred); }
 .worked { margin: 0 0 22px; }
+.review-answers { margin-top: 24px; border-top: 1px solid var(--faint); }
+.review-answers summary { padding: 12px 0; color: var(--blue); font: bold 1em var(--sans); cursor: pointer; }
+.review-answers li { margin-bottom: 0.8em; }
+@media print {
+  .review-answers { break-before: page; }
+  .review-answers::details-content { display: block; content-visibility: visible; }
+}
 p { margin: 0; }
 p + p { text-indent: 1.6em; }
 .note { background: var(--paper); padding: 14px 18px; margin: 24px 0; }
@@ -352,19 +359,27 @@ df = df.dropna(subset=FEATURES)</pre>
 <li>The hand-drawn line gets about nine days in ten right; a fitted line does a little better. Neither result establishes the best possible model. However, identical (high, low) pairs with different labels make perfect classification impossible from those two features alone.</li>
 <li>The unit outputs a predicted probability and has a linear boundary at a \(0.5\) cutoff. The parameters in these examples were chosen by hand; learning them requires a search procedure.</li>
 </ul>
-<h2 class="act" id="act-5">E. Practice</h2>
+<h2 class="act" id="act-5">E. Check your understanding</h2>
+<p>Here \(q\) denotes the probability of a warm-half day. Use class \(1\) for May through October and class \(0\) for November through April. The numerical examples below are constructed so that you can check them by hand.</p>
 <h3 id="s-5-1">5.1 Scores and sigmoid outputs</h3>
-<p><strong>Matching.</strong> Match each score condition to the corresponding sigmoid output.</p>
-<p>Score conditions: \(s&lt;0\); \(s=0\); \(s&gt;0\).</p>
-<p>Output conditions: \(q&gt;1/2\); \(q&lt;1/2\); \(q=1/2\).</p>
+<p>Three days receive scores \(-\ln 3\), \(0\), and \(\ln 3\). Before computing, place each warm-half probability below, at, or above \(1/2\). Now use \(\sigma(s)=1/(1+e^{-s})\) to find the exact values and give the three class predictions under the rule \(q\geq1/2\). How could you recover the probability at the negative score from the one at the positive score?</p>
 <h3 id="s-5-2">5.2 Assessing probability estimates</h3>
-<p><strong>Short explanation.</strong> A classifier assigns probability \(0.9\) to class \(1\), but the observed label is \(0\). Does this one observation establish that its probability estimates are unreliable? What evidence would help you assess predictions near \(0.9\)?</p>
+<p>A day given \(q=0.90\) turns out to be a cold-half day. How much probability had the model allowed for that outcome? Now suppose that among 100 other days given the same forecast, 48 of 50 dry days and 42 of 50 wet days have warm-half labels. Compare the observed fractions for all days, dry days, and wet days. What looks accurate in the pooled result? What would you check on a fresh set of days before trusting the forecast equally in both groups?</p>
 <h3 id="s-5-3">5.3 Temperature and predicted classes</h3>
-<p><strong>True or false, with explanation.</strong> For fixed scores, increasing the temperature in</p>
-<div class="math">\[ q=\sigma(s/T),\qquad T&gt;0, \]</div>
-<p>can change the predicted classes when the classification threshold is \(1/2\). Also describe how the probabilities change.</p>
+<p>Two scores are \(\ln 9\) and \(-\ln 9\). Predict how their probabilities move when \(T\) rises from \(1\) to \(2\) in \(q=\sigma(s/T)\). Compute the four probabilities and check the class decisions at a cutoff of \(0.5\). A weather display highlights a day only if \(q\geq0.8\). Would the same temperature change affect what the display highlights? Explain why the two cutoffs behave differently.</p>
 <h3 id="s-5-4">5.4 Using the month as a feature</h3>
-<p><strong>Application.</strong> The task is to infer the season label from weather measurements. The labels are defined by calendar month. A student adds the month as an input and obtains almost perfect accuracy. What information is the model using, and why does this result tell us little about its ability to infer the label from weather?</p>
+<p>Imagine a May day and a November day with identical values for every weather feature the classifier receives. What scores and probabilities must a fixed weather-only model give the two days? A second model also sees the month and classifies both days correctly. Design a comparison that tests how well a model infers the season from weather alone. Specify what gets removed, what stays fixed for evaluation, and why the two calendar labels can still be difficult to separate.</p>
+<h3 id="s-5-5">5.5 Reading a probability contour</h3>
+<p>For illustration, use the score \(s=(H-70)+2(L-50)\), where \(H\) and \(L\) are the daily high and low in degrees Fahrenheit, and take \(q=\sigma(s)\). Compare a day with \((H,L)=(74,48)\) with a day at \((70,50)\). Starting from the first day, lower the high by \(4\) degrees. By how much must the low change to keep the same probability? If only the high changes, which way does the probability move? Use your calculation to describe what information a single score preserves about the two temperatures.</p>
+<details class="review-answers"><summary>Worked explanations</summary>
+<ol>
+<li><strong>Scores and sigmoid outputs.</strong> The negative score gives \(1/(1+3)=1/4\), zero gives \(1/2\), and the positive score gives \(1/(1+1/3)=3/4\). The classes are \(0,1,1\) because equality is included. Reversing the sign complements the probability, \(\sigma(-s)=1-\sigma(s)\), so \(1-3/4=1/4\) checks the first result.</li>
+<li><strong>Assessing probability estimates.</strong> A cold-half day had probability \(0.10\). In the comparison group the warm-half fraction is \(90/100=0.90\) overall, \(48/50=0.96\) on dry days, and \(42/50=0.84\) on wet days. The overall frequency agrees with the forecast. The two groups depart from it in opposite directions. Record the group sizes and frequencies on more days given a similar forecast to see whether that pattern persists.</li>
+<li><strong>Temperature and predicted classes.</strong> At \(T=1\) the probabilities are \(0.90\) and \(0.10\). At \(T=2\) the positive exponent corresponds to \(\sqrt{9}=3\), giving \(0.75\) and \(0.25\). Both move toward \(0.5\). Positive temperature preserves the sign of each score, so the classes at \(0.5\) stay \(1\) and \(0\). Only the first day initially clears \(0.8\). Its probability then falls below the display cutoff.</li>
+<li><strong>Using the month as a feature.</strong> Identical weather inputs give an identical score and probability. The dates give opposite target labels. Train a version with weather measurements only, excluding the date, month, and quantities derived from the calendar. Compare both versions on the same held-out days with the same metric. The weather-only result measures the intended task. The month gives the second model direct access to the rule that defines the label.</li>
+<li><strong>Reading a probability contour.</strong> The scores are \(4+2(-2)=0\) and \(0+2(0)=0\). Both probabilities are \(1/2\). A fall of \(4\) in \(H\) is offset by a rise of \(2\) in \(L\). If \(L\) stays fixed, the score falls to \(-4\) and the probability falls below \(1/2\). A score preserves the weighted combination of temperatures. Several distinct highs and lows lie on the same contour and yield the same probability.</li>
+</ol>
+</details>
 <footer>
 <span>The Artificial Neuron · <a href="index.html">all readings</a></span>
 <span>Probabilities and the Sigmoid</span>

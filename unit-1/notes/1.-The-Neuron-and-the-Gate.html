@@ -36,6 +36,13 @@ h3 { font-family: var(--sans); font-size: 15.5px; margin: 30px 0 8px; }
 h4.example { font-family: var(--sans); font-size: 15.5px; margin: 22px 0 6px; }
 h4.example .label { color: var(--njred); }
 .worked { margin: 0 0 22px; }
+.review-answers { margin-top: 24px; border-top: 1px solid var(--faint); }
+.review-answers summary { padding: 12px 0; color: var(--blue); font: bold 1em var(--sans); cursor: pointer; }
+.review-answers li { margin-bottom: 0.8em; }
+@media print {
+  .review-answers { break-before: page; }
+  .review-answers::details-content { display: block; content-visibility: visible; }
+}
 p { margin: 0; }
 p + p { text-indent: 1.6em; }
 .note { background: var(--paper); padding: 14px 18px; margin: 24px 0; }
@@ -372,25 +379,27 @@ for a, b, expected in [(0,0,0), (0,1,0), (1,0,0), (1,1,1)]:
 <h3 id="s-3-6">3.6 Learning from errors</h3>
 <p>One more thread from the meeting: give yourself opportunities to learn from mistakes. Trying something, checking it, and adjusting helps you discover what you do and do not understand. There is a useful parallel with artificial neural networks: training repeatedly scores their outputs and adjusts their weights. People learn in more ways than this, but the practical advice holds: do the work, inspect your errors, and try again.</p>
 <p>The class also made a rough energy comparison. A human brain runs on about 20 watts, or about 175 kilowatt-hours over a year. For scale, a hypothetical training run using a million kilowatt-hours would use as much energy as roughly 5,700 years at that power. That compares energy, not years of learning: a brain uses energy for much more than education, and model training costs vary widely. When using computational tools, make your own attempts and examine the errors you find.</p>
-<h2 class="act" id="act-4">D. Practice</h2>
+<h2 class="act" id="act-4">D. Check your understanding</h2>
+<p>For the circuit questions, record the value on each wire. For the neuron questions, keep the incoming signals, their weights, and the output in separate columns. This makes it easier to tell which part of a model accounts for a prediction.</p>
 <h3 id="s-4-1">4.1 Biological analogues</h3>
-<p><strong>Matching.</strong> Match each component of the artificial neuron to its biological analogue.</p>
-<p>Components: input value; weight; weighted sum; threshold comparison.</p>
-<p>Analogues: synaptic strength; incoming activity; combined effect of incoming signals; condition for firing.</p>
+<p>A model cell receives two binary inputs. It multiplies the first by \(2\) and the second by \(-1\), adds the results, and fires if the sum reaches \(2\). Work out the sum and the output for \((1,0)\), \((1,1)\), and \((0,1)\). Use the first two rows to explain how an incoming signal can suppress firing. Which parts of your calculation represent synaptic strength, combined input, and the firing condition?</p>
 <h3 id="s-4-2">4.2 A circuit built from NAND gates</h3>
-<p><strong>Multiple choice.</strong> Which Boolean function does this circuit compute?</p>
-<div class="math">\[ \operatorname{NAND}\bigl(\operatorname{NAND}(a,a), \operatorname{NAND}(b,b)\bigr). \]</div>
-<p>Choices: AND; OR; XOR; NAND. Explain your choice without writing the complete truth table.</p>
+<p>Two wires carry \(u=\operatorname{NAND}(a,a)\) and \(v=\operatorname{NAND}(b,b)\). They feed a third gate with output \(\operatorname{NAND}(u,v)\). Trace \((a,b)=(0,1)\) through all three gates. Now reason backward from an output of \(0\). Which original inputs could have produced it? Name the function and choose one input that would distinguish it from XOR.</p>
 <h3 id="s-4-3">4.3 What a truth-table test establishes</h3>
-<p><strong>Multiple choice.</strong> A proposed two-input AND gate passes all four rows of its truth table. What does this establish?</p>
-<ol type="A">
-<li>It computes AND correctly for every binary input pair.</li>
-<li>It behaves correctly for every pair of real-valued inputs.</li>
-<li>Its weights and threshold are the only possible choices.</li>
-<li>It reproduces the behavior of a biological neuron.</li>
-</ol>
+<p>Two units both add their inputs. Unit A fires at a sum of at least \(1.5\), and unit B fires at a sum of at least \(2\). Check the four binary input pairs. What does this test establish about AND? Now allow each input to take any value between \(0\) and \(1\). Find a pair on which the units disagree, and describe the range of sums that produces a disagreement.</p>
 <h3 id="s-4-4">4.4 Information omitted by the representation</h3>
-<p><strong>Short explanation.</strong> Two patterns of incoming spikes differ in their timing, but our representation assigns them the same input vector. Can a fixed weighted-threshold neuron distinguish them? Explain what this reveals about the representation.</p>
+<p>Two input wires each deliver one spike. In trial A, wire 1 spikes at \(2\) milliseconds and wire 2 at \(8\). In trial B, the order is reversed. A data file records only the spike count on each wire. Write down both input vectors. Could any choice of weights and threshold tell which wire spiked first? Propose one additional binary feature and give a threshold rule that uses it to identify trial A.</p>
+<h3 id="s-4-5">4.5 Checking a one-bit adder</h3>
+<p>A proposed half adder uses OR for the sum bit \(s\) and AND for the carry bit \(c\). Its two output bits represent the number \(2c+s\). Before making a table, predict which input pair will expose an error. For all four pairs, compare \(2c+s\) with \(a+b\). Keep the carry gate and choose a replacement for the sum gate. Explain why the three passing rows could make the original design look convincing.</p>
+<details class="review-answers"><summary>Worked explanations</summary>
+<ol>
+<li><strong>Biological analogues.</strong> The three sums are \(2\), \(1\), and \(-1\), giving outputs \(1\), \(0\), and \(0\). Turning on the second input subtracts one from the sum. In the first row the cell is exactly at its firing threshold, so that subtraction changes its output. The weights represent synaptic strengths, the weighted sum represents the combined effect of the signals, and the comparison with \(2\) decides whether the model fires.</li>
+<li><strong>A circuit built from NAND gates.</strong> On \((0,1)\) the wires carry \(u=1\) and \(v=0\), and the last gate outputs \(1\). For that last gate to output \(0\), both its inputs must be \(1\). A NAND with its two inputs tied together outputs \(1\) only when that input is \(0\). Thus \((0,0)\) is the only original pair giving \(0\), which identifies OR. On \((1,1)\) this circuit gives \(1\) and XOR gives \(0\).</li>
+<li><strong>What a truth-table test establishes.</strong> The four sums are \(0,1,1,2\). Both units fire only on \((1,1)\), which exhausts the binary domain of AND. At \((0.8,0.8)\) the sum is \(1.6\), so A fires and B stays off. Every sum in \(1.5\leq x_1+x_2&lt;2\) separates them. Binary tests leave that entire interval unexamined.</li>
+<li><strong>Information omitted by the representation.</strong> Both records are \((1,1)\). Any fixed weights give the same sum on both records and hence the same output. Add a feature equal to \(1\) when wire 1 spikes before wire 2 and \(0\) otherwise. Give it weight \(1\), the count features weight \(0\), and set the threshold to \(1\). This works if the recording retains enough timing information to construct the new feature.</li>
+<li><strong>Checking a one-bit adder.</strong> In the order \((0,0),(0,1), (1,0),(1,1)\), the proposed outputs represent \(0,1,1,3\). The correct sums are \(0,1,1,2\). When both inputs are \(1\), the carry already accounts for both units of value, so the sum bit must be \(0\). XOR supplies the sum bit. OR agrees with XOR on every row containing at most one \(1\).</li>
+</ol>
+</details>
 <footer>
 <span>The Artificial Neuron · <a href="index.html">all readings</a></span>
 <span>The Neuron and the Gate</span>

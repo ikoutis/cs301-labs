@@ -33,6 +33,13 @@ h3 { font-family: var(--sans); font-size: 15.5px; margin: 30px 0 8px; }
 h4.example { font-family: var(--sans); font-size: 15.5px; margin: 22px 0 6px; }
 h4.example .label { color: var(--njred); }
 .worked { margin: 0 0 22px; }
+.review-answers { margin-top: 24px; border-top: 1px solid var(--faint); }
+.review-answers summary { padding: 12px 0; color: var(--blue); font: bold 1em var(--sans); cursor: pointer; }
+.review-answers li { margin-bottom: 0.8em; }
+@media print {
+  .review-answers { break-before: page; }
+  .review-answers::details-content { display: block; content-visibility: visible; }
+}
 p { margin: 0; }
 p + p { text-indent: 1.6em; }
 .note { background: var(--paper); padding: 14px 18px; margin: 24px 0; }
@@ -169,7 +176,7 @@ table.tt th { background:#f0f4f8; }
 <h1>The Artificial Neuron</h1>
 <p class="acts">Course notes · Unit I</p>
 </header>
-<p class="intro">These instructor-written notes are the course text for this unit. They include examples and questions discussed in class. The exams cover these notes and your assignment notebook. See the syllabus on Canvas for the schedule, grading, and other course information.</p>
+<p class="intro">These instructor-written notes are the course text for this unit. They include examples and questions discussed in class. Each reading ends with practice problems and worked explanations. The exams cover these notes and your assignment notebook. See the syllabus on Canvas for the schedule, grading, and other course information.</p>
 <p class="unit">Unit I studies artificial neurons, from logic gates and threshold models to probability, loss functions, gradient descent, evaluation, and small networks.</p>
 <ul class="meetings">
 <li><a href="1.-The-Neuron-and-the-Gate.html"><div class="mt">The Neuron and the Gate</div><div class="ma">Act 1 The Biological Neuron · Act 2 Logic Gates and Certainty · Act 3 Computing a Neuron, Approximately</div></a></li>

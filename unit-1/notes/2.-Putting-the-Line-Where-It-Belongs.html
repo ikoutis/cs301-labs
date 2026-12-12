@@ -36,6 +36,13 @@ h3 { font-family: var(--sans); font-size: 15.5px; margin: 30px 0 8px; }
 h4.example { font-family: var(--sans); font-size: 15.5px; margin: 22px 0 6px; }
 h4.example .label { color: var(--njred); }
 .worked { margin: 0 0 22px; }
+.review-answers { margin-top: 24px; border-top: 1px solid var(--faint); }
+.review-answers summary { padding: 12px 0; color: var(--blue); font: bold 1em var(--sans); cursor: pointer; }
+.review-answers li { margin-bottom: 0.8em; }
+@media print {
+  .review-answers { break-before: page; }
+  .review-answers::details-content { display: block; content-visibility: visible; }
+}
 p { margin: 0; }
 p + p { text-indent: 1.6em; }
 .note { background: var(--paper); padding: 14px 18px; margin: 24px 0; }
@@ -312,27 +319,27 @@ table.tt th { background:#f0f4f8; }
 <li>You chose parameters for AND and described the procedure. How could that procedure be implemented for a larger number of inputs?</li>
 <li>Which difficulty arose when you tried to fit XOR, and what might explain it?</li>
 </ul>
-<h2 class="act" id="act-4">D. Practice</h2>
+<h2 class="act" id="act-4">D. Check your understanding</h2>
+<p>Use \(s=w^Tx+b\) and predict class \(1\) whenever \(s\geq0\). Include a point on the boundary in your checks. The convention at equality matters in several of these problems.</p>
 <h3 id="s-4-1">4.1 Parameters and the decision boundary</h3>
-<p><strong>Multiple choice.</strong> A threshold neuron has four numerical input features, a nonzero weight vector, and a trainable bias. How many trainable parameters does it have, and what kind of decision boundary does it define?</p>
-<ol type="A">
-<li>Four parameters; a line.</li>
-<li>Four parameters; a hyperplane.</li>
-<li>Five parameters; a hyperplane.</li>
-<li>Five parameters; a curved surface.</li>
-</ol>
+<p>A unit has four inputs, each with its own trainable weight, and one trainable bias. Its current score is \(x_1+x_2+x_3+x_4-2.5\). How many parameters could training change? Write the equation of the boundary. To draw part of it on paper, fix \(x_3=1\) and \(x_4=0\). Where is the line in the remaining two coordinates? Which of their four binary pairs gives class \(1\)? Predict what happens to those four predictions if you also set \(x_3=0\).</p>
 <h3 id="s-4-2">4.2 Score, prediction, and threshold</h3>
-<p><strong>Short calculation.</strong> Let \(w=(2,-1)\), \(b=-1\), and \(x=(1,1)\). Compute \(s=w^Tx+b\), give the predicted class using the rule \(s\geq0\), and give the equivalent threshold \(\theta\).</p>
+<p>Let \(w=(2,-1)\) and \(b=-1\). For \((1,1)\) and \((1,2)\), compute the weighted sum \(w^Tx\), the score \(s\), and the predicted class. A classmate says that a score of zero means the unit outputs zero. Which row tests that statement? Write the equivalent rule comparing \(w^Tx\) with a threshold \(\theta\) and check the same row again.</p>
 <h3 id="s-4-3">4.3 Rescaling the parameters</h3>
-<p><strong>Mark all that apply.</strong> We multiply every weight and the bias by \(5\). Which statements must hold?</p>
-<ol type="A">
-<li>The decision boundary stays the same.</li>
-<li>Every input receives the same predicted class as before.</li>
-<li>Every input receives the same numerical score as before.</li>
-<li>The neuron can now represent more binary classification patterns.</li>
-</ol>
+<p>For the unit in the previous question, choose the two test points \((2,1)\) and \((1,1)\). Predict what happens to their scores and classes if every weight and the bias are multiplied by \(5\), then check. Repeat with a multiplier of \(-1\) applied to the original parameters. Use the two points to explain how a boundary can stay in place even when the class on one side changes.</p>
 <h3 id="s-4-4">4.4 Changing the threshold</h3>
-<p><strong>Short explanation.</strong> Keep the weights fixed and increase the threshold. Does the boundary move parallel to itself or rotate? Can an input previously classified as \(0\) become classified as \(1\)? Explain.</p>
+<p>A gate has weights \((1,2)\) and fires when \(x_1+2x_2\geq\theta\). You may adjust only \(\theta\). Find <em>every</em> threshold that gives AND on binary inputs. Explain which row sets each end of the interval and whether the endpoints belong to it. On a sketch, indicate how the boundary moves as you increase \(\theta\) through that interval.</p>
+<h3 id="s-4-5">4.5 Designing a three-input gate</h3>
+<p>A device should turn on when switch 1 is on and at least one of switches 2 and 3 is on. First try giving all three switches the same weight. Find two inputs with the same number of switches on that require opposite outputs. Then design a working gate. Verify your design by comparing the largest weighted sum of any negative row with the smallest weighted sum of any positive row.</p>
+<details class="review-answers"><summary>Worked explanations</summary>
+<ol>
+<li><strong>Parameters and the decision boundary.</strong> There are five trainable parameters, even though four currently have the same value. The boundary \(x_1+x_2+x_3+x_4=2.5\) is a hyperplane. Fixing the last two coordinates as given leaves \(x_1+x_2=1.5\), so only \((1,1)\) gives class \(1\). With both fixed coordinates zero the required sum is \(2.5\), beyond the largest binary sum of \(2\).</li>
+<li><strong>Score, prediction, and threshold.</strong> At \((1,1)\) the sum is \(1\), the score is \(0\), and the class is \(1\). At \((1,2)\) the sum is \(0\), the score is \(-1\), and the class is \(0\). The equivalent threshold is \(\theta=-b=1\). The first row meets it exactly. The score measures where the input lies relative to the boundary, and the comparison turns that number into a class.</li>
+<li><strong>Rescaling the parameters.</strong> The original scores are \(2\) and \(0\). Positive rescaling gives \(10\) and \(0\), so both points keep class \(1\). Multiplying by \(-1\) gives \(-2\) and \(0\), hence classes \(0\) and \(1\). Both rescalings preserve the zero set. A negative multiplier reverses the sign at every point off the boundary, while a point on the boundary still receives class \(1\) under the stated rule.</li>
+<li><strong>Changing the threshold.</strong> The negative rows have sums \(0,2,1\) and the positive row has sum \(3\). The full interval is \(2&lt;\theta\leq3\). At \(\theta=2\), \((0,1)\) fires incorrectly. At \(\theta=3\), \((1,1)\) still fires by equality. The lines \(x_2=(\theta-x_1)/2\) all have slope \(-1/2\). Raising \(\theta\) moves the line upward and shrinks the firing region.</li>
+<li><strong>Designing a three-input gate.</strong> The rows \((0,1,1)\) and \((1,1,0)\) would receive the same sum with equal weights, although only the second should fire. Weights \((2,1,1)\) and threshold \(3\) work. With switch 1 off, the sum is at most \(2\). With only switch 1 on, it is also \(2\). Every positive row has sum at least \(3\). These bounds verify all eight rows, including the positive rows exactly at the threshold.</li>
+</ol>
+</details>
 <footer>
 <span>The Artificial Neuron · <a href="index.html">all readings</a></span>
 <span>Threshold Units and Decision Boundaries</span>
