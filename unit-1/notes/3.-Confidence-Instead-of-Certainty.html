@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Probabilities and the Sigmoid — CS 301</title>
-<meta name="description" content="CS 301 Introduction to Data Science, NJIT. Course notes on Probabilities and the Sigmoid.">
+<title>Probabilities and the Sigmoid — The Artificial Neuron</title>
+<meta name="description" content="Course notes on Probabilities and the Sigmoid.">
 <meta name="cs301-meeting" content="3">
 <meta name="cs301-title" content="Probabilities and the Sigmoid">
 <meta name="cs301-acts" content="Act 1 Uncertainty in Measurements · Act 2 The Newark Weather Dataset · Act 3 The Sigmoid Function · Act 4 Interpreting Classification Errors">
@@ -159,11 +159,11 @@ table.tt th { background:#f0f4f8; }
 <a class="skip-link" href="#main">Skip to notes</a>
 <main class="page" id="main">
 <header class="titleblock">
-<p class="kicker">NJIT · CS 301 · INTRODUCTION TO DATA SCIENCE · FALL 2026 · UNIT I <a class="pdf" href="3.-Confidence-Instead-of-Certainty.pdf">PDF</a></p>
+<p class="kicker">The Artificial Neuron <a class="pdf" href="3.-Confidence-Instead-of-Certainty.pdf">PDF</a></p>
 <h1>Probabilities and the Sigmoid</h1>
 <p class="acts">A. Uncertainty in Measurements · B. The Newark Weather Dataset · C. The Sigmoid Function · D. Interpreting Classification Errors</p>
 </header>
-<aside class="note"><span class="lead">About these notes.</span> <p>These instructor-written notes are the course text for CS&nbsp;301 and are posted on Canvas after each meeting. They include examples and questions discussed in class. The exams cover these notes and your assignment notebook. See the syllabus for the schedule, grading, and other course information.</p>
+<aside class="note"><span class="lead">About these notes.</span> <p>These instructor-written notes are the course text for this unit and are posted on Canvas after each meeting. They include examples and questions discussed in class. The exams cover these notes and your assignment notebook. See the syllabus for the schedule, grading, and other course information.</p>
 </aside>
 <p>We built a unit that answers \(1\) or \(0\) and checked it against a truth table. We now turn to a real dataset, recorded a few miles from campus, and a unit whose output estimates the <em>probability</em> of a class.</p>
 <h2 class="act" id="act-1">A. Uncertainty in Measurements</h2>
@@ -366,7 +366,7 @@ df = df.dropna(subset=FEATURES)</pre>
 <h3 id="s-5-4">5.4 Using the month as a feature</h3>
 <p><strong>Application.</strong> The task is to infer the season label from weather measurements. The labels are defined by calendar month. A student adds the month as an input and obtains almost perfect accuracy. What information is the model using, and why does this result tell us little about its ability to infer the label from weather?</p>
 <footer>
-<span>CS 301 · <a href="index.html">all readings</a></span>
+<span>The Artificial Neuron · <a href="index.html">all readings</a></span>
 <span>Probabilities and the Sigmoid</span>
 </footer>
 </main>

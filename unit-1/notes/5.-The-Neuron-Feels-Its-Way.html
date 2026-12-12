@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Parameter Search and the Gradient — CS 301</title>
-<meta name="description" content="CS 301 Introduction to Data Science, NJIT. Course notes on Parameter Search and the Gradient.">
+<title>Parameter Search and the Gradient — The Artificial Neuron</title>
+<meta name="description" content="Course notes on Parameter Search and the Gradient.">
 <meta name="cs301-meeting" content="5">
 <meta name="cs301-title" content="Parameter Search and the Gradient">
 <meta name="cs301-acts" content="Act 1 Random and Grid Search · Act 2 Solving for Target Scores · Act 3 The Loss Surface and Gradient">
@@ -159,11 +159,11 @@ table.tt th { background:#f0f4f8; }
 <a class="skip-link" href="#main">Skip to notes</a>
 <main class="page" id="main">
 <header class="titleblock">
-<p class="kicker">NJIT · CS 301 · INTRODUCTION TO DATA SCIENCE · FALL 2026 · UNIT I <a class="pdf" href="5.-The-Neuron-Feels-Its-Way.pdf">PDF</a></p>
+<p class="kicker">The Artificial Neuron <a class="pdf" href="5.-The-Neuron-Feels-Its-Way.pdf">PDF</a></p>
 <h1>Parameter Search and the Gradient</h1>
 <p class="acts">A. Random and Grid Search · B. Solving for Target Scores · C. The Loss Surface and Gradient</p>
 </header>
-<aside class="note"><span class="lead">About these notes.</span> <p>These instructor-written notes are the course text for CS&nbsp;301 and are posted on Canvas after each meeting. They include examples and questions discussed in class. The exams cover these notes and your assignment notebook. See the syllabus for the schedule, grading, and other course information.</p>
+<aside class="note"><span class="lead">About these notes.</span> <p>These instructor-written notes are the course text for this unit and are posted on Canvas after each meeting. They include examples and questions discussed in class. The exams cover these notes and your assignment notebook. See the syllabus for the schedule, grading, and other course information.</p>
 </aside>
 <p>The cross-entropy loss lets us compare settings of a unit: a lower loss means its outputs fit the observed labels better under that measure. To find a better setting, we can try parameters at random, solve equations for chosen target scores, or use the slope of the loss to choose a direction. Each approach uses different information about the problem. The gradient collects the slopes with respect to every parameter, even when there are too many parameters to visualize together.</p>
 <aside class="note"><span class="lead">Where the temperature went.</span> <p>A question from Review Quiz 4: why does \(T\) not appear in the loss formula — is it absorbed by the score? For \(T &gt; 0\), dividing the score by \(T\) is the same as dividing all three of the unit’s numbers by \(T\):</p>
@@ -368,7 +368,7 @@ table.tt th { background:#f0f4f8; }
 <h3 id="s-4-4">4.4 A zero full-batch derivative</h3>
 <p><strong>Short explanation.</strong> The full-batch derivative with respect to one weight is zero. Must every training example’s contribution to that derivative also be zero? Explain a situation in which the contributions are nonzero but their average is zero.</p>
 <footer>
-<span>CS 301 · <a href="index.html">all readings</a></span>
+<span>The Artificial Neuron · <a href="index.html">all readings</a></span>
 <span>Parameter Search and the Gradient</span>
 </footer>
 </main>

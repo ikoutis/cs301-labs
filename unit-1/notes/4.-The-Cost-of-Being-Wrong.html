@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Likelihood and Cross-Entropy Loss — CS 301</title>
-<meta name="description" content="CS 301 Introduction to Data Science, NJIT. Course notes on Likelihood and Cross-Entropy Loss.">
+<title>Likelihood and Cross-Entropy Loss — The Artificial Neuron</title>
+<meta name="description" content="Course notes on Likelihood and Cross-Entropy Loss.">
 <meta name="cs301-meeting" content="4">
 <meta name="cs301-title" content="Likelihood and Cross-Entropy Loss">
 <meta name="cs301-acts" content="Act 1 Likelihood · Act 2 The Cross-Entropy Loss">
@@ -159,11 +159,11 @@ table.tt th { background:#f0f4f8; }
 <a class="skip-link" href="#main">Skip to notes</a>
 <main class="page" id="main">
 <header class="titleblock">
-<p class="kicker">NJIT · CS 301 · INTRODUCTION TO DATA SCIENCE · FALL 2026 · UNIT I <a class="pdf" href="4.-The-Cost-of-Being-Wrong.pdf">PDF</a></p>
+<p class="kicker">The Artificial Neuron <a class="pdf" href="4.-The-Cost-of-Being-Wrong.pdf">PDF</a></p>
 <h1>Likelihood and Cross-Entropy Loss</h1>
 <p class="acts">A. Likelihood · B. The Cross-Entropy Loss</p>
 </header>
-<aside class="note"><span class="lead">About these notes.</span> <p>These instructor-written notes are the course text for CS&nbsp;301 and are posted on Canvas after each meeting. They include examples and questions discussed in class. The exams cover these notes and your assignment notebook. See the syllabus for the schedule, grading, and other course information.</p>
+<aside class="note"><span class="lead">About these notes.</span> <p>These instructor-written notes are the course text for this unit and are posted on Canvas after each meeting. They include examples and questions discussed in class. The exams cover these notes and your assignment notebook. See the syllabus for the schedule, grading, and other course information.</p>
 </aside>
 <p>We asked whether a procedure could find the weights we had chosen by hand. We then built a weather classifier that gets 707 of 6,865 days wrong. How should we compare it with another setting?</p>
 <p>We need a single number that measures how well a setting predicts the labels, taking its confidence into account. We develop that measure through examples we can calculate by hand, then compare computed fits on the weather data.</p>
@@ -394,7 +394,7 @@ loss = np.mean(row_loss)</pre>
 <h3 id="s-3-4">3.4 Identical inputs with different labels</h3>
 <p><strong>Application and explanation.</strong> Fourteen training examples have exactly the same input vector: twelve have label \(1\), and two have label \(0\). A deterministic model must assign them the same probability \(q\). Which choice minimizes their average cross-entropy: \(q=1/2\), \(q=12/14\), or \(q=1\)? Explain why perfect classification of these examples is impossible using the available inputs.</p>
 <footer>
-<span>CS 301 · <a href="index.html">all readings</a></span>
+<span>The Artificial Neuron · <a href="index.html">all readings</a></span>
 <span>Likelihood and Cross-Entropy Loss</span>
 </footer>
 </main>
