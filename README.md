@@ -7,6 +7,13 @@ the datasets from this repository's public site,
 
 ## Contents
 
+The [CS 301 course notes](https://ikoutis.github.io/cs301-labs/) are available
+as HTML readings and PDFs for all three units.
+
+- [Unit I · The Artificial Neuron](https://ikoutis.github.io/cs301-labs/unit-1/notes/)
+- [Unit II · Graphs, Tensors, and AI Computing](https://ikoutis.github.io/cs301-labs/unit-2/notes/)
+- [Unit III · Learning Algorithms](https://ikoutis.github.io/cs301-labs/unit-3/notes/)
+
 - `unit-2/notebooks/`: the notebooks of Unit II. A meeting has one **class
   notebook** (`meeting-10-class.ipynb`), with the short Colab blocks that the
   groups run in class after the slides of each act, and one **full notebook**

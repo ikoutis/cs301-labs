@@ -3,7 +3,7 @@
 `newark-weather.csv` holds the daily weather at Newark Liberty International
 Airport, New Jersey: one row for each day from 2006-01-01 to 2024-12-31, 6,940
 days in all. It is a copy of
-<https://ikoutis.github.io/course-notes/artificial-neuron-notes/data/newark-weather.csv>,
+<https://ikoutis.github.io/cs301-labs/unit-1/notes/data/newark-weather.csv>,
 kept here so that the notebooks read every file from one site.
 
 - **Source:** NOAA, Global Historical Climatology Network Daily (GHCN-Daily),
