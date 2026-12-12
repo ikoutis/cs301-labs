@@ -443,7 +443,7 @@ for a, b, expected in [(0,0,0), (0,1,0), (1,0,0), (1,1,1)]:
 (() => {
   const {unit, current, readings} = JSON.parse(document.getElementById('reader-data').textContent);
   const main = document.querySelector('main.page');
-  const rail = document.createElement('aside');
+  const rail = document.createElement('div');
   rail.id = 'reader-rail';
   rail.className = 'reader-ui';
   rail.innerHTML = `<nav aria-label="Reading navigation">

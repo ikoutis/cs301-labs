@@ -1275,7 +1275,7 @@ No GPU in this session. CPU with 32 logical cores. Size 4096: 0.185 s. Size 512:
 (() => {
   const {unit, current, readings} = JSON.parse(document.getElementById('reader-data').textContent);
   const main = document.querySelector('main.page');
-  const rail = document.createElement('aside');
+  const rail = document.createElement('div');
   rail.id = 'reader-rail';
   rail.className = 'reader-ui';
   rail.innerHTML = `<nav aria-label="Reading navigation">
