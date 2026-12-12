@@ -477,38 +477,50 @@ pre.code,pre.snip { overflow-x:auto; }
 
 <h2 class="act" id="practice"><span class="num" data-no-math>J.</span> Check your understanding</h2>
 <p>Work out the arithmetic and state which quantities stay fixed before opening the explanations.</p>
-<ol class="review">
-<li>Three model predictions are 2, 4, and 6. Compute their equal average and their average with shares 0.5, 0.25, 0.25. What must be recomputed for a new input? How does this differ from averaging stored target values?</li>
-<li>The true value is 10, and two predictions are 10 and 20. Compute both member squared errors, their average, the ensemble squared error, and the disagreement term in the identity. Does the ensemble beat the best member?</li>
-<li>A predictor always returns 7 at one input whose target is 10. What changes if ten identical copies are averaged? Explain why counting members does not measure new evidence.</li>
-<li>For bootstrap draws C, F, C, A, H, F, C, E from rows A–H, count the distinct originals and the copies of C. Why must each draw copy the complete input–target pair? Does the absence of B make B unavailable for another learner's sample?</li>
-<li>Which ten-member regression comparison follows from squared-error algebra, and which is empirical? Use the three MSEs in the table. What do the three-member and four-member scores say about adding members?</li>
-<li>A pair and its weight are chosen for the lowest validation MSE. Can that same score be presented as an independent final test? Would examining the combined prediction only at <var>x</var> = 2.4 establish the validation MSE?</li>
-<li>How many dense-layer multiplications and neural parameters do four of the regression networks require? Why do these counts not determine their energy consumption or elapsed time?</li>
-<li>For Pair 2, account for all 349 correct ensemble answers using the error-overlap counts and the three successful resolutions when exactly one member is correct. Then obtain 349 by corrections and losses relative to B.</li>
-<li>On image 177, Pair 2 assigns class-1 probabilities 0.28032 and 0.57900, and class-9 probabilities 0.68118 and 0.36660. Compute both averages. Given that these are the largest ensemble components, which label wins? Why would averaging labels 1 and 9 be inappropriate?</li>
-<li>A teacher returns (0.70, 0.30), and a student returns (0.95, 0.05). Do they agree on a class? Do their distributions match? Compute CE, teacher entropy, and KL to four decimal places using natural logarithms.</li>
-<li>If the student exactly matches that soft teacher, which of CE and KL is zero? Why do CE and KL give identical student gradients when the teacher is fixed?</li>
-<li>In the one-logit example, take teacher probability 0.70, student probability 0.05, and learning rate 1. Compute the gradient and change in <var>z</var>. Why is the new probability not simply 0.05 + 0.65?</li>
-<li>Describe the input and target of student training. Which parameters change? Does the teacher still run when the trained student predicts? Why must validation image 177 stay out of the training updates?</li>
-<li>Compare the recorded teacher's 350 correct answers with the student's 346 out of 360. Compute the accuracy loss in percentage points and the parameter reduction. Why is 97.2% student–teacher agreement not the student's accuracy?</li>
+<ol class="review chapter-questions">
+<li><p class="review-question">Three model predictions are 2, 4, and 6. Compute their equal average and their average with shares 0.5, 0.25, 0.25. What must be recomputed for a new input? How does this differ from averaging stored target values?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 1</span></summary>
+<div class="answer-body"><p>The equal average is (2 + 4 + 6)/3 = 4; the weighted average is 0.5·2 + 0.25·4 + 0.25·6 = 3.5. Each model recomputes its prediction for a new input, then the ensemble recombines them. Stored targets stay fixed when only the query changes, although their attention shares may change.</p></div></details></li>
+<li><p class="review-question">The true value is 10, and two predictions are 10 and 20. Compute both member squared errors, their average, the ensemble squared error, and the disagreement term in the identity. Does the ensemble beat the best member?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 2</span></summary>
+<div class="answer-body"><p>The member squared errors are 0 and 100, averaging to 50. The ensemble predicts 15 and has squared error 25. Disagreement contributes (10 − 20)²/4 = 25, so 50 = 25 + 25. It beats the average member error but loses to the best member's zero error.</p></div></details></li>
+<li><p class="review-question">A predictor always returns 7 at one input whose target is 10. What changes if ten identical copies are averaged? Explain why counting members does not measure new evidence.</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 3</span></summary>
+<div class="answer-body"><p>The average stays 7 and squared error stays (7 − 10)² = 9. Duplicating the same prediction introduces no different response to the input. Even different responses need evaluation: they may share a mistake or introduce worse errors.</p></div></details></li>
+<li><p class="review-question">For bootstrap draws C, F, C, A, H, F, C, E from rows A–H, count the distinct originals and the copies of C. Why must each draw copy the complete input–target pair? Does the absence of B make B unavailable for another learner's sample?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 4</span></summary>
+<div class="answer-body"><p>There are five distinct originals, and C appears three times. Copying the input and target together preserves their observed relationship. B remains in the original pool and is eligible on every draw for another learner; it simply was not selected in this sample.</p></div></details></li>
+<li><p class="review-question">Which ten-member regression comparison follows from squared-error algebra, and which is empirical? Use the three MSEs in the table. What do the three-member and four-member scores say about adding members?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 5</span></summary>
+<div class="answer-body"><p>The ensemble's 0.126592 cannot exceed average member MSE 0.138576 by the squared-error identity. Its advantage over best-member MSE 0.129518 is observed. Moving from three members at 0.129579 to four at 0.130572 makes MSE worse, disproving monotonic improvement for these prefixes.</p></div></details></li>
+<li><p class="review-question">A pair and its weight are chosen for the lowest validation MSE. Can that same score be presented as an independent final test? Would examining the combined prediction only at <var>x</var> = 2.4 establish the validation MSE?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 6</span></summary>
+<div class="answer-body"><p>The choices have adapted to validation, so a separate untouched test is needed for independent final evaluation. Validation MSE averages squared errors across 160 observations. A single query illustrates one prediction and cannot replace that average.</p></div></details></li>
+<li><p class="review-question">How many dense-layer multiplications and neural parameters do four of the regression networks require? Why do these counts not determine their energy consumption or elapsed time?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 7</span></summary>
+<div class="answer-body"><p>Four networks require 4·288 = 1,152 counted multiplications and 4·321 = 1,284 neural parameters. The counts omit other operations and runtime costs. Hardware, parallel scheduling, power, and elapsed time are needed to assess speed and energy.</p></div></details></li>
+<li><p class="review-question">For Pair 2, account for all 349 correct ensemble answers using the error-overlap counts and the three successful resolutions when exactly one member is correct. Then obtain 349 by corrections and losses relative to B.</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 8</span></summary>
+<div class="answer-body"><p>The ensemble retains the 346 cases both members answer correctly, resolves 3 of the 9 cases with exactly one correct member, and rescues none of the 5 both miss: 346 + 3 = 349. Relative to B, it corrects 2 mistakes and loses 4 correct answers: 351 + 2 − 4 = 349.</p></div></details></li>
+<li><p class="review-question">On image 177, Pair 2 assigns class-1 probabilities 0.28032 and 0.57900, and class-9 probabilities 0.68118 and 0.36660. Compute both averages. Given that these are the largest ensemble components, which label wins? Why would averaging labels 1 and 9 be inappropriate?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 9</span></summary>
+<div class="answer-body"><p>The averages are 0.42966 for class 1 and 0.52389 for class 9. Class 9 wins, incorrectly for this digit-1 image. A digit label names a category; the numerical midpoint 5 does not express the models' support. The rule averages each class's probability, then selects a class.</p></div></details></li>
+<li><p class="review-question">A teacher returns (0.70, 0.30), and a student returns (0.95, 0.05). Do they agree on a class? Do their distributions match? Compute CE, teacher entropy, and KL to four decimal places using natural logarithms.</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 10</span></summary>
+<div class="answer-body"><p>Both select class 1, but the vectors differ. CE = −0.70 ln(0.95) − 0.30 ln(0.05) ≈ 0.9346. Entropy = −0.70 ln(0.70) − 0.30 ln(0.30) ≈ 0.6109. Their difference, evaluated before rounding, is KL ≈ 0.3238.</p></div></details></li>
+<li><p class="review-question">If the student exactly matches that soft teacher, which of CE and KL is zero? Why do CE and KL give identical student gradients when the teacher is fixed?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 11</span></summary>
+<div class="answer-body"><p>KL is zero; CE equals entropy, approximately 0.6109. Fixed teacher entropy does not depend on student parameters. Its derivative is zero, so subtracting it changes the displayed loss baseline without changing a student update.</p></div></details></li>
+<li><p class="review-question">In the one-logit example, take teacher probability 0.70, student probability 0.05, and learning rate 1. Compute the gradient and change in <var>z</var>. Why is the new probability not simply 0.05 + 0.65?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 12</span></summary>
+<div class="answer-body"><p>The gradient is 0.05 − 0.70 = −0.65, and the change in <var>z</var> is +0.65. Initially <var>z</var> = ln(0.05/0.95) ≈ −2.9444, so the new logit is about −2.2944 and the new sigmoid probability is about 0.0916. The update changes the logit, then probability is recomputed through a nonlinear function.</p></div></details></li>
+<li><p class="review-question">Describe the input and target of student training. Which parameters change? Does the teacher still run when the trained student predicts? Why must validation image 177 stay out of the training updates?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 13</span></summary>
+<div class="answer-body"><p>The input is a training image in the established representation; the target is the frozen teacher's probability vector for that image. Only student parameters update. Student-only prediction runs no teacher. Using image 177's target for training would remove its role as a held-out illustration of student behavior.</p></div></details></li>
+<li><p class="review-question">Compare the recorded teacher's 350 correct answers with the student's 346 out of 360. Compute the accuracy loss in percentage points and the parameter reduction. Why is 97.2% student–teacher agreement not the student's accuracy?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 14</span></summary>
+<div class="answer-body"><p>The loss is 4/360·100 ≈ 1.11 percentage points. Parameters fall from 2,420 to 1,210, a 50% reduction. Agreement compares student labels with teacher labels; accuracy compares them with true labels. A shared wrong answer increases agreement without increasing accuracy.</p></div></details></li>
 </ol>
-<details class="code answers"><summary>Worked explanations for the review questions</summary><div class="inner"><ol class="review">
-<li>The equal average is (2 + 4 + 6)/3 = 4; the weighted average is 0.5·2 + 0.25·4 + 0.25·6 = 3.5. Each model recomputes its prediction for a new input, then the ensemble recombines them. Stored targets stay fixed when only the query changes, although their attention shares may change.</li>
-<li>The member squared errors are 0 and 100, averaging to 50. The ensemble predicts 15 and has squared error 25. Disagreement contributes (10 − 20)²/4 = 25, so 50 = 25 + 25. It beats the average member error but loses to the best member's zero error.</li>
-<li>The average stays 7 and squared error stays (7 − 10)² = 9. Duplicating the same prediction introduces no different response to the input. Even different responses need evaluation: they may share a mistake or introduce worse errors.</li>
-<li>There are five distinct originals, and C appears three times. Copying the input and target together preserves their observed relationship. B remains in the original pool and is eligible on every draw for another learner; it simply was not selected in this sample.</li>
-<li>The ensemble's 0.126592 cannot exceed average member MSE 0.138576 by the squared-error identity. Its advantage over best-member MSE 0.129518 is observed. Moving from three members at 0.129579 to four at 0.130572 makes MSE worse, disproving monotonic improvement for these prefixes.</li>
-<li>The choices have adapted to validation, so a separate untouched test is needed for independent final evaluation. Validation MSE averages squared errors across 160 observations. A single query illustrates one prediction and cannot replace that average.</li>
-<li>Four networks require 4·288 = 1,152 counted multiplications and 4·321 = 1,284 neural parameters. The counts omit other operations and runtime costs. Hardware, parallel scheduling, power, and elapsed time are needed to assess speed and energy.</li>
-<li>The ensemble retains the 346 cases both members answer correctly, resolves 3 of the 9 cases with exactly one correct member, and rescues none of the 5 both miss: 346 + 3 = 349. Relative to B, it corrects 2 mistakes and loses 4 correct answers: 351 + 2 − 4 = 349.</li>
-<li>The averages are 0.42966 for class 1 and 0.52389 for class 9. Class 9 wins, incorrectly for this digit-1 image. A digit label names a category; the numerical midpoint 5 does not express the models' support. The rule averages each class's probability, then selects a class.</li>
-<li>Both select class 1, but the vectors differ. CE = −0.70 ln(0.95) − 0.30 ln(0.05) ≈ 0.9346. Entropy = −0.70 ln(0.70) − 0.30 ln(0.30) ≈ 0.6109. Their difference, evaluated before rounding, is KL ≈ 0.3238.</li>
-<li>KL is zero; CE equals entropy, approximately 0.6109. Fixed teacher entropy does not depend on student parameters. Its derivative is zero, so subtracting it changes the displayed loss baseline without changing a student update.</li>
-<li>The gradient is 0.05 − 0.70 = −0.65, and the change in <var>z</var> is +0.65. Initially <var>z</var> = ln(0.05/0.95) ≈ −2.9444, so the new logit is about −2.2944 and the new sigmoid probability is about 0.0916. The update changes the logit, then probability is recomputed through a nonlinear function.</li>
-<li>The input is a training image in the established representation; the target is the frozen teacher's probability vector for that image. Only student parameters update. Student-only prediction runs no teacher. Using image 177's target for training would remove its role as a held-out illustration of student behavior.</li>
-<li>The loss is 4/360·100 ≈ 1.11 percentage points. Parameters fall from 2,420 to 1,210, a 50% reduction. Agreement compares student labels with teacher labels; accuracy compares them with true labels. A shared wrong answer increases agreement without increasing accuracy.</li>
-</ol></div></details>
 <footer><span>Learning Algorithms</span><span>Learning together</span></footer></main><script>const NOTES_DATA={"source_sha256":"d538220cb7023730c631afdadf848c8d482d853942becbc54b7ffe8c482c12b5","row":177,"true_label":1,"pairs":[{"a":[3.908514543419365e-06,0.355354648094783,9.66803875369531e-08,5.843406792738677e-05,0.002368069923192737,4.559985738263132e-07,6.693760448912644e-07,0.12846349054687783,6.26852931469032e-05,0.5136875415045226],"b":[0.0006275143665118197,0.6886340377164174,6.616961354068262e-05,0.00023539292811714522,0.13777639775087897,7.563036691246707e-07,9.716154365150683e-07,0.00010146064190013646,0.0002945334459535864,0.17226276561757448],"names":["small / seed 3","small / seed 4"],"indices":[3,4]},{"a":[7.90142235938988e-06,0.28031697995330546,1.544229905877793e-05,0.0009254583015381336,0.03051282708213495,2.5005213240226304e-07,9.476320416794372e-07,0.004797648992917921,0.0022419724806437107,0.6811805717838677],"b":[7.109600658201628e-07,0.5790030865666722,0.00012315633562733872,0.0004905333570103845,0.006753710578900904,3.349395439491703e-10,4.7342632458665944e-07,0.04624023391395412,0.000783560979498375,0.36660453354700673],"names":["small / seed 1","small / seed 2"],"indices":[1,2]}],"teacher":[0.7,0.3]};
 /* All diagrams recompute small illustrative arithmetic locally. */
 (() => {
@@ -572,7 +584,7 @@ pre.code,pre.snip { overflow-x:auto; }
   window.preparePrint = function () {
     if (originals) return;
     originals = [];
-    document.querySelectorAll('details').forEach(original => {
+    document.querySelectorAll('details:not(.review-answer)').forEach(original => {
       const replacement = document.createElement('section');
       replacement.className = 'print-disclosure';
       const heading = document.createElement('h3');
@@ -641,12 +653,58 @@ pre.code,pre.snip { overflow-x:auto; }
   }
   @media (min-width:1141px) { #reader-close { display:none } }
 }
+/* Each question has its own native disclosure. */
+.review-answer { margin: 4px 0 16px; }
+.review-answer > summary {
+  display: list-item;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 8px 4px;
+  color: #174f85;
+  cursor: pointer;
+  font: 600 0.95em/1.45 var(--sans, system-ui, sans-serif);
+}
+.review-answer > summary:focus-visible { outline: 2px solid #174f85; outline-offset: 2px; }
+.review-answer > summary:hover { text-decoration: underline; }
+.review-answer .answer-hide, .review-answer .answer-print,
+.review-answer[open] .answer-show { display: none; }
+.review-answer[open] .answer-hide { display: inline; }
+.review-answer .answer-number {
+  position: absolute; width: 1px; height: 1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.review-answer > .answer-body {
+  padding: 6px 14px; border-left: 2px solid #bdcee0;
+}
+.review-answer > .answer-body > p { display: block; margin: 0 0 0.4em; }
+.review-answer > .answer-body > :last-child { margin-bottom: 0; }
+@media print {
+  .chapter-questions > li { break-inside: avoid; }
+  .review-answer { margin: 4px 0 10px; }
+  .review-answer > summary { display: block; color: inherit; padding: 0; break-after: avoid; }
+  .review-answer .answer-show, .review-answer[open] .answer-hide, .review-answer .answer-number { display: none; }
+  .review-answer .answer-print { display: inline; }
+  .review-answer::details-content { display: block; content-visibility: visible; }
+  .review-answer > .answer-body { padding: 0; border: 0; }
+}
 </style>
 <script type="application/json" id="reader-data">{"unit": "III", "current": "meeting-25.html", "readings": [["meeting-21.html", "Models, data, and validation"], ["meeting-22.html", "Neural machines"], ["meeting-23.html", "Memory, similarity, and search"], ["meeting-24.html", "Attention, Fixed and Learned"], ["meeting-25.html", "Learning together"], ["meeting-26.html", "Decision trees and attribute importance"], ["meeting-27.html", "Learning without teachers"]]}</script>
 <script>// The builder supplies the unit catalog. Keep the document usable without JS.
 (() => {
   const {unit, current, readings} = JSON.parse(document.getElementById('reader-data').textContent);
   const main = document.querySelector('main.page');
+  // Include all explanations in print and restore the reader's choices afterward.
+  let closedAnswers;
+  window.addEventListener('beforeprint', () => {
+    if (closedAnswers) return;
+    closedAnswers = [...main.querySelectorAll('details.review-answer:not([open])')];
+    closedAnswers.forEach(answer => { answer.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    closedAnswers?.forEach(answer => { answer.open = false; });
+    closedAnswers = undefined;
+  });
   const rail = document.createElement('div');
   rail.id = 'reader-rail';
   rail.className = 'reader-ui';

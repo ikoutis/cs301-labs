@@ -36,13 +36,6 @@ h3 { font-family: var(--sans); font-size: 15.5px; margin: 30px 0 8px; }
 h4.example { font-family: var(--sans); font-size: 15.5px; margin: 22px 0 6px; }
 h4.example .label { color: var(--njred); }
 .worked { margin: 0 0 22px; }
-.review-answers { margin-top: 24px; border-top: 1px solid var(--faint); }
-.review-answers summary { padding: 12px 0; color: var(--blue); font: bold 1em var(--sans); cursor: pointer; }
-.review-answers li { margin-bottom: 0.8em; }
-@media print {
-  .review-answers { break-before: page; }
-  .review-answers::details-content { display: block; content-visibility: visible; }
-}
 p { margin: 0; }
 p + p { text-indent: 1.6em; }
 .note { background: var(--paper); padding: 14px 18px; margin: 24px 0; }
@@ -379,8 +372,12 @@ table.tt th { background:#f0f4f8; }
 <p>For each deployment decision, identify which observations were available when it was made.</p>
 <h3 id="s-4-1">4.1 Standardizing a new observation</h3>
 <p>A feature had training mean \(20\) and standard deviation \(5\). The fitted score is \(s=1.5z-1\). Compute the score and class for a new value of \(30\). Repeat using today’s batch mean \(30\) and standard deviation \(2\). How could changing only its batch companions affect tomorrow’s prediction?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 1</span></summary>
+<div class="answer-body"><p>The saved filter gives \(z=(30-20)/5=2\), score \(2\), and class \(1\). Today’s filter gives \(z=(30-30)/2=0\), score \(-1\), and class \(0\). A feature value of \(30\) has acquired a different meaning for the same fitted weight. Changing the other rows in a batch could flip its prediction again. Saving the training means and standard deviations fixes the coordinate system used by the model.</p></div></details>
 <h3 id="s-4-2">4.2 Training, validation, and test data</h3>
 <p>A team standardizes all records before splitting, tries six learning rates, and reports the highest test accuracy. Which rows should supply the preprocessing statistics, weight updates, learning-rate choice, and final score? If the team already chose its winner using the test scores, how could it obtain an independent evaluation?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 2</span></summary>
+<div class="answer-body"><p>Split first. Fit the filter on training inputs and apply that same filter to every split. Fit the weights on training rows, compare the six rates on validation rows, and evaluate the selected model on the reserved test rows. Selecting a winner from six test scores has used information from those labels. A fresh set of observations excluded from all the choices can provide an independent final score.</p></div></details>
 <h3 id="s-4-3">4.3 Choosing a saved checkpoint</h3>
 <p>Three checkpoints from one run give these mean losses.</p>
 <div class="tables">
@@ -392,19 +389,16 @@ table.tt th { background:#f0f4f8; }
 </table>
 </div>
 <p>Choose a checkpoint using validation loss. How did each loss change between your choice and the last checkpoint? Interpret the two changes. What should you save to reproduce the chosen model’s prediction on raw inputs next week?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 3</span></summary>
+<div class="answer-body"><p>B has the lowest validation loss, \(0.23\). From B to C the training loss falls by \(0.06\) while the validation loss rises by \(0.06\). The extra fitting helped the training sample and hurt performance on this validation sample. Save B’s weights and bias together with the input feature order and fitted preprocessing statistics. A raw observation must pass through the same transform before those parameters can reproduce B’s prediction.</p></div></details>
 <h3 id="s-4-4">4.4 Mini-batch updates</h3>
 <p>At a fixed setting, four rows have mean derivative \(+0.50\) for one weight. A fifth row has derivative \(-1.00\). Find the five-row mean and compare its sign with the simple average of the two batch means. Which way does a full-batch step move the weight? Why would two successive mini-batch updates require a fresh derivative?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 4</span></summary>
+<div class="answer-body"><p>The four-row batch contributes a sum of \(4(0.50)=2\), so the five-row mean is \((2-1)/5=0.20\). A simple average of the batch means gives \((0.50-1)/2=-0.25\) and overweights the single last row. The full-batch step decreases the weight. With two successive updates the second gradient is evaluated at new parameters and needs to be computed there.</p></div></details>
 <h3 id="s-4-5">4.5 Testing a model on a future year</h3>
 <p>You have six complete years of data and want to classify days in a future year. Propose a chronological training, validation, and test split. What does its test assess more directly than a random split of days from all six years? Why test on a whole year, and what uncertainty remains afterward?</p>
-<details class="review-answers"><summary>Worked explanations</summary>
-<ol>
-<li><strong>Standardizing a new observation.</strong> The saved filter gives \(z=(30-20)/5=2\), score \(2\), and class \(1\). Today’s filter gives \(z=(30-30)/2=0\), score \(-1\), and class \(0\). A feature value of \(30\) has acquired a different meaning for the same fitted weight. Changing the other rows in a batch could flip its prediction again. Saving the training means and standard deviations fixes the coordinate system used by the model.</li>
-<li><strong>Training, validation, and test data.</strong> Split first. Fit the filter on training inputs and apply that same filter to every split. Fit the weights on training rows, compare the six rates on validation rows, and evaluate the selected model on the reserved test rows. Selecting a winner from six test scores has used information from those labels. A fresh set of observations excluded from all the choices can provide an independent final score.</li>
-<li><strong>Choosing a saved checkpoint.</strong> B has the lowest validation loss, \(0.23\). From B to C the training loss falls by \(0.06\) while the validation loss rises by \(0.06\). The extra fitting helped the training sample and hurt performance on this validation sample. Save B’s weights and bias together with the input feature order and fitted preprocessing statistics. A raw observation must pass through the same transform before those parameters can reproduce B’s prediction.</li>
-<li><strong>Mini-batch updates.</strong> The four-row batch contributes a sum of \(4(0.50)=2\), so the five-row mean is \((2-1)/5=0.20\). A simple average of the batch means gives \((0.50-1)/2=-0.25\) and overweights the single last row. The full-batch step decreases the weight. With two successive updates the second gradient is evaluated at new parameters and needs to be computed there.</li>
-<li><strong>Testing a model on a future year.</strong> One split uses years 1 through 4 to fit the filter and weights, year 5 to select settings, and year 6 for the final score. It tests the chosen model on a later year it could never use during development. A random split instead mixes dates from all six years into development and evaluation. A full test year covers both halves of the calendar. Its score is still evidence from one year, whose weather may differ from later years.</li>
-</ol>
-</details>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 5</span></summary>
+<div class="answer-body"><p>One split uses years 1 through 4 to fit the filter and weights, year 5 to select settings, and year 6 for the final score. It tests the chosen model on a later year it could never use during development. A random split instead mixes dates from all six years into development and evaluation. A full test year covers both halves of the calendar. Its score is still evidence from one year, whose weather may differ from later years.</p></div></details>
 <footer>
 <span>The Artificial Neuron · <a href="index.html">all readings</a></span>
 <span>Deploying the Neuron</span>
@@ -451,12 +445,58 @@ table.tt th { background:#f0f4f8; }
   }
   @media (min-width:1141px) { #reader-close { display:none } }
 }
+/* Each question has its own native disclosure. */
+.review-answer { margin: 4px 0 16px; }
+.review-answer > summary {
+  display: list-item;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 8px 4px;
+  color: #174f85;
+  cursor: pointer;
+  font: 600 0.95em/1.45 var(--sans, system-ui, sans-serif);
+}
+.review-answer > summary:focus-visible { outline: 2px solid #174f85; outline-offset: 2px; }
+.review-answer > summary:hover { text-decoration: underline; }
+.review-answer .answer-hide, .review-answer .answer-print,
+.review-answer[open] .answer-show { display: none; }
+.review-answer[open] .answer-hide { display: inline; }
+.review-answer .answer-number {
+  position: absolute; width: 1px; height: 1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.review-answer > .answer-body {
+  padding: 6px 14px; border-left: 2px solid #bdcee0;
+}
+.review-answer > .answer-body > p { display: block; margin: 0 0 0.4em; }
+.review-answer > .answer-body > :last-child { margin-bottom: 0; }
+@media print {
+  .chapter-questions > li { break-inside: avoid; }
+  .review-answer { margin: 4px 0 10px; }
+  .review-answer > summary { display: block; color: inherit; padding: 0; break-after: avoid; }
+  .review-answer .answer-show, .review-answer[open] .answer-hide, .review-answer .answer-number { display: none; }
+  .review-answer .answer-print { display: inline; }
+  .review-answer::details-content { display: block; content-visibility: visible; }
+  .review-answer > .answer-body { padding: 0; border: 0; }
+}
 </style>
 <script type="application/json" id="reader-data">{"unit": "I", "current": "7.-Deploying-the-Neuron.html", "readings": [["1.-The-Neuron-and-the-Gate.html", "The Neuron and the Gate"], ["2.-Putting-the-Line-Where-It-Belongs.html", "Threshold Units and Decision Boundaries"], ["3.-Confidence-Instead-of-Certainty.html", "Probabilities and the Sigmoid"], ["4.-The-Cost-of-Being-Wrong.html", "Likelihood and Cross-Entropy Loss"], ["5.-The-Neuron-Feels-Its-Way.html", "Parameter Search and the Gradient"], ["6.-Taught,-Not-Written.html", "Training with Gradient Descent"], ["7.-Deploying-the-Neuron.html", "Deploying the Neuron"], ["8.-More-Than-One-Neuron.html", "More Than One Neuron"]]}</script>
 <script>// The builder supplies the unit catalog. Keep the document usable without JS.
 (() => {
   const {unit, current, readings} = JSON.parse(document.getElementById('reader-data').textContent);
   const main = document.querySelector('main.page');
+  // Include all explanations in print and restore the reader's choices afterward.
+  let closedAnswers;
+  window.addEventListener('beforeprint', () => {
+    if (closedAnswers) return;
+    closedAnswers = [...main.querySelectorAll('details.review-answer:not([open])')];
+    closedAnswers.forEach(answer => { answer.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    closedAnswers?.forEach(answer => { answer.open = false; });
+    closedAnswers = undefined;
+  });
   const rail = document.createElement('div');
   rail.id = 'reader-rail';
   rail.className = 'reader-ui';

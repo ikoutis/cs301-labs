@@ -36,13 +36,6 @@ h3 { font-family: var(--sans); font-size: 15.5px; margin: 30px 0 8px; }
 h4.example { font-family: var(--sans); font-size: 15.5px; margin: 22px 0 6px; }
 h4.example .label { color: var(--njred); }
 .worked { margin: 0 0 22px; }
-.review-answers { margin-top: 24px; border-top: 1px solid var(--faint); }
-.review-answers summary { padding: 12px 0; color: var(--blue); font: bold 1em var(--sans); cursor: pointer; }
-.review-answers li { margin-bottom: 0.8em; }
-@media print {
-  .review-answers { break-before: page; }
-  .review-answers::details-content { display: block; content-visibility: visible; }
-}
 p { margin: 0; }
 p + p { text-indent: 1.6em; }
 .note { background: var(--paper); padding: 14px 18px; margin: 24px 0; }
@@ -323,23 +316,24 @@ table.tt th { background:#f0f4f8; }
 <p>Use \(s=w^Tx+b\) and predict class \(1\) whenever \(s\geq0\). Include a point on the boundary in your checks. The convention at equality matters in several of these problems.</p>
 <h3 id="s-4-1">4.1 Parameters and the decision boundary</h3>
 <p>A unit has four inputs, each with its own trainable weight, and one trainable bias. Its current score is \(x_1+x_2+x_3+x_4-2.5\). How many parameters could training change? Write the equation of the boundary. To draw part of it on paper, fix \(x_3=1\) and \(x_4=0\). Where is the line in the remaining two coordinates? Which of their four binary pairs gives class \(1\)? Predict what happens to those four predictions if you also set \(x_3=0\).</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 1</span></summary>
+<div class="answer-body"><p>There are five trainable parameters, even though four currently have the same value. The boundary \(x_1+x_2+x_3+x_4=2.5\) is a hyperplane. Fixing the last two coordinates as given leaves \(x_1+x_2=1.5\), so only \((1,1)\) gives class \(1\). With both fixed coordinates zero the required sum is \(2.5\), beyond the largest binary sum of \(2\).</p></div></details>
 <h3 id="s-4-2">4.2 Score, prediction, and threshold</h3>
 <p>Let \(w=(2,-1)\) and \(b=-1\). For \((1,1)\) and \((1,2)\), compute the weighted sum \(w^Tx\), the score \(s\), and the predicted class. A classmate says that a score of zero means the unit outputs zero. Which row tests that statement? Write the equivalent rule comparing \(w^Tx\) with a threshold \(\theta\) and check the same row again.</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 2</span></summary>
+<div class="answer-body"><p>At \((1,1)\) the sum is \(1\), the score is \(0\), and the class is \(1\). At \((1,2)\) the sum is \(0\), the score is \(-1\), and the class is \(0\). The equivalent threshold is \(\theta=-b=1\). The first row meets it exactly. The score measures where the input lies relative to the boundary, and the comparison turns that number into a class.</p></div></details>
 <h3 id="s-4-3">4.3 Rescaling the parameters</h3>
 <p>For the unit in the previous question, choose the two test points \((2,1)\) and \((1,1)\). Predict what happens to their scores and classes if every weight and the bias are multiplied by \(5\), then check. Repeat with a multiplier of \(-1\) applied to the original parameters. Use the two points to explain how a boundary can stay in place even when the class on one side changes.</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 3</span></summary>
+<div class="answer-body"><p>The original scores are \(2\) and \(0\). Positive rescaling gives \(10\) and \(0\), so both points keep class \(1\). Multiplying by \(-1\) gives \(-2\) and \(0\), hence classes \(0\) and \(1\). Both rescalings preserve the zero set. A negative multiplier reverses the sign at every point off the boundary, while a point on the boundary still receives class \(1\) under the stated rule.</p></div></details>
 <h3 id="s-4-4">4.4 Changing the threshold</h3>
 <p>A gate has weights \((1,2)\) and fires when \(x_1+2x_2\geq\theta\). You may adjust only \(\theta\). Find <em>every</em> threshold that gives AND on binary inputs. Explain which row sets each end of the interval and whether the endpoints belong to it. On a sketch, indicate how the boundary moves as you increase \(\theta\) through that interval.</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 4</span></summary>
+<div class="answer-body"><p>The negative rows have sums \(0,2,1\) and the positive row has sum \(3\). The full interval is \(2&lt;\theta\leq3\). At \(\theta=2\), \((0,1)\) fires incorrectly. At \(\theta=3\), \((1,1)\) still fires by equality. The lines \(x_2=(\theta-x_1)/2\) all have slope \(-1/2\). Raising \(\theta\) moves the line upward and shrinks the firing region.</p></div></details>
 <h3 id="s-4-5">4.5 Designing a three-input gate</h3>
 <p>A device should turn on when switch 1 is on and at least one of switches 2 and 3 is on. First try giving all three switches the same weight. Find two inputs with the same number of switches on that require opposite outputs. Then design a working gate. Verify your design by comparing the largest weighted sum of any negative row with the smallest weighted sum of any positive row.</p>
-<details class="review-answers"><summary>Worked explanations</summary>
-<ol>
-<li><strong>Parameters and the decision boundary.</strong> There are five trainable parameters, even though four currently have the same value. The boundary \(x_1+x_2+x_3+x_4=2.5\) is a hyperplane. Fixing the last two coordinates as given leaves \(x_1+x_2=1.5\), so only \((1,1)\) gives class \(1\). With both fixed coordinates zero the required sum is \(2.5\), beyond the largest binary sum of \(2\).</li>
-<li><strong>Score, prediction, and threshold.</strong> At \((1,1)\) the sum is \(1\), the score is \(0\), and the class is \(1\). At \((1,2)\) the sum is \(0\), the score is \(-1\), and the class is \(0\). The equivalent threshold is \(\theta=-b=1\). The first row meets it exactly. The score measures where the input lies relative to the boundary, and the comparison turns that number into a class.</li>
-<li><strong>Rescaling the parameters.</strong> The original scores are \(2\) and \(0\). Positive rescaling gives \(10\) and \(0\), so both points keep class \(1\). Multiplying by \(-1\) gives \(-2\) and \(0\), hence classes \(0\) and \(1\). Both rescalings preserve the zero set. A negative multiplier reverses the sign at every point off the boundary, while a point on the boundary still receives class \(1\) under the stated rule.</li>
-<li><strong>Changing the threshold.</strong> The negative rows have sums \(0,2,1\) and the positive row has sum \(3\). The full interval is \(2&lt;\theta\leq3\). At \(\theta=2\), \((0,1)\) fires incorrectly. At \(\theta=3\), \((1,1)\) still fires by equality. The lines \(x_2=(\theta-x_1)/2\) all have slope \(-1/2\). Raising \(\theta\) moves the line upward and shrinks the firing region.</li>
-<li><strong>Designing a three-input gate.</strong> The rows \((0,1,1)\) and \((1,1,0)\) would receive the same sum with equal weights, although only the second should fire. Weights \((2,1,1)\) and threshold \(3\) work. With switch 1 off, the sum is at most \(2\). With only switch 1 on, it is also \(2\). Every positive row has sum at least \(3\). These bounds verify all eight rows, including the positive rows exactly at the threshold.</li>
-</ol>
-</details>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 5</span></summary>
+<div class="answer-body"><p>The rows \((0,1,1)\) and \((1,1,0)\) would receive the same sum with equal weights, although only the second should fire. Weights \((2,1,1)\) and threshold \(3\) work. With switch 1 off, the sum is at most \(2\). With only switch 1 on, it is also \(2\). Every positive row has sum at least \(3\). These bounds verify all eight rows, including the positive rows exactly at the threshold.</p></div></details>
 <footer>
 <span>The Artificial Neuron · <a href="index.html">all readings</a></span>
 <span>Threshold Units and Decision Boundaries</span>
@@ -386,12 +380,58 @@ table.tt th { background:#f0f4f8; }
   }
   @media (min-width:1141px) { #reader-close { display:none } }
 }
+/* Each question has its own native disclosure. */
+.review-answer { margin: 4px 0 16px; }
+.review-answer > summary {
+  display: list-item;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 8px 4px;
+  color: #174f85;
+  cursor: pointer;
+  font: 600 0.95em/1.45 var(--sans, system-ui, sans-serif);
+}
+.review-answer > summary:focus-visible { outline: 2px solid #174f85; outline-offset: 2px; }
+.review-answer > summary:hover { text-decoration: underline; }
+.review-answer .answer-hide, .review-answer .answer-print,
+.review-answer[open] .answer-show { display: none; }
+.review-answer[open] .answer-hide { display: inline; }
+.review-answer .answer-number {
+  position: absolute; width: 1px; height: 1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.review-answer > .answer-body {
+  padding: 6px 14px; border-left: 2px solid #bdcee0;
+}
+.review-answer > .answer-body > p { display: block; margin: 0 0 0.4em; }
+.review-answer > .answer-body > :last-child { margin-bottom: 0; }
+@media print {
+  .chapter-questions > li { break-inside: avoid; }
+  .review-answer { margin: 4px 0 10px; }
+  .review-answer > summary { display: block; color: inherit; padding: 0; break-after: avoid; }
+  .review-answer .answer-show, .review-answer[open] .answer-hide, .review-answer .answer-number { display: none; }
+  .review-answer .answer-print { display: inline; }
+  .review-answer::details-content { display: block; content-visibility: visible; }
+  .review-answer > .answer-body { padding: 0; border: 0; }
+}
 </style>
 <script type="application/json" id="reader-data">{"unit": "I", "current": "2.-Putting-the-Line-Where-It-Belongs.html", "readings": [["1.-The-Neuron-and-the-Gate.html", "The Neuron and the Gate"], ["2.-Putting-the-Line-Where-It-Belongs.html", "Threshold Units and Decision Boundaries"], ["3.-Confidence-Instead-of-Certainty.html", "Probabilities and the Sigmoid"], ["4.-The-Cost-of-Being-Wrong.html", "Likelihood and Cross-Entropy Loss"], ["5.-The-Neuron-Feels-Its-Way.html", "Parameter Search and the Gradient"], ["6.-Taught,-Not-Written.html", "Training with Gradient Descent"], ["7.-Deploying-the-Neuron.html", "Deploying the Neuron"], ["8.-More-Than-One-Neuron.html", "More Than One Neuron"]]}</script>
 <script>// The builder supplies the unit catalog. Keep the document usable without JS.
 (() => {
   const {unit, current, readings} = JSON.parse(document.getElementById('reader-data').textContent);
   const main = document.querySelector('main.page');
+  // Include all explanations in print and restore the reader's choices afterward.
+  let closedAnswers;
+  window.addEventListener('beforeprint', () => {
+    if (closedAnswers) return;
+    closedAnswers = [...main.querySelectorAll('details.review-answer:not([open])')];
+    closedAnswers.forEach(answer => { answer.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    closedAnswers?.forEach(answer => { answer.open = false; });
+    closedAnswers = undefined;
+  });
   const rail = document.createElement('div');
   rail.id = 'reader-rail';
   rail.className = 'reader-ui';

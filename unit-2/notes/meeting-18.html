@@ -340,14 +340,27 @@ for category_index, delta in events:
 </tbody></table>
 <p>The state of one running sketch does not grow with the number of events when <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> are fixed. Storing one sketch per observation is a different task and still grows with the number of observations. Map storage can sometimes be traded for reproducible generation, but generating map entries itself takes work and must preserve the intended distribution and consistency.</p>
 <p>For the word vectors, we might want every pairwise distance to meet a tolerance, or we might care about retaining the nearest neighbors. Those requirements are different, as the examples showed. Before choosing the dimension, we need to specify the dataset or stream summaries, the distance convention, the tolerance, and the failure probability. We can then compare the measured errors and the storage and computation costs for that particular task.</p>
-<details class="code"><summary>Self-checks and worked answers</summary><div class="inner">
-<p><strong>1. Why is a fresh map for every point wrong for this construction?</strong> Pair differences must be mapped by the same linear transformation. With different maps, subtracting the outputs does not equal the shared-map image of the input difference.</p>
-<p><strong>2. If a map works for every pair in one experiment, will the next map also work?</strong> Not necessarily. The guarantee concerns probability over draws, and the experiment observes one draw.</p>
-<p><strong>3. Does retaining 99.99% of PCA variance preserve every pair within 1%?</strong> No. The close-pair example loses an entire separation in a direction that contributes very little total variance.</p>
-<p><strong>4. Do pair-failure events have to be independent for the union bound?</strong> No. The probability of any failure is at most the sum of individual failure probabilities even when events are dependent.</p>
-<p><strong>5. What changes when an event count decreases by two?</strong> Subtract twice the appropriate row of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math> from the sketch. The same linear update formula applies.</p>
-<p><strong>6. Does an exact sketch merge imply exact distances?</strong> No. The merge yields exactly the sketch of the combined vector, up to arithmetic rounding. That sketch can still distort geometric quantities.</p>
-</div></details>
+<h2 class="act" id="practice">I. Check your understanding</h2>
+<ol class="review chapter-questions">
+<li><p class="review-question">Why is a fresh map for every point wrong for this construction?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 1</span></summary>
+<div class="answer-body"><p>Pair differences must be mapped by the same linear transformation. With different maps, subtracting the outputs does not equal the shared-map image of the input difference.</p></div></details></li>
+<li><p class="review-question">If a map works for every pair in one experiment, will the next map also work?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 2</span></summary>
+<div class="answer-body"><p>Not necessarily. The guarantee concerns probability over draws, and the experiment observes one draw.</p></div></details></li>
+<li><p class="review-question">Does retaining 99.99% of PCA variance preserve every pair within 1%?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 3</span></summary>
+<div class="answer-body"><p>No. The close-pair example loses an entire separation in a direction that contributes very little total variance.</p></div></details></li>
+<li><p class="review-question">Do pair-failure events have to be independent for the union bound?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 4</span></summary>
+<div class="answer-body"><p>No. The probability of any failure is at most the sum of individual failure probabilities even when events are dependent.</p></div></details></li>
+<li><p class="review-question">What changes when an event count decreases by two?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 5</span></summary>
+<div class="answer-body"><p>Subtract twice the appropriate row of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math> from the sketch. The same linear update formula applies.</p></div></details></li>
+<li><p class="review-question">Does an exact sketch merge imply exact distances?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 6</span></summary>
+<div class="answer-body"><p>No. The merge yields exactly the sketch of the combined vector, up to arithmetic rounding. That sketch can still distort geometric quantities.</p></div></details></li>
+</ol>
 <h3>Further reading and data</h3>
 <p>Dasgupta and Gupta's <a href="https://web.stanford.edu/class/cs114/readings/JL-Dasgupta.pdf">elementary proof</a> develops a concentration argument for Johnson-Lindenstrauss embeddings. Achlioptas's <a href="https://cgi.di.uoa.gr/~optas/papers/jl.pdf">binary-coin constructions</a> study simple random maps. Woodruff's <a href="https://arxiv.org/abs/1411.4357">Sketching as a Tool for Numerical Linear Algebra</a> surveys broader uses of linear sketches. The selected word vectors come from the course copy of <a href="https://nlp.stanford.edu/projects/glove/">GloVe</a>; synthetic examples and generator settings are identified where used.</p>
 <footer><span>Graphs, Tensors, and AI Computing</span><span>Random Projections and Streaming</span></footer></main><script>'use strict';
@@ -365,7 +378,7 @@ function drawProjection(){
  document.getElementById('projection-chart').innerHTML=s;document.getElementById('projection-output').textContent='Angle: '+angle+'°. Original squared distance: 4. Projected squared distance: '+(4*Math.sin(t)**2).toFixed(3)+'.';
 }
 document.getElementById('projection-angle')?.addEventListener('input',drawProjection);drawProjection();
-window.preparePrint=function(){document.activeElement?.blur();document.querySelectorAll('details').forEach(x=>x.open=true);const x=document.getElementById('projection-angle');if(x){x.value=45;drawProjection();}};
+window.preparePrint=function(){document.activeElement?.blur();document.querySelectorAll('details:not(.review-answer)').forEach(x=>x.open=true);const x=document.getElementById('projection-angle');if(x){x.value=45;drawProjection();}};
 window.addEventListener('beforeprint',preparePrint);document.documentElement.dataset.ready='yes';
 </script><!-- CS301 contents -->
 <style>/* Keep all navigation outside the printed text. */
@@ -408,12 +421,58 @@ window.addEventListener('beforeprint',preparePrint);document.documentElement.dat
   }
   @media (min-width:1141px) { #reader-close { display:none } }
 }
+/* Each question has its own native disclosure. */
+.review-answer { margin: 4px 0 16px; }
+.review-answer > summary {
+  display: list-item;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 8px 4px;
+  color: #174f85;
+  cursor: pointer;
+  font: 600 0.95em/1.45 var(--sans, system-ui, sans-serif);
+}
+.review-answer > summary:focus-visible { outline: 2px solid #174f85; outline-offset: 2px; }
+.review-answer > summary:hover { text-decoration: underline; }
+.review-answer .answer-hide, .review-answer .answer-print,
+.review-answer[open] .answer-show { display: none; }
+.review-answer[open] .answer-hide { display: inline; }
+.review-answer .answer-number {
+  position: absolute; width: 1px; height: 1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.review-answer > .answer-body {
+  padding: 6px 14px; border-left: 2px solid #bdcee0;
+}
+.review-answer > .answer-body > p { display: block; margin: 0 0 0.4em; }
+.review-answer > .answer-body > :last-child { margin-bottom: 0; }
+@media print {
+  .chapter-questions > li { break-inside: avoid; }
+  .review-answer { margin: 4px 0 10px; }
+  .review-answer > summary { display: block; color: inherit; padding: 0; break-after: avoid; }
+  .review-answer .answer-show, .review-answer[open] .answer-hide, .review-answer .answer-number { display: none; }
+  .review-answer .answer-print { display: inline; }
+  .review-answer::details-content { display: block; content-visibility: visible; }
+  .review-answer > .answer-body { padding: 0; border: 0; }
+}
 </style>
 <script type="application/json" id="reader-data">{"unit": "II", "current": "meeting-18.html", "readings": [["meeting-10.html", "Data as Arrays"], ["meeting-11.html", "Neurons as Matrices"], ["meeting-12.html", "Big O and the Machine"], ["meeting-13.html", "Solving Linear Systems"], ["meeting-14.html", "Exploring Data with Matrix Products"], ["meeting-15.html", "Unit II Essentials"], ["meeting-16.html", "Dimensionality, PCA, and PageRank"], ["meeting-17.html", "Representations"], ["meeting-18.html", "Random Projections and Streaming"]]}</script>
 <script>// The builder supplies the unit catalog. Keep the document usable without JS.
 (() => {
   const {unit, current, readings} = JSON.parse(document.getElementById('reader-data').textContent);
   const main = document.querySelector('main.page');
+  // Include all explanations in print and restore the reader's choices afterward.
+  let closedAnswers;
+  window.addEventListener('beforeprint', () => {
+    if (closedAnswers) return;
+    closedAnswers = [...main.querySelectorAll('details.review-answer:not([open])')];
+    closedAnswers.forEach(answer => { answer.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    closedAnswers?.forEach(answer => { answer.open = false; });
+    closedAnswers = undefined;
+  });
   const rail = document.createElement('div');
   rail.id = 'reader-rail';
   rail.className = 'reader-ui';

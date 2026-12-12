@@ -451,6 +451,21 @@ new = alpha * (G @ old) + (1 - alpha) * u
 
 <p>We can now read the matrix product in terms of the four-page example: each column specifies how a sender divides its score, and each row adds the shares arriving at a receiver. PageRank uses those new scores in the next round and includes the restart contribution each time. The graph × data calculation therefore expresses the same local message passing that we first followed at A and C.</p>
 </section>
+
+<section class="sheet">
+<h2 class="act" id="practice">K. Check your understanding</h2>
+<ol class="review chapter-questions">
+<li><p class="review-question">Consider the centered points (−2, −2), (0, 0), and (2, 2). Predict their total squared reconstruction error after orthogonal projection onto the diagonal line through them. Compute the error if you use the horizontal axis instead. How many coordinates are needed to represent this particular cloud exactly?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 1</span></summary>
+<div class="answer-body"><p>Projection onto the diagonal moves none of the points, so the total error is zero. On the horizontal axis the vertical coordinates −2, 0, and 2 are lost, giving a total squared error of 4 + 0 + 4 = 8. One coordinate along the diagonal suffices. The choice of direction determines whether a one-dimensional description is exact.</p></div></details></li>
+<li><p class="review-question">A 120-by-80 matrix is exactly an outer product <var>uv</var><sup>T</sup>. To apply it to one vector of length 80, compare storing and multiplying the dense matrix with evaluating <var>u</var>(<var>v</var><sup>T</sup><var>x</var>). Count stored values and multiplications for each method. What changes if the outer product only approximates the matrix?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 2</span></summary>
+<div class="answer-body"><p>The dense matrix stores 9,600 values and its product uses 9,600 multiplications. The factors store 120 + 80 = 200 values. The inner dot product costs 80 multiplications and scaling <var>u</var> costs 120 more. For an exact factorization the outputs agree up to rounding. For an approximation the cheaper calculation applies the approximate matrix, so reconstruction or prediction error must also be checked.</p></div></details></li>
+<li><p class="review-question">Page A links equally to B and C. B and C each link only to A. Begin with scores (0.6, 0.3, 0.1) in A, B, C order. Trace the incoming score at each page after one link-following step. Then keep 70% of those scores and distribute the remaining 30% uniformly. Check the total.</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 3</span></summary>
+<div class="answer-body"><p>A receives 0.3 + 0.1 = 0.4. B and C each receive half of A's 0.6, giving (0.4, 0.3, 0.3). Multiplying by 0.7 and adding 0.1 per page gives (0.38, 0.31, 0.31), which sums to one. Following an edge distributes the sender's mass and restart redistributes its stated share across all pages.</p></div></details></li>
+</ol>
+</section>
 </main><!-- CS301 contents -->
 <style>/* Keep all navigation outside the printed text. */
 #reader-rail, #reader-bar, #reader-dialog { display:none }
@@ -492,12 +507,58 @@ new = alpha * (G @ old) + (1 - alpha) * u
   }
   @media (min-width:1141px) { #reader-close { display:none } }
 }
+/* Each question has its own native disclosure. */
+.review-answer { margin: 4px 0 16px; }
+.review-answer > summary {
+  display: list-item;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 8px 4px;
+  color: #174f85;
+  cursor: pointer;
+  font: 600 0.95em/1.45 var(--sans, system-ui, sans-serif);
+}
+.review-answer > summary:focus-visible { outline: 2px solid #174f85; outline-offset: 2px; }
+.review-answer > summary:hover { text-decoration: underline; }
+.review-answer .answer-hide, .review-answer .answer-print,
+.review-answer[open] .answer-show { display: none; }
+.review-answer[open] .answer-hide { display: inline; }
+.review-answer .answer-number {
+  position: absolute; width: 1px; height: 1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.review-answer > .answer-body {
+  padding: 6px 14px; border-left: 2px solid #bdcee0;
+}
+.review-answer > .answer-body > p { display: block; margin: 0 0 0.4em; }
+.review-answer > .answer-body > :last-child { margin-bottom: 0; }
+@media print {
+  .chapter-questions > li { break-inside: avoid; }
+  .review-answer { margin: 4px 0 10px; }
+  .review-answer > summary { display: block; color: inherit; padding: 0; break-after: avoid; }
+  .review-answer .answer-show, .review-answer[open] .answer-hide, .review-answer .answer-number { display: none; }
+  .review-answer .answer-print { display: inline; }
+  .review-answer::details-content { display: block; content-visibility: visible; }
+  .review-answer > .answer-body { padding: 0; border: 0; }
+}
 </style>
 <script type="application/json" id="reader-data">{"unit": "II", "current": "meeting-16.html", "readings": [["meeting-10.html", "Data as Arrays"], ["meeting-11.html", "Neurons as Matrices"], ["meeting-12.html", "Big O and the Machine"], ["meeting-13.html", "Solving Linear Systems"], ["meeting-14.html", "Exploring Data with Matrix Products"], ["meeting-15.html", "Unit II Essentials"], ["meeting-16.html", "Dimensionality, PCA, and PageRank"], ["meeting-17.html", "Representations"], ["meeting-18.html", "Random Projections and Streaming"]]}</script>
 <script>// The builder supplies the unit catalog. Keep the document usable without JS.
 (() => {
   const {unit, current, readings} = JSON.parse(document.getElementById('reader-data').textContent);
   const main = document.querySelector('main.page');
+  // Include all explanations in print and restore the reader's choices afterward.
+  let closedAnswers;
+  window.addEventListener('beforeprint', () => {
+    if (closedAnswers) return;
+    closedAnswers = [...main.querySelectorAll('details.review-answer:not([open])')];
+    closedAnswers.forEach(answer => { answer.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    closedAnswers?.forEach(answer => { answer.open = false; });
+    closedAnswers = undefined;
+  });
   const rail = document.createElement('div');
   rail.id = 'reader-rail';
   rail.className = 'reader-ui';

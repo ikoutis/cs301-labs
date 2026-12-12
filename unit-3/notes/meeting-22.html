@@ -428,7 +428,38 @@ with torch.inference_mode():
 <p>This time sigmoid turns logits into probabilities for interpretation and thresholding. There is no backward call and no optimizer step. Predicting all 120 validation rows leaves the learned parameters unchanged.</p>
 
 <h2 class="act" id="review">J. Check your understanding</h2>
-<ol class="review"><li>What distinguishes a weight, a bias, an activation function, and a hidden-layer width? Why can activation values change during prediction while these stay fixed?</li><li>For the tiny network, why does a derivative of minus 0.103184 increase a weight under gradient descent?</li><li>What has changed immediately after backpropagation? What changes after the optimizer step?</li><li>Why can a large learning rate increase the loss even when the negative gradient points downhill locally?</li><li>With 240 training rows and batch size 32, how many updates occur in an epoch? What changes if the batch size is 240?</li><li>Why do eight predictions made together not count as eight training updates? How could batching improve predictions per second while delaying one request?</li><li>Why can a checkpoint have lower log loss but lower classification accuracy than another?</li><li>What does 100% training accuracy mean in the random-label example? What evidence tests generalization?</li><li>Which comparison in the noisy-regression experiment demonstrates overfitting? Why is “large versus small” insufficient?</li><li>Why are logits passed directly to the PyTorch loss, but converted with sigmoid when making probability predictions?</li></ol>
+<ol class="review chapter-questions">
+<li><p class="review-question">What distinguishes a weight, a bias, an activation function, and a hidden-layer width? Why can activation values change during prediction while these stay fixed?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 1</span></summary>
+<div class="answer-body"><p>A weight scales an input and a bias shifts the weighted sum. Training learns those numbers. The activation function maps the sum to an output, and the chosen layer width counts its units. During prediction the fitted network stays fixed while new inputs produce new intermediate sums and activation values.</p></div></details></li>
+<li><p class="review-question">For the tiny network, why does a derivative of minus 0.103184 increase a weight under gradient descent?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 2</span></summary>
+<div class="answer-body"><p>The update subtracts the learning rate times the derivative. Starting at 0.5 with rate 0.5 gives 0.5 − 0.5 × (−0.103184) = 0.551592. The negative slope means a small increase in that weight lowers the loss locally when the other parameters are fixed.</p></div></details></li>
+<li><p class="review-question">What has changed immediately after backpropagation? What changes after the optimizer step?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 3</span></summary>
+<div class="answer-body"><p>Backpropagation computes and stores derivatives of the current loss at the current parameters. The optimizer step then uses those derivatives to change the parameters. A fresh forward pass measures the resulting prediction and loss.</p></div></details></li>
+<li><p class="review-question">Why can a large learning rate increase the loss even when the negative gradient points downhill locally?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 4</span></summary>
+<div class="answer-body"><p>The gradient gives the slope at the starting point. A long step can cross a low region and finish where the loss is higher. Compare the loss after the proposed step or retry from the same starting point with a smaller rate.</p></div></details></li>
+<li><p class="review-question">With 240 training rows and batch size 32, how many updates occur in an epoch? What changes if the batch size is 240?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 5</span></summary>
+<div class="answer-body"><p>With the final partial batch retained, 240 = 7 × 32 + 16 gives eight batches and eight updates. With batch size 240 there is one full-batch update per epoch. Both passes use all 240 rows, and the smaller batches change the parameters between groups.</p></div></details></li>
+<li><p class="review-question">Why do eight predictions made together not count as eight training updates? How could batching improve predictions per second while delaying one request?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 6</span></summary>
+<div class="answer-body"><p>Predicting runs a forward pass with fixed parameters. Batching can exploit parallel computation and spread overhead across eight outputs. An individual request may still wait for the batch to fill, so greater throughput can coexist with greater waiting time.</p></div></details></li>
+<li><p class="review-question">Why can a checkpoint have lower log loss but lower classification accuracy than another?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 7</span></summary>
+<div class="answer-body"><p>Log loss uses the probability assigned to each observed class. Accuracy counts which side of a cutoff each score occupies. Reducing the penalty on a confident error can improve mean log loss even if another row crosses the cutoff in the wrong direction.</p></div></details></li>
+<li><p class="review-question">What does 100% training accuracy mean in the random-label example? What evidence tests generalization?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 8</span></summary>
+<div class="answer-body"><p>A perfect training score shows that the model reproduced the particular random labels it saw. Test on independently labeled held-out examples. Random labels supply no repeatable relationship between inputs and targets, so memorizing training rows gives no reason to expect a comparable test score.</p></div></details></li>
+<li><p class="review-question">Which comparison in the noisy-regression experiment demonstrates overfitting? Why is “large versus small” insufficient?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 9</span></summary>
+<div class="answer-body"><p>Compare the large network with its own earlier checkpoint on the same split. Training MSE fell from 0.07094 to 0.01888 while validation MSE rose from 0.14313 to 0.25658. That divergence shows later fitting hurt validation performance. Comparing two architectures only at their final checkpoints answers a different question.</p></div></details></li>
+<li><p class="review-question">Why are logits passed directly to the PyTorch loss, but converted with sigmoid when making probability predictions?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 10</span></summary>
+<div class="answer-body"><p>The training loss <code>BCEWithLogitsLoss</code> combines sigmoid and binary cross-entropy in a numerically stable calculation. It expects a raw logit. At prediction time, applying sigmoid converts that logit to a class-1 probability for interpretation or thresholding.</p></div></details></li>
+</ol>
 
 <section class="sources-block"><h2 class="act" id="resources">Notebook, review, and sources</h2>
 <p><a href="https://colab.research.google.com/github/ikoutis/cs301-labs/blob/main/unit-3/notebooks/meeting-22-neural-machines.ipynb">Open the companion notebook in Colab</a> to run the experiments. Before changing a setting, predict what will happen to training and validation performance. The <a href="https://njit.instructure.com/courses/67357/quizzes/171331">neural machines review quiz</a> and <a href="https://njit.instructure.com/courses/67357/assignments/771029">in-class notes upload</a> are in the class module.</p>
@@ -504,7 +535,7 @@ function regressionLoss(){const m=DATA.regression.results.large,p=plot(0,2500,0,
  figure('regression-loss-chart','Training and validation through time',`Line graph of the large regression network's mean squared errors. The horizontal axis is epoch count, from zero to 2500, and the vertical axis is MSE, from zero to 0.4. The solid blue training curve with circle markers generally falls, with occasional spikes. The dashed rust-colored validation curve with cross markers first falls, reaches its best checked value ${fmt(best.valid_mse,5)} at epoch ${best.epoch}, and later rises to ${fmt(m.valid_mse,5)}. Training MSE at those two states falls from ${fmt(best.train_mse,5)} to ${fmt(m.train_mse,5)}. A vertical dotted line marks epoch ${best.epoch}. This comparison of the same model at two times demonstrates overfitting in this run.`,p.axes+legend([['Training MSE',BLUE],['Validation MSE',ORANGE,'7 5']])+line(p,[[best.epoch,0],[best.epoch,.4]],'#626b74','2 5')+line(p,tr,BLUE)+line(p,va,ORANGE,'7 5')+sampledMarks(p,tr,BLUE,'circle',10)+sampledMarks(p,va,ORANGE,'cross',10));
 }
 const printDisclosures=[];
-function preparePrint(){document.querySelectorAll('details').forEach(e=>{const box=document.createElement('div');box.className=e.className+' print-disclosure';const heading=document.createElement('h3');heading.textContent=e.querySelector('summary').textContent;box.append(heading);Array.from(e.children).filter(c=>c.tagName!=='SUMMARY').forEach(c=>box.append(c.cloneNode(true)));e.replaceWith(box);printDisclosures.push([box,e]);});$('activation-choice').value='relu';$('budget-choice').value='400';comparison();$('random-choice').value='large';random();$('regression-choice').value='best';regression('best');regression('late','regression-late-chart');document.querySelectorAll('.math-access').forEach(e=>{e.setAttribute('role','img');e.setAttribute('aria-label','Mathematical expression: '+e.dataset.spoken);});}
+function preparePrint(){document.querySelectorAll('details:not(.review-answer)').forEach(e=>{const box=document.createElement('div');box.className=e.className+' print-disclosure';const heading=document.createElement('h3');heading.textContent=e.querySelector('summary').textContent;box.append(heading);Array.from(e.children).filter(c=>c.tagName!=='SUMMARY').forEach(c=>box.append(c.cloneNode(true)));e.replaceWith(box);printDisclosures.push([box,e]);});$('activation-choice').value='relu';$('budget-choice').value='400';comparison();$('random-choice').value='large';random();$('regression-choice').value='best';regression('best');regression('late','regression-late-chart');document.querySelectorAll('.math-access').forEach(e=>{e.setAttribute('role','img');e.setAttribute('aria-label','Mathematical expression: '+e.dataset.spoken);});}
 moons();activations();network();tiny();landscape();comparison();random();regression();regressionLoss();
 $('activation-choice').addEventListener('change',comparison);$('budget-choice').addEventListener('change',comparison);$('random-choice').addEventListener('change',random);$('regression-choice').addEventListener('change',e=>regression(e.target.value));
 window.addEventListener('beforeprint',preparePrint);window.addEventListener('afterprint',()=>{while(printDisclosures.length){const [box,original]=printDisclosures.pop();box.replaceWith(original);}document.querySelectorAll('.math-access').forEach(e=>{e.removeAttribute('role');e.removeAttribute('aria-label');});});document.documentElement.dataset.ready='yes';
@@ -549,12 +580,58 @@ window.addEventListener('beforeprint',preparePrint);window.addEventListener('aft
   }
   @media (min-width:1141px) { #reader-close { display:none } }
 }
+/* Each question has its own native disclosure. */
+.review-answer { margin: 4px 0 16px; }
+.review-answer > summary {
+  display: list-item;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 8px 4px;
+  color: #174f85;
+  cursor: pointer;
+  font: 600 0.95em/1.45 var(--sans, system-ui, sans-serif);
+}
+.review-answer > summary:focus-visible { outline: 2px solid #174f85; outline-offset: 2px; }
+.review-answer > summary:hover { text-decoration: underline; }
+.review-answer .answer-hide, .review-answer .answer-print,
+.review-answer[open] .answer-show { display: none; }
+.review-answer[open] .answer-hide { display: inline; }
+.review-answer .answer-number {
+  position: absolute; width: 1px; height: 1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.review-answer > .answer-body {
+  padding: 6px 14px; border-left: 2px solid #bdcee0;
+}
+.review-answer > .answer-body > p { display: block; margin: 0 0 0.4em; }
+.review-answer > .answer-body > :last-child { margin-bottom: 0; }
+@media print {
+  .chapter-questions > li { break-inside: avoid; }
+  .review-answer { margin: 4px 0 10px; }
+  .review-answer > summary { display: block; color: inherit; padding: 0; break-after: avoid; }
+  .review-answer .answer-show, .review-answer[open] .answer-hide, .review-answer .answer-number { display: none; }
+  .review-answer .answer-print { display: inline; }
+  .review-answer::details-content { display: block; content-visibility: visible; }
+  .review-answer > .answer-body { padding: 0; border: 0; }
+}
 </style>
 <script type="application/json" id="reader-data">{"unit": "III", "current": "meeting-22.html", "readings": [["meeting-21.html", "Models, data, and validation"], ["meeting-22.html", "Neural machines"], ["meeting-23.html", "Memory, similarity, and search"], ["meeting-24.html", "Attention, Fixed and Learned"], ["meeting-25.html", "Learning together"], ["meeting-26.html", "Decision trees and attribute importance"], ["meeting-27.html", "Learning without teachers"]]}</script>
 <script>// The builder supplies the unit catalog. Keep the document usable without JS.
 (() => {
   const {unit, current, readings} = JSON.parse(document.getElementById('reader-data').textContent);
   const main = document.querySelector('main.page');
+  // Include all explanations in print and restore the reader's choices afterward.
+  let closedAnswers;
+  window.addEventListener('beforeprint', () => {
+    if (closedAnswers) return;
+    closedAnswers = [...main.querySelectorAll('details.review-answer:not([open])')];
+    closedAnswers.forEach(answer => { answer.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    closedAnswers?.forEach(answer => { answer.open = false; });
+    closedAnswers = undefined;
+  });
   const rail = document.createElement('div');
   rail.id = 'reader-rail';
   rail.className = 'reader-ui';

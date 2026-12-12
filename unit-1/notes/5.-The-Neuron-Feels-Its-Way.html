@@ -36,13 +36,6 @@ h3 { font-family: var(--sans); font-size: 15.5px; margin: 30px 0 8px; }
 h4.example { font-family: var(--sans); font-size: 15.5px; margin: 22px 0 6px; }
 h4.example .label { color: var(--njred); }
 .worked { margin: 0 0 22px; }
-.review-answers { margin-top: 24px; border-top: 1px solid var(--faint); }
-.review-answers summary { padding: 12px 0; color: var(--blue); font: bold 1em var(--sans); cursor: pointer; }
-.review-answers li { margin-bottom: 0.8em; }
-@media print {
-  .review-answers { break-before: page; }
-  .review-answers::details-content { display: block; content-visibility: visible; }
-}
 p { margin: 0; }
 p + p { text-indent: 1.6em; }
 .note { background: var(--paper); padding: 14px 18px; margin: 24px 0; }
@@ -359,23 +352,24 @@ table.tt th { background:#f0f4f8; }
 <p>Write down which quantity you are choosing in each problem. A weight, a desired score, a class label, and a derivative all play different roles in parameter search.</p>
 <h3 id="s-4-1">4.1 Search and derivative methods</h3>
 <p>You can afford 150 evaluations of the full training loss. A proposed grid tries five values for each of two weights and the bias. Can you finish it? What if you add one input weight and keep five values for every parameter? Describe a random search you could still run under the same budget. If its best loss is high, what can you conclude about the settings you tried, and what remains unknown about the others?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 1</span></summary>
+<div class="answer-body"><p>Three parameters give \(5^3=125\) settings, within budget. Four give \(5^4=625\). One random search samples 150 different four-parameter settings from the 625 and records the one with the lowest measured loss. That value is the best among the sampled settings. An untried grid point, or a point between grid values, could have lower loss.</p></div></details>
 <h3 id="s-4-2">4.2 Target scores and classification</h3>
 <p>For AND, someone requests exact scores \(-1,-1,-1,+1\) on \((0,0)\), \((1,0)\), \((0,1)\), \((1,1)\), respectively. Use the first three requests to solve for \(b,w_1,w_2\) in \(s=w_1x_1+w_2x_2+b\). Check the fourth request. Now choose your own parameters that classify all four rows correctly and list the scores they give. How can the two results both be true?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 2</span></summary>
+<div class="answer-body"><p>The first row forces \(b=-1\). The next two force \(w_1=w_2=0\), leaving score \(-1\) on \((1,1)\) as well. The exact requests are inconsistent. Weights \((1,1)\) and bias \(-1.5\) give scores \(-1.5,-0.5,-0.5,+0.5\). Their signs supply all four AND labels. Specifying exact scores imposed extra equations beyond the inequalities needed for classification.</p></div></details>
 <h3 id="s-4-3">4.3 A zero-valued feature</h3>
 <p>A training row has \(x=(0,4)\), label \(y=1\), and predicted probability \(q=0.25\). Use \(\partial\ell/\partial w_j=(q-y)x_j\) to find both weight derivatives and the bias derivative. Which single parameter could you increase a little to raise \(q\) on this row? Which weight could you change by any amount with the row’s score staying fixed? Explain the role of the input value in each answer.</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 3</span></summary>
+<div class="answer-body"><p>The error is \(-0.75\). Multiplying it by \(0\) and \(4\) gives weight derivatives \(0\) and \(-3\). The bias derivative is \(-0.75\). Increasing either \(w_2\) or \(b\) raises the score and hence \(q\). Whatever value \(w_1\) takes, its term is \(w_1\cdot0=0\) on this row. Other rows can still supply information about \(w_1\).</p></div></details>
 <h3 id="s-4-4">4.4 A zero full-batch derivative</h3>
 <p>Start with both weights and the bias zero. The two training rows are \((1,0)\) with label \(0\) and \((1,2)\) with label \(1\). Write down each row’s probability and signed error \(q-y\). Average their derivative contributions separately for \(w_1\), \(w_2\), and \(b\). A student sees \(\partial L/\partial w_1=0\) and stops the search. Use your other derivatives to suggest a change and identify which row it helps.</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 4</span></summary>
+<div class="answer-body"><p>Both scores are zero and both probabilities are \(0.5\). The errors are \(+0.5\) and \(-0.5\). For \(w_1\) these contributions cancel, and the same happens for \(b\). For \(w_2\) they are \(0\) and \(-1\), averaging \(-0.5\). Increasing \(w_2\) raises the second row’s probability toward its label while leaving the first row’s score fixed. Checking just one coordinate missed that direction.</p></div></details>
 <h3 id="s-4-5">4.5 Checking a derivative with nearby losses</h3>
 <p>With the other parameters fixed, the mean losses at \(w_2=1.99,2.00,2.01\) are \(0.5031,0.5000,0.4971\). An implementation reports the analytic derivative \(+0.30\) at \(2.00\). Estimate the derivative using the two outer values. Which direction does the measured loss favor locally? Identify one sign convention to inspect in the implementation and explain why all three evaluations should use the same rows.</p>
-<details class="review-answers"><summary>Worked explanations</summary>
-<ol>
-<li><strong>Search and derivative methods.</strong> Three parameters give \(5^3=125\) settings, within budget. Four give \(5^4=625\). One random search samples 150 different four-parameter settings from the 625 and records the one with the lowest measured loss. That value is the best among the sampled settings. An untried grid point, or a point between grid values, could have lower loss.</li>
-<li><strong>Target scores and classification.</strong> The first row forces \(b=-1\). The next two force \(w_1=w_2=0\), leaving score \(-1\) on \((1,1)\) as well. The exact requests are inconsistent. Weights \((1,1)\) and bias \(-1.5\) give scores \(-1.5,-0.5,-0.5,+0.5\). Their signs supply all four AND labels. Specifying exact scores imposed extra equations beyond the inequalities needed for classification.</li>
-<li><strong>A zero-valued feature.</strong> The error is \(-0.75\). Multiplying it by \(0\) and \(4\) gives weight derivatives \(0\) and \(-3\). The bias derivative is \(-0.75\). Increasing either \(w_2\) or \(b\) raises the score and hence \(q\). Whatever value \(w_1\) takes, its term is \(w_1\cdot0=0\) on this row. Other rows can still supply information about \(w_1\).</li>
-<li><strong>A zero full-batch derivative.</strong> Both scores are zero and both probabilities are \(0.5\). The errors are \(+0.5\) and \(-0.5\). For \(w_1\) these contributions cancel, and the same happens for \(b\). For \(w_2\) they are \(0\) and \(-1\), averaging \(-0.5\). Increasing \(w_2\) raises the second row’s probability toward its label while leaving the first row’s score fixed. Checking just one coordinate missed that direction.</li>
-<li><strong>Checking a derivative with nearby losses.</strong> The centered estimate is \((0.4971-0.5031)/(2.01-1.99)=-0.30\). Increasing \(w_2\) slightly lowered the measured loss. Check whether the code uses \(q-y\) or \(y-q\), and whether it reports a gradient or a proposed downhill direction. Keeping the rows and other parameters fixed isolates the effect of changing \(w_2\).</li>
-</ol>
-</details>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 5</span></summary>
+<div class="answer-body"><p>The centered estimate is \((0.4971-0.5031)/(2.01-1.99)=-0.30\). Increasing \(w_2\) slightly lowered the measured loss. Check whether the code uses \(q-y\) or \(y-q\), and whether it reports a gradient or a proposed downhill direction. Keeping the rows and other parameters fixed isolates the effect of changing \(w_2\).</p></div></details>
 <footer>
 <span>The Artificial Neuron · <a href="index.html">all readings</a></span>
 <span>Parameter Search and the Gradient</span>
@@ -422,12 +416,58 @@ table.tt th { background:#f0f4f8; }
   }
   @media (min-width:1141px) { #reader-close { display:none } }
 }
+/* Each question has its own native disclosure. */
+.review-answer { margin: 4px 0 16px; }
+.review-answer > summary {
+  display: list-item;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 8px 4px;
+  color: #174f85;
+  cursor: pointer;
+  font: 600 0.95em/1.45 var(--sans, system-ui, sans-serif);
+}
+.review-answer > summary:focus-visible { outline: 2px solid #174f85; outline-offset: 2px; }
+.review-answer > summary:hover { text-decoration: underline; }
+.review-answer .answer-hide, .review-answer .answer-print,
+.review-answer[open] .answer-show { display: none; }
+.review-answer[open] .answer-hide { display: inline; }
+.review-answer .answer-number {
+  position: absolute; width: 1px; height: 1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.review-answer > .answer-body {
+  padding: 6px 14px; border-left: 2px solid #bdcee0;
+}
+.review-answer > .answer-body > p { display: block; margin: 0 0 0.4em; }
+.review-answer > .answer-body > :last-child { margin-bottom: 0; }
+@media print {
+  .chapter-questions > li { break-inside: avoid; }
+  .review-answer { margin: 4px 0 10px; }
+  .review-answer > summary { display: block; color: inherit; padding: 0; break-after: avoid; }
+  .review-answer .answer-show, .review-answer[open] .answer-hide, .review-answer .answer-number { display: none; }
+  .review-answer .answer-print { display: inline; }
+  .review-answer::details-content { display: block; content-visibility: visible; }
+  .review-answer > .answer-body { padding: 0; border: 0; }
+}
 </style>
 <script type="application/json" id="reader-data">{"unit": "I", "current": "5.-The-Neuron-Feels-Its-Way.html", "readings": [["1.-The-Neuron-and-the-Gate.html", "The Neuron and the Gate"], ["2.-Putting-the-Line-Where-It-Belongs.html", "Threshold Units and Decision Boundaries"], ["3.-Confidence-Instead-of-Certainty.html", "Probabilities and the Sigmoid"], ["4.-The-Cost-of-Being-Wrong.html", "Likelihood and Cross-Entropy Loss"], ["5.-The-Neuron-Feels-Its-Way.html", "Parameter Search and the Gradient"], ["6.-Taught,-Not-Written.html", "Training with Gradient Descent"], ["7.-Deploying-the-Neuron.html", "Deploying the Neuron"], ["8.-More-Than-One-Neuron.html", "More Than One Neuron"]]}</script>
 <script>// The builder supplies the unit catalog. Keep the document usable without JS.
 (() => {
   const {unit, current, readings} = JSON.parse(document.getElementById('reader-data').textContent);
   const main = document.querySelector('main.page');
+  // Include all explanations in print and restore the reader's choices afterward.
+  let closedAnswers;
+  window.addEventListener('beforeprint', () => {
+    if (closedAnswers) return;
+    closedAnswers = [...main.querySelectorAll('details.review-answer:not([open])')];
+    closedAnswers.forEach(answer => { answer.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    closedAnswers?.forEach(answer => { answer.open = false; });
+    closedAnswers = undefined;
+  });
   const rail = document.createElement('div');
   rail.id = 'reader-rail';
   rail.className = 'reader-ui';

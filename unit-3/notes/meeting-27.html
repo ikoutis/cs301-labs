@@ -270,8 +270,17 @@ div.math-access { margin: 1em 0; text-align: center; }
 <p>The training loop passes each input through both parts, compares the eight output values with the eight input values, and uses the reconstruction loss to update the weights. The lecture network uses hard bits on the forward pass and a smooth surrogate for the gradient during training. Inspect all eight reconstructions and codes in the <a href="https://github.com/ikoutis/cs301-labs/blob/main/unit-3/slides/meeting-27-demo/autoencoder-colab.ipynb">three-bit autoencoder notebook</a>. A consistent permutation of the codes paired with the corresponding change to the decoder can preserve every reconstruction.</p>
 <p>All eight rows belong to this training experiment. Recovering them shows what the pair of networks learned to encode and decode. To measure reconstruction on new observations in a larger problem, reserve a separate set before fitting.</p>
 <h2 class="act" id="review">E. Check your reasoning</h2>
-<ol><li>If we freeze the centers, which part of the k-means cost can a single observation change?</li><li>With the first center at 3, how much more likely is 12 than 0 to be the next k-means++ center?</li><li>Which information supplies the training signal for the map and for the autoencoder?</li></ol>
-<p><strong>Compare your answers.</strong> An observation changes its own squared-distance term by choosing a group. The ratio of the two selection probabilities is <span class="math-access" data-spoken="eighty-one divided by nine equals nine"><math aria-label="eighty-one divided by nine equals nine" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>81</mn><mo>&#x0002F;</mo><mn>9</mn><mo>&#x0003D;</mo><mn>9</mn></mrow></math></span>. The t-SNE map uses neighborhood probabilities from the original observations. The autoencoder uses the original input values as its reconstruction targets.</p>
+<ol class="review chapter-questions">
+<li><p class="review-question">If we freeze the centers, which part of the k-means cost can a single observation change?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 1</span></summary>
+<div class="answer-body"><p>An observation changes its own squared-distance term by choosing a group. Compare its squared distance to each frozen center. Assigning it to the nearest center makes that term as small as possible. Every other observation keeps the same cost until its assignment or center changes.</p></div></details></li>
+<li><p class="review-question">With the first center at 3, how much more likely is 12 than 0 to be the next k-means++ center?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 2</span></summary>
+<div class="answer-body"><p>The distances from 3 are 9 for the point at 12 and 3 for the point at 0. Squaring gives sampling weights of 81 and 9. Both weights are divided by the same total, so the ratio of the two selection probabilities is <span class="math-access" data-spoken="eighty-one divided by nine equals nine"><math aria-label="eighty-one divided by nine equals nine" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>81</mn><mo>&#x0002F;</mo><mn>9</mn><mo>&#x0003D;</mo><mn>9</mn></mrow></math></span>. The point at 12 is nine times as likely to be selected.</p></div></details></li>
+<li><p class="review-question">Which information supplies the training signal for the map and for the autoencoder?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 3</span></summary>
+<div class="answer-body"><p>The t-SNE map uses neighborhood probabilities from the original observations. Moving two points apart on the map can incur a cost if they were close neighbors in the input. The autoencoder uses the original input values as its reconstruction targets. To check a decoded example, compare its reconstructed coordinates with the coordinates that went into the encoder.</p></div></details></li>
+</ol>
 </section>
 
 <footer>Learning Algorithms</footer></main><!-- CS301 contents -->
@@ -315,12 +324,58 @@ div.math-access { margin: 1em 0; text-align: center; }
   }
   @media (min-width:1141px) { #reader-close { display:none } }
 }
+/* Each question has its own native disclosure. */
+.review-answer { margin: 4px 0 16px; }
+.review-answer > summary {
+  display: list-item;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 8px 4px;
+  color: #174f85;
+  cursor: pointer;
+  font: 600 0.95em/1.45 var(--sans, system-ui, sans-serif);
+}
+.review-answer > summary:focus-visible { outline: 2px solid #174f85; outline-offset: 2px; }
+.review-answer > summary:hover { text-decoration: underline; }
+.review-answer .answer-hide, .review-answer .answer-print,
+.review-answer[open] .answer-show { display: none; }
+.review-answer[open] .answer-hide { display: inline; }
+.review-answer .answer-number {
+  position: absolute; width: 1px; height: 1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.review-answer > .answer-body {
+  padding: 6px 14px; border-left: 2px solid #bdcee0;
+}
+.review-answer > .answer-body > p { display: block; margin: 0 0 0.4em; }
+.review-answer > .answer-body > :last-child { margin-bottom: 0; }
+@media print {
+  .chapter-questions > li { break-inside: avoid; }
+  .review-answer { margin: 4px 0 10px; }
+  .review-answer > summary { display: block; color: inherit; padding: 0; break-after: avoid; }
+  .review-answer .answer-show, .review-answer[open] .answer-hide, .review-answer .answer-number { display: none; }
+  .review-answer .answer-print { display: inline; }
+  .review-answer::details-content { display: block; content-visibility: visible; }
+  .review-answer > .answer-body { padding: 0; border: 0; }
+}
 </style>
 <script type="application/json" id="reader-data">{"unit": "III", "current": "meeting-27.html", "readings": [["meeting-21.html", "Models, data, and validation"], ["meeting-22.html", "Neural machines"], ["meeting-23.html", "Memory, similarity, and search"], ["meeting-24.html", "Attention, Fixed and Learned"], ["meeting-25.html", "Learning together"], ["meeting-26.html", "Decision trees and attribute importance"], ["meeting-27.html", "Learning without teachers"]]}</script>
 <script>// The builder supplies the unit catalog. Keep the document usable without JS.
 (() => {
   const {unit, current, readings} = JSON.parse(document.getElementById('reader-data').textContent);
   const main = document.querySelector('main.page');
+  // Include all explanations in print and restore the reader's choices afterward.
+  let closedAnswers;
+  window.addEventListener('beforeprint', () => {
+    if (closedAnswers) return;
+    closedAnswers = [...main.querySelectorAll('details.review-answer:not([open])')];
+    closedAnswers.forEach(answer => { answer.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    closedAnswers?.forEach(answer => { answer.open = false; });
+    closedAnswers = undefined;
+  });
   const rail = document.createElement('div');
   rail.id = 'reader-rail';
   rail.className = 'reader-ui';

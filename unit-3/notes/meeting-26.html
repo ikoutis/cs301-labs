@@ -507,38 +507,50 @@ pre.code,pre.snip { overflow-x:auto; }
 
 <h2 class="act" id="practice"><span class="num" data-no-math>J.</span> Check your understanding</h2>
 <p>Work through the calculations and state which observations and model are involved before opening the explanations.</p>
-<ol class="review">
-<li>A leaf contains targets 1, 2, 3. What constant prediction minimizes SSE, and what is that SSE? Why does changing the objective to absolute error change the general rule?</li>
-<li>For the six-row example, compute the one-leaf mean and SSE, both means after the trial question <var>x</var> ≤ 2.5, the remaining total SSE, and the split's credit. Distinguish the remaining error from the improvement.</li>
-<li>Why do thresholds 2.2 and 2.8 produce the same training score here? How many nonempty candidate partitions do six distinct input values produce? Could those two thresholds predict differently for a future input?</li>
-<li>What two choices specify a question when there are several attributes? Explain why the comparison table selects <var>x</var> ≤ 2.5 in the six-row example, and what optimality this does not establish.</li>
-<li>Two candidates each have two left rows and eight right rows. Candidate A has child MSEs 1 and 1; B has 0 and 2. Compute both total SSEs and select a candidate. What would go wrong if you simply added child MSEs?</li>
-<li>For the two-input data, choose the first attribute and threshold from the candidate table. Trace <var>Q</var> = (3.5, 1.0) after the root split alone, then after both child splits. Does the target of <var>Q</var> enter this prediction?</li>
-<li>Why can training SSE keep falling as a tree grows? Compare the recorded depth-5 and unrestricted trees using validation MSE. In the separate shallow/deep example with scores 2/3 and 0/5, which model do you choose?</li>
-<li>Describe the difference between bootstrap sampling and sampling candidate attributes. Does a bootstrap sample preserve each input–target pair? Would averaging ten identical trees change their prediction?</li>
-<li>In the two-input tree, the root SSE is 257/3 and its two child SSEs are 16/3 each. Compute the credit given to <var>x</var><sub>1</sub>. Each child then splits on <var>x</var><sub>2</sub> into zero-error leaves. Compute its total credit. Which attribute receives more credit?</li>
-<li>A earns credit 12 at one split. B earns 2 at each of four splits. Compute their totals and normalized scores. Is the normalization denominator always the tree's original root SSE?</li>
-<li>Tree 1 gives (A, B) = (0.80, 0.20); Tree 2 gives (0.40, 0.60). Compute the mean scores and their sum. Explain why that sum must be one, first for these two trees and then for <var>M</var> trees whose scores each sum to one. Does the leading mean show that both trees rank the same attribute first?</li>
-<li>A fitted model has validation MSE 3. Shuffling A gives mean MSE 7, and shuffling B gives 3.2. Compute both importance estimates. What stays fixed, what changes, and which one-column statistics stay the same?</li>
-<li>Suppose a model uses Fahrenheit and ignores the equivalent Celsius column. What does a small permutation importance for Celsius tell us about this fitted model, and what does it fail to establish about the information in Celsius? Why can an estimate be slightly negative, and why need permutation estimates not sum to one?</li>
-<li>Distinguish a path explanation, a forest's mean attribute scores, and a permutation experiment. Which describes one computation? Which summarizes training-error credits? Which measures a validation-error response? Does any one establish causation?</li>
+<ol class="review chapter-questions">
+<li><p class="review-question">A leaf contains targets 1, 2, 3. What constant prediction minimizes SSE, and what is that SSE? Why does changing the objective to absolute error change the general rule?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 1</span></summary>
+<div class="answer-body"><p>The mean is 2 and SSE is (1 − 2)² + (2 − 2)² + (3 − 2)² = 2. Squared error is minimized by a mean, while absolute error is minimized by a median. Both happen to be 2 in this small example, but they need not coincide in general.</p></div></details></li>
+<li><p class="review-question">For the six-row example, compute the one-leaf mean and SSE, both means after the trial question <var>x</var> ≤ 2.5, the remaining total SSE, and the split's credit. Distinguish the remaining error from the improvement.</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 2</span></summary>
+<div class="answer-body"><p>The one-leaf prediction is 5 and SSE is 58. The trial split gives means 2 and 8, with SSE 2 in each child. Remaining total SSE is 4. Credit is 58 − 4 = 54. The 4 measures error after the split; 54 measures how much error the split removed.</p></div></details></li>
+<li><p class="review-question">Why do thresholds 2.2 and 2.8 produce the same training score here? How many nonempty candidate partitions do six distinct input values produce? Could those two thresholds predict differently for a future input?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 3</span></summary>
+<div class="answer-body"><p>No training input lies between 2.2 and 2.8, so the same rows reach each child. The fitted means and training SSE are unchanged. Six distinct values give five gaps and hence five nonempty candidate partitions. A new input such as 2.6 goes right under threshold 2.2 and left under threshold 2.8, so its predictions can differ.</p></div></details></li>
+<li><p class="review-question">What two choices specify a question when there are several attributes? Explain why the comparison table selects <var>x</var> ≤ 2.5 in the six-row example, and what optimality this does not establish.</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 4</span></summary>
+<div class="answer-body"><p>Choose the attribute index and the threshold. In the six-row table, threshold 2.5 has SSE 4, below 21.25 and 38.8 for the alternatives. This selects the best allowed next split, not the globally best complete tree of every possible shape.</p></div></details></li>
+<li><p class="review-question">Two candidates each have two left rows and eight right rows. Candidate A has child MSEs 1 and 1; B has 0 and 2. Compute both total SSEs and select a candidate. What would go wrong if you simply added child MSEs?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 5</span></summary>
+<div class="answer-body"><p>A has SSE 2·1 + 8·1 = 10; B has SSE 2·0 + 8·2 = 16. Choose A. Unweighted addition gives 2 for each candidate and treats a two-row child's mean as if it represented as many observations as the eight-row child's mean.</p></div></details></li>
+<li><p class="review-question">For the two-input data, choose the first attribute and threshold from the candidate table. Trace <var>Q</var> = (3.5, 1.0) after the root split alone, then after both child splits. Does the target of <var>Q</var> enter this prediction?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 6</span></summary>
+<div class="answer-body"><p>The smallest total child SSE is 32/3 for <var>x</var><sub>1</sub> ≤ 2.5. Since 3.5 &gt; 2.5, the root-only split predicts 25/3 for <var>Q</var>. With the child splits included, 1.0 ≤ 1.5 sends it to prediction 7. Prediction uses the input coordinates and the fitted tree; it does not need an observed target for <var>Q</var>.</p></div></details></li>
+<li><p class="review-question">Why can training SSE keep falling as a tree grows? Compare the recorded depth-5 and unrestricted trees using validation MSE. In the separate shallow/deep example with scores 2/3 and 0/5, which model do you choose?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 7</span></summary>
+<div class="answer-body"><p>Child means do at least as well as keeping the parent mean on both groups, so training SSE cannot increase. Depth 5 has validation MSE about 0.1757, below the unrestricted tree's 0.2557 despite the latter's zero training error. In the separate example, choose the shallow tree because validation MSE 3 is below 5.</p></div></details></li>
+<li><p class="review-question">Describe the difference between bootstrap sampling and sampling candidate attributes. Does a bootstrap sample preserve each input–target pair? Would averaging ten identical trees change their prediction?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 8</span></summary>
+<div class="answer-body"><p>Bootstrap sampling selects complete training rows with replacement. Candidate-attribute sampling selects which columns' tests may compete at a split. They change different parts of the learning problem. Ten identical predictions have the same average as one of them; duplication alone adds no predictive benefit.</p></div></details></li>
+<li><p class="review-question">In the two-input tree, the root SSE is 257/3 and its two child SSEs are 16/3 each. Compute the credit given to <var>x</var><sub>1</sub>. Each child then splits on <var>x</var><sub>2</sub> into zero-error leaves. Compute its total credit. Which attribute receives more credit?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 9</span></summary>
+<div class="answer-body"><p>Before the root split, SSE is 257/3. After the root split, it is 16/3 + 16/3 = 32/3. The root credit is their difference, 257/3 − 32/3 = 75, assigned to <var>x</var><sub>1</sub>. Each later child split removes its remaining 16/3, so credits assigned to <var>x</var><sub>2</sub> total 32/3. The first attribute receives more credit even though it appears at fewer split nodes.</p></div></details></li>
+<li><p class="review-question">A earns credit 12 at one split. B earns 2 at each of four splits. Compute their totals and normalized scores. Is the normalization denominator always the tree's original root SSE?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 10</span></summary>
+<div class="answer-body"><p>A totals 12 and B totals 8. Dividing by 20 gives 0.60 and 0.40. Total credit is root SSE minus final-leaf SSE. It equals root SSE only when the final leaves have zero error.</p></div></details></li>
+<li><p class="review-question">Tree 1 gives (A, B) = (0.80, 0.20); Tree 2 gives (0.40, 0.60). Compute the mean scores and their sum. Explain why that sum must be one, first for these two trees and then for <var>M</var> trees whose scores each sum to one. Does the leading mean show that both trees rank the same attribute first?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 11</span></summary>
+<div class="answer-body"><p>The mean is ((0.80 + 0.40)/2, (0.20 + 0.60)/2) = (0.60, 0.40), whose sum is 1. Each tree supplies one unit across its attributes, so averaging the two gives (1 + 1)/2 = 1. For <var>M</var> such trees, the total <var>M</var> units divided by <var>M</var> again gives 1. A leads on average, but Tree 2 ranks B first. Display rounding can obscure the sum-to-one identity.</p></div></details></li>
+<li><p class="review-question">A fitted model has validation MSE 3. Shuffling A gives mean MSE 7, and shuffling B gives 3.2. Compute both importance estimates. What stays fixed, what changes, and which one-column statistics stay the same?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 12</span></summary>
+<div class="answer-body"><p>The increases are 7 − 3 = 4 and 3.2 − 3 = 0.2. A has the larger measured effect. The model, targets, and unshuffled columns stay fixed. One column's values move among rows. Its collection of values, mean, standard deviation, and range stay the same, while their alignment with targets and other columns changes.</p></div></details></li>
+<li><p class="review-question">Suppose a model uses Fahrenheit and ignores the equivalent Celsius column. What does a small permutation importance for Celsius tell us about this fitted model, and what does it fail to establish about the information in Celsius? Why can an estimate be slightly negative, and why need permutation estimates not sum to one?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 13</span></summary>
+<div class="answer-body"><p>The model relies on Fahrenheit, so shuffling unused Celsius barely changes its error. This is conditional on that fitted model and evaluation data. Celsius still contains the same temperature information; the small score does not show that it is intrinsically uninformative. Slight negative changes can occur from finite data and the chosen shuffles. Permutation scores are error differences, not normalized shares, so no sum-to-one constraint applies.</p></div></details></li>
+<li><p class="review-question">Distinguish a path explanation, a forest's mean attribute scores, and a permutation experiment. Which describes one computation? Which summarizes training-error credits? Which measures a validation-error response? Does any one establish causation?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 14</span></summary>
+<div class="answer-body"><p>A path lists the fitted tests and leaf value used for one input. Mean attribute scores summarize normalized training-error credits across trees. A permutation experiment measures the response of a fixed model's validation error to disrupting one column. All describe model behavior under stated conditions; none alone establishes a causal mechanism in the world.</p></div></details></li>
 </ol>
-<details class="code answers"><summary>Worked explanations for the review questions</summary><div class="inner"><ol class="review">
-<li>The mean is 2 and SSE is (1 − 2)² + (2 − 2)² + (3 − 2)² = 2. Squared error is minimized by a mean, while absolute error is minimized by a median. Both happen to be 2 in this small example, but they need not coincide in general.</li>
-<li>The one-leaf prediction is 5 and SSE is 58. The trial split gives means 2 and 8, with SSE 2 in each child. Remaining total SSE is 4. Credit is 58 − 4 = 54. The 4 measures error after the split; 54 measures how much error the split removed.</li>
-<li>No training input lies between 2.2 and 2.8, so the same rows reach each child. The fitted means and training SSE are unchanged. Six distinct values give five gaps and hence five nonempty candidate partitions. A new input such as 2.6 goes right under threshold 2.2 and left under threshold 2.8, so its predictions can differ.</li>
-<li>Choose the attribute index and the threshold. In the six-row table, threshold 2.5 has SSE 4, below 21.25 and 38.8 for the alternatives. This selects the best allowed next split, not the globally best complete tree of every possible shape.</li>
-<li>A has SSE 2·1 + 8·1 = 10; B has SSE 2·0 + 8·2 = 16. Choose A. Unweighted addition gives 2 for each candidate and treats a two-row child's mean as if it represented as many observations as the eight-row child's mean.</li>
-<li>The smallest total child SSE is 32/3 for <var>x</var><sub>1</sub> ≤ 2.5. Since 3.5 &gt; 2.5, the root-only split predicts 25/3 for <var>Q</var>. With the child splits included, 1.0 ≤ 1.5 sends it to prediction 7. Prediction uses the input coordinates and the fitted tree; it does not need an observed target for <var>Q</var>.</li>
-<li>Child means do at least as well as keeping the parent mean on both groups, so training SSE cannot increase. Depth 5 has validation MSE about 0.1757, below the unrestricted tree's 0.2557 despite the latter's zero training error. In the separate example, choose the shallow tree because validation MSE 3 is below 5.</li>
-<li>Bootstrap sampling selects complete training rows with replacement. Candidate-attribute sampling selects which columns' tests may compete at a split. They change different parts of the learning problem. Ten identical predictions have the same average as one of them; duplication alone adds no predictive benefit.</li>
-<li>Before the root split, SSE is 257/3. After the root split, it is 16/3 + 16/3 = 32/3. The root credit is their difference, 257/3 − 32/3 = 75, assigned to <var>x</var><sub>1</sub>. Each later child split removes its remaining 16/3, so credits assigned to <var>x</var><sub>2</sub> total 32/3. The first attribute receives more credit even though it appears at fewer split nodes.</li>
-<li>A totals 12 and B totals 8. Dividing by 20 gives 0.60 and 0.40. Total credit is root SSE minus final-leaf SSE. It equals root SSE only when the final leaves have zero error.</li>
-<li>The mean is ((0.80 + 0.40)/2, (0.20 + 0.60)/2) = (0.60, 0.40), whose sum is 1. Each tree supplies one unit across its attributes, so averaging the two gives (1 + 1)/2 = 1. For <var>M</var> such trees, the total <var>M</var> units divided by <var>M</var> again gives 1. A leads on average, but Tree 2 ranks B first. Display rounding can obscure the sum-to-one identity.</li>
-<li>The increases are 7 − 3 = 4 and 3.2 − 3 = 0.2. A has the larger measured effect. The model, targets, and unshuffled columns stay fixed. One column's values move among rows. Its collection of values, mean, standard deviation, and range stay the same, while their alignment with targets and other columns changes.</li>
-<li>The model relies on Fahrenheit, so shuffling unused Celsius barely changes its error. This is conditional on that fitted model and evaluation data. Celsius still contains the same temperature information; the small score does not show that it is intrinsically uninformative. Slight negative changes can occur from finite data and the chosen shuffles. Permutation scores are error differences, not normalized shares, so no sum-to-one constraint applies.</li>
-<li>A path lists the fitted tests and leaf value used for one input. Mean attribute scores summarize normalized training-error credits across trees. A permutation experiment measures the response of a fixed model's validation error to disrupting one column. All describe model behavior under stated conditions; none alone establishes a causal mechanism in the world.</li>
-</ol></div></details>
 <footer><span>Learning Algorithms</span><span>Decision trees and attribute importance</span></footer></main><script>const NOTES_DATA={"depths":[{"maxDepth":1,"trainMSE":0.2991727973017345,"validationMSE":0.35929765069975905,"leaves":2},{"maxDepth":2,"trainMSE":0.24447909693839256,"validationMSE":0.3150352648920717,"leaves":4},{"maxDepth":3,"trainMSE":0.17709235888624478,"validationMSE":0.2258302189015251,"leaves":8},{"maxDepth":4,"trainMSE":0.0944211853974179,"validationMSE":0.19075785364712053,"leaves":14},{"maxDepth":5,"trainMSE":0.07391150069131601,"validationMSE":0.17566659630079487,"leaves":24},{"maxDepth":8,"trainMSE":0.02358004681450603,"validationMSE":0.2232539423566588,"leaves":74},{"maxDepth":null,"trainMSE":0.0,"validationMSE":0.2556591990098718,"leaves":120}],"bagging":[{"n":1,"trainMSE":0.11507482411214665,"validationMSE":0.2349891133785033,"meanMemberMSE":0.2349891133785033,"bestMemberMSE":0.2349891133785033},{"n":5,"trainMSE":0.04050508115160643,"validationMSE":0.2117242819053105,"meanMemberMSE":0.26038628486929166,"bestMemberMSE":0.2349891133785033},{"n":10,"trainMSE":0.03754775432766041,"validationMSE":0.1957242838479638,"meanMemberMSE":0.25772529717101966,"bestMemberMSE":0.2213503078435167},{"n":25,"trainMSE":0.032418433271629445,"validationMSE":0.1877206190901493,"meanMemberMSE":0.25475510782606464,"bestMemberMSE":0.2213503078435167},{"n":50,"trainMSE":0.031207765818503114,"validationMSE":0.18854409903418698,"meanMemberMSE":0.25571198728079847,"bestMemberMSE":0.209648901452463}],"mdi":[0.5817312001753945,0.39703591042239117,0.021232889402214346],"permutation":[{"columns":[0],"mean":0.7158538802926013,"std":0.0612097385392674},{"columns":[1],"mean":0.5215018086751412,"std":0.059250573265668155},{"columns":[2],"mean":-0.0019416213383881664,"std":0.002140321461564194}]};
 /* Numerical illustrations use the lecture's fixed observations and saved fits. */
 (() => {
@@ -615,7 +627,7 @@ pre.code,pre.snip { overflow-x:auto; }
   window.preparePrint = function () {
     if (originals) return;
     originals = [];
-    document.querySelectorAll('details').forEach(original => {
+    document.querySelectorAll('details:not(.review-answer)').forEach(original => {
       const replacement = document.createElement('section');
       replacement.className = 'print-disclosure';
       const heading = document.createElement('h3');
@@ -684,12 +696,58 @@ pre.code,pre.snip { overflow-x:auto; }
   }
   @media (min-width:1141px) { #reader-close { display:none } }
 }
+/* Each question has its own native disclosure. */
+.review-answer { margin: 4px 0 16px; }
+.review-answer > summary {
+  display: list-item;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 8px 4px;
+  color: #174f85;
+  cursor: pointer;
+  font: 600 0.95em/1.45 var(--sans, system-ui, sans-serif);
+}
+.review-answer > summary:focus-visible { outline: 2px solid #174f85; outline-offset: 2px; }
+.review-answer > summary:hover { text-decoration: underline; }
+.review-answer .answer-hide, .review-answer .answer-print,
+.review-answer[open] .answer-show { display: none; }
+.review-answer[open] .answer-hide { display: inline; }
+.review-answer .answer-number {
+  position: absolute; width: 1px; height: 1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.review-answer > .answer-body {
+  padding: 6px 14px; border-left: 2px solid #bdcee0;
+}
+.review-answer > .answer-body > p { display: block; margin: 0 0 0.4em; }
+.review-answer > .answer-body > :last-child { margin-bottom: 0; }
+@media print {
+  .chapter-questions > li { break-inside: avoid; }
+  .review-answer { margin: 4px 0 10px; }
+  .review-answer > summary { display: block; color: inherit; padding: 0; break-after: avoid; }
+  .review-answer .answer-show, .review-answer[open] .answer-hide, .review-answer .answer-number { display: none; }
+  .review-answer .answer-print { display: inline; }
+  .review-answer::details-content { display: block; content-visibility: visible; }
+  .review-answer > .answer-body { padding: 0; border: 0; }
+}
 </style>
 <script type="application/json" id="reader-data">{"unit": "III", "current": "meeting-26.html", "readings": [["meeting-21.html", "Models, data, and validation"], ["meeting-22.html", "Neural machines"], ["meeting-23.html", "Memory, similarity, and search"], ["meeting-24.html", "Attention, Fixed and Learned"], ["meeting-25.html", "Learning together"], ["meeting-26.html", "Decision trees and attribute importance"], ["meeting-27.html", "Learning without teachers"]]}</script>
 <script>// The builder supplies the unit catalog. Keep the document usable without JS.
 (() => {
   const {unit, current, readings} = JSON.parse(document.getElementById('reader-data').textContent);
   const main = document.querySelector('main.page');
+  // Include all explanations in print and restore the reader's choices afterward.
+  let closedAnswers;
+  window.addEventListener('beforeprint', () => {
+    if (closedAnswers) return;
+    closedAnswers = [...main.querySelectorAll('details.review-answer:not([open])')];
+    closedAnswers.forEach(answer => { answer.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    closedAnswers?.forEach(answer => { answer.open = false; });
+    closedAnswers = undefined;
+  });
   const rail = document.createElement('div');
   rail.id = 'reader-rail';
   rail.className = 'reader-ui';

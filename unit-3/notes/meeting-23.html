@@ -499,32 +499,41 @@ validation_accuracy = (predictions == y_valid).mean()</pre><p>The call to <code>
 <h3>A bridge to attention</h3><p>The distance rule assigns relevance by hand. Could a model learn what makes information relevant? <strong>Attention</strong> computes relevance scores between a query and keys, turns the scores into weights, and uses those weights to combine the associated value vectors. These query, key and value roles connect to the retrieval vocabulary introduced earlier. In transformer attention, trained transformations produce the representations used to compute the scores; the attention weights vary with the current input and context. <a href="#ref-attention">[7]</a></p><p>The shared idea is a weighted combination of available information. Attention does not have to use inverse distances, select the nearest five examples, or search a kd-tree. The next module develops how the model learns the representations that make these relevance scores useful.</p>
 
 <h2 class="act" id="practice"><span class="num" data-no-math>M.</span> Check your understanding</h2>
-<ol class="review">
-<li>For query size (10.5, 5.5) cm, what does an exact match return from A17 = (8, 4), B42 = (10, 5), and C08 = (13, 7)? Which item is nearest by straight-line distance? Does that guarantee it is an acceptable substitute?</li>
-<li>Why does cosine 1 not imply identical original vectors? What extra condition makes maximizing cosine equivalent to minimizing Euclidean distance?</li>
-<li>Eleven neighbors contain nine red labels and two blue labels. What are the uniform class prediction and red vote fraction? What would be unjustified about treating that fraction as a certainty?</li>
-<li>Explain zero training error for one-neighbor regression when rows can retrieve themselves. Why does the same argument not establish low validation error?</li>
-<li>Account for kd-tree construction by levels. How does replacing linear-time median selection with sorting every subset change the bound?</li>
-<li>For k = 1 and q = (5.95, 4.3), why can the region x₁ ≥ 6 not be pruned when the incumbent distance is 0.559? What does finding I at distance 0.25 change?</li>
-<li>A tree has logarithmic height and examines four points. Give two reasons that this does not establish a four-operation or logarithmic-time query.</li>
-<li>A build costs 0.6 ms, a full scan costs 0.04 ms per query, and an indexed query costs 0.01 ms. When is the index strictly cheaper? What if the indexed query costs 0.05 ms?</li>
-<li>Let U have shape 1,000 by 500 and R have shape 500 by 10. Give the shapes of U R and q R, the dense projection costs, and the reduced-space full-scan cost. Does the shape calculation guarantee the same nearest neighbors?</li>
-<li>How can classic Shazam use exact token lookups while recognizing a noisy fragment that is not identical to a stored waveform?</li>
-<li>Why does moving the fifth selected neighbor farther away leave a uniform five-neighbor mean unchanged? What changes with inverse-distance weights?</li>
+<ol class="review chapter-questions">
+<li><p class="review-question">For query size (10.5, 5.5) cm, what does an exact match return from A17 = (8, 4), B42 = (10, 5), and C08 = (13, 7)? Which item is nearest by straight-line distance? Does that guarantee it is an acceptable substitute?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 1</span></summary>
+<div class="answer-body"><p>There is no exact size match. B42 is nearest at √0.5 ≈ 0.71 cm; the others are at √8.5 ≈ 2.92 cm. A task-specific tolerance must determine whether that substitute is acceptable.</p></div></details></li>
+<li><p class="review-question">Why does cosine 1 not imply identical original vectors? What extra condition makes maximizing cosine equivalent to minimizing Euclidean distance?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 2</span></summary>
+<div class="answer-body"><p>A positive multiple of a vector points in the same direction. For unit vectors, squared Euclidean distance is 2 minus twice their dot product, so the rankings agree.</p></div></details></li>
+<li><p class="review-question">Eleven neighbors contain nine red labels and two blue labels. What are the uniform class prediction and red vote fraction? What would be unjustified about treating that fraction as a certainty?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 3</span></summary>
+<div class="answer-body"><p>The prediction is red and the red fraction is 9/11. It is a local probability estimate; the neighborhood can be unrepresentative, the metric unsuitable, or the estimate poorly calibrated.</p></div></details></li>
+<li><p class="review-question">Explain zero training error for one-neighbor regression when rows can retrieve themselves. Why does the same argument not establish low validation error?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 4</span></summary>
+<div class="answer-body"><p>A distinct training row has itself as a zero-distance neighbor, giving its own target. A fresh query has no such guarantee; noisy targets can mislead nearby predictions.</p></div></details></li>
+<li><p class="review-question">Account for kd-tree construction by levels. How does replacing linear-time median selection with sorting every subset change the bound?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 5</span></summary>
+<div class="answer-body"><p>With linear selection, each level processes n references in total and there are O(log n) levels, giving O(n log n) partition work. Repeated sorting adds decreasing logarithmic factors across those levels, totaling O(n log² n) for fixed dimension. Coordinates still require Θ(nd) storage.</p></div></details></li>
+<li><p class="review-question">For k = 1 and q = (5.95, 4.3), why can the region x₁ ≥ 6 not be pruned when the incumbent distance is 0.559? What does finding I at distance 0.25 change?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 6</span></summary>
+<div class="answer-body"><p>The region bound is only 0.05, below 0.559, so it may contain an improvement. Finding I shrinks the radius to 0.25, allowing any other region with lower bound greater than 0.25 to be pruned.</p></div></details></li>
+<li><p class="review-question">A tree has logarithmic height and examines four points. Give two reasons that this does not establish a four-operation or logarithmic-time query.</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 7</span></summary>
+<div class="answer-body"><p>A point distance itself costs Θ(d); region bounds, traversal, and candidate management add work. Backtracking can explore many branches, even in a balanced tree.</p></div></details></li>
+<li><p class="review-question">A build costs 0.6 ms, a full scan costs 0.04 ms per query, and an indexed query costs 0.01 ms. When is the index strictly cheaper? What if the indexed query costs 0.05 ms?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 8</span></summary>
+<div class="answer-body"><p>The threshold is 0.6/(0.04 - 0.01) = 20 queries. Totals are equal at 20; the index is strictly cheaper from 21 queries onward. At 0.05 ms per indexed query, it starts with a build cost and is slower on every query, so this model has no break-even.</p></div></details></li>
+<li><p class="review-question">Let U have shape 1,000 by 500 and R have shape 500 by 10. Give the shapes of U R and q R, the dense projection costs, and the reduced-space full-scan cost. Does the shape calculation guarantee the same nearest neighbors?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 9</span></summary>
+<div class="answer-body"><p>U R is 1,000 by 10; q R is 1 by 10. Ordinary dense projection uses 5 million coordinate products for the catalog and 5,000 for a query. A reduced-space full scan uses 10,000 coordinate products. Top-k selection and any index work are additional. Shapes establish a valid multiplication, not a neighbor-preservation guarantee.</p></div></details></li>
+<li><p class="review-question">How can classic Shazam use exact token lookups while recognizing a noisy fragment that is not identical to a stored waveform?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 10</span></summary>
+<div class="answer-body"><p>The representation extracts robust tokens. Some tokens survive noise and match exactly; consistent offsets across many hits identify a recording. Exact token identity is different from raw-waveform identity.</p></div></details></li>
+<li><p class="review-question">Why does moving the fifth selected neighbor farther away leave a uniform five-neighbor mean unchanged? What changes with inverse-distance weights?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 11</span></summary>
+<div class="answer-body"><p>Uniform averaging depends only on the five targets while the selected set stays fixed. Inverse-distance weighting changes the normalized contribution of the moved point and, through normalization, those of the other points.</p></div></details></li>
 </ol>
-<details class="code answers"><summary>Reasoning for the practice questions</summary><div class="inner"><ol class="review">
-<li>There is no exact size match. B42 is nearest at √0.5 ≈ 0.71 cm; the others are at √8.5 ≈ 2.92 cm. A task-specific tolerance must determine whether that substitute is acceptable.</li>
-<li>A positive multiple of a vector points in the same direction. For unit vectors, squared Euclidean distance is 2 minus twice their dot product, so the rankings agree.</li>
-<li>The prediction is red and the red fraction is 9/11. It is a local probability estimate; the neighborhood can be unrepresentative, the metric unsuitable, or the estimate poorly calibrated.</li>
-<li>A distinct training row has itself as a zero-distance neighbor, giving its own target. A fresh query has no such guarantee; noisy targets can mislead nearby predictions.</li>
-<li>With linear selection, each level processes n references in total and there are O(log n) levels, giving O(n log n) partition work. Repeated sorting adds decreasing logarithmic factors across those levels, totaling O(n log² n) for fixed dimension. Coordinates still require Θ(nd) storage.</li>
-<li>The region bound is only 0.05, below 0.559, so it may contain an improvement. Finding I shrinks the radius to 0.25, allowing any other region with lower bound greater than 0.25 to be pruned.</li>
-<li>A point distance itself costs Θ(d); region bounds, traversal, and candidate management add work. Backtracking can explore many branches, even in a balanced tree.</li>
-<li>The threshold is 0.6/(0.04 - 0.01) = 20 queries. Totals are equal at 20; the index is strictly cheaper from 21 queries onward. At 0.05 ms per indexed query, it starts with a build cost and is slower on every query, so this model has no break-even.</li>
-<li>U R is 1,000 by 10; q R is 1 by 10. Ordinary dense projection uses 5 million coordinate products for the catalog and 5,000 for a query. A reduced-space full scan uses 10,000 coordinate products. Top-k selection and any index work are additional. Shapes establish a valid multiplication, not a neighbor-preservation guarantee.</li>
-<li>The representation extracts robust tokens. Some tokens survive noise and match exactly; consistent offsets across many hits identify a recording. Exact token identity is different from raw-waveform identity.</li>
-<li>Uniform averaging depends only on the five targets while the selected set stays fixed. Inverse-distance weighting changes the normalized contribution of the moved point and, through normalization, those of the other points.</li>
-</ol></div></details>
 
 <h2 class="act" id="references">Sources and further exploration</h2>
 <p>The <a href="https://ikoutis.github.io/cs301-labs/unit-3/slides/m23-memory-and-retrieval.html">interactive lecture</a> contains the complete slide sequence. The <a href="https://colab.research.google.com/github/ikoutis/cs301-labs/blob/main/unit-3/notebooks/meeting-23-memory-and-retrieval.ipynb">companion notebook</a> contains the classification, regression, audio, and search experiments. Numerical examples here distinguish measured experiment results, constructed arithmetic examples, and theoretical cost bounds.</p>
@@ -1259,7 +1268,7 @@ function preparePrint(){
   buildState.kdStep=7;searchState.kdQueryX=5.95;searchState.kdQueryY=4.3;searchState.kdK=1;searchState.kdSearchStep=KD23.getTrace(searchState).length-1;
   kd('kd-build','kdBuild',buildState);kd('kd-search','kdSearch',searchState);
   chart('regression-extremes-chart',regressionPlot(1,0,350)+regressionPlot(41,350,350),337,'The two extreme neighborhood sizes on the same regression data: k = 1 has training MSE 0 and validation MSE 0.139; k = 41 has training MSE 0.479 and validation MSE 0.495. Both share input-coordinate and target axes. The first follows individual noisy targets; the second smooths away the signal. Blue dots are observations, dashed curves the hidden signal, and green curves the predictions.');
-  document.querySelectorAll('details').forEach(original=>{const replacement=document.createElement('section');replacement.className='print-disclosure';replacement.innerHTML='<h3>'+E(original.querySelector('summary').textContent)+'</h3>'+original.querySelector('.inner').outerHTML;original.replaceWith(replacement);printState.details.push([original,replacement]);});
+  document.querySelectorAll('details:not(.review-answer)').forEach(original=>{const replacement=document.createElement('section');replacement.className='print-disclosure';replacement.innerHTML='<h3>'+E(original.querySelector('summary').textContent)+'</h3>'+original.querySelector('.inner').outerHTML;original.replaceWith(replacement);printState.details.push([original,replacement]);});
   document.querySelectorAll('.math-access').forEach(e=>{e.setAttribute('role','img');e.setAttribute('aria-label','Mathematical expression: '+e.dataset.spoken);});
 }
 function restorePrint(){
@@ -1310,12 +1319,58 @@ for(const event of ['input','change'])document.addEventListener(event,e=>{const 
   }
   @media (min-width:1141px) { #reader-close { display:none } }
 }
+/* Each question has its own native disclosure. */
+.review-answer { margin: 4px 0 16px; }
+.review-answer > summary {
+  display: list-item;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 8px 4px;
+  color: #174f85;
+  cursor: pointer;
+  font: 600 0.95em/1.45 var(--sans, system-ui, sans-serif);
+}
+.review-answer > summary:focus-visible { outline: 2px solid #174f85; outline-offset: 2px; }
+.review-answer > summary:hover { text-decoration: underline; }
+.review-answer .answer-hide, .review-answer .answer-print,
+.review-answer[open] .answer-show { display: none; }
+.review-answer[open] .answer-hide { display: inline; }
+.review-answer .answer-number {
+  position: absolute; width: 1px; height: 1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.review-answer > .answer-body {
+  padding: 6px 14px; border-left: 2px solid #bdcee0;
+}
+.review-answer > .answer-body > p { display: block; margin: 0 0 0.4em; }
+.review-answer > .answer-body > :last-child { margin-bottom: 0; }
+@media print {
+  .chapter-questions > li { break-inside: avoid; }
+  .review-answer { margin: 4px 0 10px; }
+  .review-answer > summary { display: block; color: inherit; padding: 0; break-after: avoid; }
+  .review-answer .answer-show, .review-answer[open] .answer-hide, .review-answer .answer-number { display: none; }
+  .review-answer .answer-print { display: inline; }
+  .review-answer::details-content { display: block; content-visibility: visible; }
+  .review-answer > .answer-body { padding: 0; border: 0; }
+}
 </style>
 <script type="application/json" id="reader-data">{"unit": "III", "current": "meeting-23.html", "readings": [["meeting-21.html", "Models, data, and validation"], ["meeting-22.html", "Neural machines"], ["meeting-23.html", "Memory, similarity, and search"], ["meeting-24.html", "Attention, Fixed and Learned"], ["meeting-25.html", "Learning together"], ["meeting-26.html", "Decision trees and attribute importance"], ["meeting-27.html", "Learning without teachers"]]}</script>
 <script>// The builder supplies the unit catalog. Keep the document usable without JS.
 (() => {
   const {unit, current, readings} = JSON.parse(document.getElementById('reader-data').textContent);
   const main = document.querySelector('main.page');
+  // Include all explanations in print and restore the reader's choices afterward.
+  let closedAnswers;
+  window.addEventListener('beforeprint', () => {
+    if (closedAnswers) return;
+    closedAnswers = [...main.querySelectorAll('details.review-answer:not([open])')];
+    closedAnswers.forEach(answer => { answer.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    closedAnswers?.forEach(answer => { answer.open = false; });
+    closedAnswers = undefined;
+  });
   const rail = document.createElement('div');
   rail.id = 'reader-rail';
   rail.className = 'reader-ui';

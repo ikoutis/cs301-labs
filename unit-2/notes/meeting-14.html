@@ -344,13 +344,24 @@ S_centered = cosine_of_columns(centered)</code></pre><p>Subtracting an array wit
 <h2 class="act" id="claims"><span class="num" data-no-math>F.</span> From an output to a supported claim</h2>
 <p>What can we conclude from the genre heatmap? We can say that, in this selected sample, two genre indicators have positive correlation. That describes the computed statistic for the movies we retained. It does not explain why the genres occur together or establish that one causes the other. Likewise, the neighbor lists give us candidate recommendations; we have not yet measured whether a particular person will enjoy those movies.</p>
 <p>When we explain a result, we can point to the values or plot and describe how they were obtained. We can then ask whether the conclusion changes when we vary the 20-rating threshold or the centering choice, or whether it rests on only a few observations. Reordering a heatmap provides another useful comparison: it can make blocks easier to see, while leaving all pairwise numbers unchanged.</p>
-<details class="code"><summary>Self-checks and worked answers</summary><div class="inner">
-<p><strong>1. A table has 100 people as rows and 8 features as columns. Which product compares people?</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><msup><mi>X</mi><mi>&#x1D5B3;</mi></msup></mrow></math>, with shape <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>100</mn><mo>&#x000D7;</mo><mn>100</mn></mrow></math>. Its entries are row dot products. The other product is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>8</mn><mo>&#x000D7;</mo><mn>8</mn></mrow></math> and compares features.</p>
-<p><strong>2. Does a large entry in a has-rated Gram matrix show that two movies received similar ratings?</strong> No. It counts people who rated both. Their star values never entered the calculation.</p>
-<p><strong>3. Can a feature have correlation zero with another feature while determining it exactly?</strong> Yes. A symmetric collection of positive and negative values of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math> has zero correlation with <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></math>. The relationship is nonlinear.</p>
-<p><strong>4. Why does the user-centered matrix fill missing values after subtraction?</strong> The mean must be computed from observed ratings. Subtracting a mean from an invented zero-star rating would create a negative opinion where none was observed.</p>
-<p><strong>5. Why is a movie's self-similarity removed in a neighbor search?</strong> A nonzero column has cosine similarity 1 with itself. The task is to find other movies.</p>
-</div></details>
+<h2 class="act" id="practice">G. Check your understanding</h2>
+<ol class="review chapter-questions">
+<li><p class="review-question">A table has 100 people as rows and 8 features as columns. Which product compares people?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 1</span></summary>
+<div class="answer-body"><p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><msup><mi>X</mi><mi>&#x1D5B3;</mi></msup></mrow></math>, with shape <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>100</mn><mo>&#x000D7;</mo><mn>100</mn></mrow></math>. Its entries are row dot products. The other product is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>8</mn><mo>&#x000D7;</mo><mn>8</mn></mrow></math> and compares features.</p></div></details></li>
+<li><p class="review-question">Does a large entry in a has-rated Gram matrix show that two movies received similar ratings?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 2</span></summary>
+<div class="answer-body"><p>No. It counts people who rated both. Their star values never entered the calculation.</p></div></details></li>
+<li><p class="review-question">Can a feature have correlation zero with another feature while determining it exactly?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 3</span></summary>
+<div class="answer-body"><p>Yes. A symmetric collection of positive and negative values of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math> has zero correlation with <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></math>. The relationship is nonlinear.</p></div></details></li>
+<li><p class="review-question">Why does the user-centered matrix fill missing values after subtraction?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 4</span></summary>
+<div class="answer-body"><p>The mean must be computed from observed ratings. Subtracting a mean from an invented zero-star rating would create a negative opinion where none was observed.</p></div></details></li>
+<li><p class="review-question">Why is a movie's self-similarity removed in a neighbor search?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 5</span></summary>
+<div class="answer-body"><p>A nonzero column has cosine similarity 1 with itself. The task is to find other movies.</p></div></details></li>
+</ol>
 <h3>Data and further reading</h3>
 <p>The calculations use the course copy of the MovieLens small dataset, distributed by the University of Minnesota GroupLens group. See the <a href="https://ikoutis.github.io/cs301-labs/unit-2/movies/README.txt">dataset description and license</a> and Harper and Konstan, <a href="https://doi.org/10.1145/2827872">The MovieLens Datasets: History and Context</a> (2015). All numeric examples labeled “toy” or “illustrative” are constructed for explanation.</p>
 <footer><span>Graphs, Tensors, and AI Computing</span><span>Exploring Data with Matrix Products</span></footer></main><script>'use strict';
@@ -368,7 +379,7 @@ function drawProjection(){
  document.getElementById('projection-chart').innerHTML=s;document.getElementById('projection-output').textContent='Angle: '+angle+'°. Original squared distance: 4. Projected squared distance: '+(4*Math.sin(t)**2).toFixed(3)+'.';
 }
 document.getElementById('projection-angle')?.addEventListener('input',drawProjection);drawProjection();
-window.preparePrint=function(){document.activeElement?.blur();document.querySelectorAll('details').forEach(x=>x.open=true);const x=document.getElementById('projection-angle');if(x){x.value=45;drawProjection();}};
+window.preparePrint=function(){document.activeElement?.blur();document.querySelectorAll('details:not(.review-answer)').forEach(x=>x.open=true);const x=document.getElementById('projection-angle');if(x){x.value=45;drawProjection();}};
 window.addEventListener('beforeprint',preparePrint);document.documentElement.dataset.ready='yes';
 </script><!-- CS301 contents -->
 <style>/* Keep all navigation outside the printed text. */
@@ -411,12 +422,58 @@ window.addEventListener('beforeprint',preparePrint);document.documentElement.dat
   }
   @media (min-width:1141px) { #reader-close { display:none } }
 }
+/* Each question has its own native disclosure. */
+.review-answer { margin: 4px 0 16px; }
+.review-answer > summary {
+  display: list-item;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 8px 4px;
+  color: #174f85;
+  cursor: pointer;
+  font: 600 0.95em/1.45 var(--sans, system-ui, sans-serif);
+}
+.review-answer > summary:focus-visible { outline: 2px solid #174f85; outline-offset: 2px; }
+.review-answer > summary:hover { text-decoration: underline; }
+.review-answer .answer-hide, .review-answer .answer-print,
+.review-answer[open] .answer-show { display: none; }
+.review-answer[open] .answer-hide { display: inline; }
+.review-answer .answer-number {
+  position: absolute; width: 1px; height: 1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.review-answer > .answer-body {
+  padding: 6px 14px; border-left: 2px solid #bdcee0;
+}
+.review-answer > .answer-body > p { display: block; margin: 0 0 0.4em; }
+.review-answer > .answer-body > :last-child { margin-bottom: 0; }
+@media print {
+  .chapter-questions > li { break-inside: avoid; }
+  .review-answer { margin: 4px 0 10px; }
+  .review-answer > summary { display: block; color: inherit; padding: 0; break-after: avoid; }
+  .review-answer .answer-show, .review-answer[open] .answer-hide, .review-answer .answer-number { display: none; }
+  .review-answer .answer-print { display: inline; }
+  .review-answer::details-content { display: block; content-visibility: visible; }
+  .review-answer > .answer-body { padding: 0; border: 0; }
+}
 </style>
 <script type="application/json" id="reader-data">{"unit": "II", "current": "meeting-14.html", "readings": [["meeting-10.html", "Data as Arrays"], ["meeting-11.html", "Neurons as Matrices"], ["meeting-12.html", "Big O and the Machine"], ["meeting-13.html", "Solving Linear Systems"], ["meeting-14.html", "Exploring Data with Matrix Products"], ["meeting-15.html", "Unit II Essentials"], ["meeting-16.html", "Dimensionality, PCA, and PageRank"], ["meeting-17.html", "Representations"], ["meeting-18.html", "Random Projections and Streaming"]]}</script>
 <script>// The builder supplies the unit catalog. Keep the document usable without JS.
 (() => {
   const {unit, current, readings} = JSON.parse(document.getElementById('reader-data').textContent);
   const main = document.querySelector('main.page');
+  // Include all explanations in print and restore the reader's choices afterward.
+  let closedAnswers;
+  window.addEventListener('beforeprint', () => {
+    if (closedAnswers) return;
+    closedAnswers = [...main.querySelectorAll('details.review-answer:not([open])')];
+    closedAnswers.forEach(answer => { answer.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    closedAnswers?.forEach(answer => { answer.open = false; });
+    closedAnswers = undefined;
+  });
   const rail = document.createElement('div');
   rail.id = 'reader-rail';
   rail.className = 'reader-ui';

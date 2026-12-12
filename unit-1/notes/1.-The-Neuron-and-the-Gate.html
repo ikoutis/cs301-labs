@@ -36,13 +36,6 @@ h3 { font-family: var(--sans); font-size: 15.5px; margin: 30px 0 8px; }
 h4.example { font-family: var(--sans); font-size: 15.5px; margin: 22px 0 6px; }
 h4.example .label { color: var(--njred); }
 .worked { margin: 0 0 22px; }
-.review-answers { margin-top: 24px; border-top: 1px solid var(--faint); }
-.review-answers summary { padding: 12px 0; color: var(--blue); font: bold 1em var(--sans); cursor: pointer; }
-.review-answers li { margin-bottom: 0.8em; }
-@media print {
-  .review-answers { break-before: page; }
-  .review-answers::details-content { display: block; content-visibility: visible; }
-}
 p { margin: 0; }
 p + p { text-indent: 1.6em; }
 .note { background: var(--paper); padding: 14px 18px; margin: 24px 0; }
@@ -383,23 +376,24 @@ for a, b, expected in [(0,0,0), (0,1,0), (1,0,0), (1,1,1)]:
 <p>For the circuit questions, record the value on each wire. For the neuron questions, keep the incoming signals, their weights, and the output in separate columns. This makes it easier to tell which part of a model accounts for a prediction.</p>
 <h3 id="s-4-1">4.1 Biological analogues</h3>
 <p>A model cell receives two binary inputs. It multiplies the first by \(2\) and the second by \(-1\), adds the results, and fires if the sum reaches \(2\). Work out the sum and the output for \((1,0)\), \((1,1)\), and \((0,1)\). Use the first two rows to explain how an incoming signal can suppress firing. Which parts of your calculation represent synaptic strength, combined input, and the firing condition?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 1</span></summary>
+<div class="answer-body"><p>The three sums are \(2\), \(1\), and \(-1\), giving outputs \(1\), \(0\), and \(0\). Turning on the second input subtracts one from the sum. In the first row the cell is exactly at its firing threshold, so that subtraction changes its output. The weights represent synaptic strengths, the weighted sum represents the combined effect of the signals, and the comparison with \(2\) decides whether the model fires.</p></div></details>
 <h3 id="s-4-2">4.2 A circuit built from NAND gates</h3>
 <p>Two wires carry \(u=\operatorname{NAND}(a,a)\) and \(v=\operatorname{NAND}(b,b)\). They feed a third gate with output \(\operatorname{NAND}(u,v)\). Trace \((a,b)=(0,1)\) through all three gates. Now reason backward from an output of \(0\). Which original inputs could have produced it? Name the function and choose one input that would distinguish it from XOR.</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 2</span></summary>
+<div class="answer-body"><p>On \((0,1)\) the wires carry \(u=1\) and \(v=0\), and the last gate outputs \(1\). For that last gate to output \(0\), both its inputs must be \(1\). A NAND with its two inputs tied together outputs \(1\) only when that input is \(0\). Thus \((0,0)\) is the only original pair giving \(0\), which identifies OR. On \((1,1)\) this circuit gives \(1\) and XOR gives \(0\).</p></div></details>
 <h3 id="s-4-3">4.3 What a truth-table test establishes</h3>
 <p>Two units both add their inputs. Unit A fires at a sum of at least \(1.5\), and unit B fires at a sum of at least \(2\). Check the four binary input pairs. What does this test establish about AND? Now allow each input to take any value between \(0\) and \(1\). Find a pair on which the units disagree, and describe the range of sums that produces a disagreement.</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 3</span></summary>
+<div class="answer-body"><p>The four sums are \(0,1,1,2\). Both units fire only on \((1,1)\), which exhausts the binary domain of AND. At \((0.8,0.8)\) the sum is \(1.6\), so A fires and B stays off. Every sum in \(1.5\leq x_1+x_2&lt;2\) separates them. Binary tests leave that entire interval unexamined.</p></div></details>
 <h3 id="s-4-4">4.4 Information omitted by the representation</h3>
 <p>Two input wires each deliver one spike. In trial A, wire 1 spikes at \(2\) milliseconds and wire 2 at \(8\). In trial B, the order is reversed. A data file records only the spike count on each wire. Write down both input vectors. Could any choice of weights and threshold tell which wire spiked first? Propose one additional binary feature and give a threshold rule that uses it to identify trial A.</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 4</span></summary>
+<div class="answer-body"><p>Both records are \((1,1)\). Any fixed weights give the same sum on both records and hence the same output. Add a feature equal to \(1\) when wire 1 spikes before wire 2 and \(0\) otherwise. Give it weight \(1\), the count features weight \(0\), and set the threshold to \(1\). This works if the recording retains enough timing information to construct the new feature.</p></div></details>
 <h3 id="s-4-5">4.5 Checking a one-bit adder</h3>
 <p>A proposed half adder uses OR for the sum bit \(s\) and AND for the carry bit \(c\). Its two output bits represent the number \(2c+s\). Before making a table, predict which input pair will expose an error. For all four pairs, compare \(2c+s\) with \(a+b\). Keep the carry gate and choose a replacement for the sum gate. Explain why the three passing rows could make the original design look convincing.</p>
-<details class="review-answers"><summary>Worked explanations</summary>
-<ol>
-<li><strong>Biological analogues.</strong> The three sums are \(2\), \(1\), and \(-1\), giving outputs \(1\), \(0\), and \(0\). Turning on the second input subtracts one from the sum. In the first row the cell is exactly at its firing threshold, so that subtraction changes its output. The weights represent synaptic strengths, the weighted sum represents the combined effect of the signals, and the comparison with \(2\) decides whether the model fires.</li>
-<li><strong>A circuit built from NAND gates.</strong> On \((0,1)\) the wires carry \(u=1\) and \(v=0\), and the last gate outputs \(1\). For that last gate to output \(0\), both its inputs must be \(1\). A NAND with its two inputs tied together outputs \(1\) only when that input is \(0\). Thus \((0,0)\) is the only original pair giving \(0\), which identifies OR. On \((1,1)\) this circuit gives \(1\) and XOR gives \(0\).</li>
-<li><strong>What a truth-table test establishes.</strong> The four sums are \(0,1,1,2\). Both units fire only on \((1,1)\), which exhausts the binary domain of AND. At \((0.8,0.8)\) the sum is \(1.6\), so A fires and B stays off. Every sum in \(1.5\leq x_1+x_2&lt;2\) separates them. Binary tests leave that entire interval unexamined.</li>
-<li><strong>Information omitted by the representation.</strong> Both records are \((1,1)\). Any fixed weights give the same sum on both records and hence the same output. Add a feature equal to \(1\) when wire 1 spikes before wire 2 and \(0\) otherwise. Give it weight \(1\), the count features weight \(0\), and set the threshold to \(1\). This works if the recording retains enough timing information to construct the new feature.</li>
-<li><strong>Checking a one-bit adder.</strong> In the order \((0,0),(0,1), (1,0),(1,1)\), the proposed outputs represent \(0,1,1,3\). The correct sums are \(0,1,1,2\). When both inputs are \(1\), the carry already accounts for both units of value, so the sum bit must be \(0\). XOR supplies the sum bit. OR agrees with XOR on every row containing at most one \(1\).</li>
-</ol>
-</details>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 5</span></summary>
+<div class="answer-body"><p>In the order \((0,0),(0,1), (1,0),(1,1)\), the proposed outputs represent \(0,1,1,3\). The correct sums are \(0,1,1,2\). When both inputs are \(1\), the carry already accounts for both units of value, so the sum bit must be \(0\). XOR supplies the sum bit. OR agrees with XOR on every row containing at most one \(1\).</p></div></details>
 <footer>
 <span>The Artificial Neuron · <a href="index.html">all readings</a></span>
 <span>The Neuron and the Gate</span>
@@ -446,12 +440,58 @@ for a, b, expected in [(0,0,0), (0,1,0), (1,0,0), (1,1,1)]:
   }
   @media (min-width:1141px) { #reader-close { display:none } }
 }
+/* Each question has its own native disclosure. */
+.review-answer { margin: 4px 0 16px; }
+.review-answer > summary {
+  display: list-item;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 8px 4px;
+  color: #174f85;
+  cursor: pointer;
+  font: 600 0.95em/1.45 var(--sans, system-ui, sans-serif);
+}
+.review-answer > summary:focus-visible { outline: 2px solid #174f85; outline-offset: 2px; }
+.review-answer > summary:hover { text-decoration: underline; }
+.review-answer .answer-hide, .review-answer .answer-print,
+.review-answer[open] .answer-show { display: none; }
+.review-answer[open] .answer-hide { display: inline; }
+.review-answer .answer-number {
+  position: absolute; width: 1px; height: 1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.review-answer > .answer-body {
+  padding: 6px 14px; border-left: 2px solid #bdcee0;
+}
+.review-answer > .answer-body > p { display: block; margin: 0 0 0.4em; }
+.review-answer > .answer-body > :last-child { margin-bottom: 0; }
+@media print {
+  .chapter-questions > li { break-inside: avoid; }
+  .review-answer { margin: 4px 0 10px; }
+  .review-answer > summary { display: block; color: inherit; padding: 0; break-after: avoid; }
+  .review-answer .answer-show, .review-answer[open] .answer-hide, .review-answer .answer-number { display: none; }
+  .review-answer .answer-print { display: inline; }
+  .review-answer::details-content { display: block; content-visibility: visible; }
+  .review-answer > .answer-body { padding: 0; border: 0; }
+}
 </style>
 <script type="application/json" id="reader-data">{"unit": "I", "current": "1.-The-Neuron-and-the-Gate.html", "readings": [["1.-The-Neuron-and-the-Gate.html", "The Neuron and the Gate"], ["2.-Putting-the-Line-Where-It-Belongs.html", "Threshold Units and Decision Boundaries"], ["3.-Confidence-Instead-of-Certainty.html", "Probabilities and the Sigmoid"], ["4.-The-Cost-of-Being-Wrong.html", "Likelihood and Cross-Entropy Loss"], ["5.-The-Neuron-Feels-Its-Way.html", "Parameter Search and the Gradient"], ["6.-Taught,-Not-Written.html", "Training with Gradient Descent"], ["7.-Deploying-the-Neuron.html", "Deploying the Neuron"], ["8.-More-Than-One-Neuron.html", "More Than One Neuron"]]}</script>
 <script>// The builder supplies the unit catalog. Keep the document usable without JS.
 (() => {
   const {unit, current, readings} = JSON.parse(document.getElementById('reader-data').textContent);
   const main = document.querySelector('main.page');
+  // Include all explanations in print and restore the reader's choices afterward.
+  let closedAnswers;
+  window.addEventListener('beforeprint', () => {
+    if (closedAnswers) return;
+    closedAnswers = [...main.querySelectorAll('details.review-answer:not([open])')];
+    closedAnswers.forEach(answer => { answer.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    closedAnswers?.forEach(answer => { answer.open = false; });
+    closedAnswers = undefined;
+  });
   const rail = document.createElement('div');
   rail.id = 'reader-rail';
   rail.className = 'reader-ui';

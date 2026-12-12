@@ -364,7 +364,32 @@ print(mean_squared_error(y_valid, predictions))</code></pre><pre class="out">204
 <p>A useful result states what was predicted, when the prediction was made, which inputs were available, how the data were split, and how the model compared with a baseline under a named error measure. Those details make a score interpretable.</p>
 
 <h2 class="act" id="review">I. Check your understanding</h2>
-<ol class="review"><li>What does <code>fit</code> receive that <code>predict</code> does not? What remains stored after fitting a mean baseline?</li><li>Why can a column in a historical file be an invalid feature for a morning forecast?</li><li>Why is fitting on January 3 and validating on January 2 unsuitable for our forecasting task?</li><li>For targets 2 and 6 and predictions 4 and 4, calculate the mean residual, MAE, and MSE. Which calculation hides the mistakes?</li><li>Why can yesterday's count beat a fitted linear model under MAE but lose under MSE?</li><li>If training error falls while validation error rises, what does that suggest about the model's capacity?</li><li>How do the hospital, duplicate-image, and gene-selection examples let inappropriate information enter an evaluation?</li><li>What changes about the test set's role if its results determine which model you select?</li></ol>
+<ol class="review chapter-questions">
+<li><p class="review-question">What does <code>fit</code> receive that <code>predict</code> does not? What remains stored after fitting a mean baseline?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 1</span></summary>
+<div class="answer-body"><p>Supervised <code>fit</code> uses the training targets along with the training inputs. A mean baseline stores the arithmetic mean of those targets. At prediction time it returns that saved number for each new row without seeing the row's answer.</p></div></details></li>
+<li><p class="review-question">Why can a column in a historical file be an invalid feature for a morning forecast?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 2</span></summary>
+<div class="answer-body"><p>Check when the value would have been available. Today's final count of registered riders is part of the day's total rentals. By morning only yesterday's final count is known. Giving the model today's count during evaluation would let it use part of the answer to make its forecast.</p></div></details></li>
+<li><p class="review-question">Why is fitting on January 3 and validating on January 2 unsuitable for our forecasting task?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 3</span></summary>
+<div class="answer-body"><p>The January 3 outcomes would have been unknown when issuing a January 2 forecast. Train on earlier dates and evaluate on later dates so the information available during evaluation matches the forecast schedule.</p></div></details></li>
+<li><p class="review-question">For targets 2 and 6 and predictions 4 and 4, calculate the mean residual, MAE, and MSE. Which calculation hides the mistakes?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 4</span></summary>
+<div class="answer-body"><p>Target minus prediction gives residuals −2 and +2. Their signed mean is zero because they cancel. Their mean absolute value is 2 and their mean square is 4. Both of those measures retain the size of the misses.</p></div></details></li>
+<li><p class="review-question">Why can yesterday's count beat a fitted linear model under MAE but lose under MSE?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 5</span></summary>
+<div class="answer-body"><p>MAE averages the sizes of misses. Squaring gives especially large misses greater influence. Yesterday's count can have a lower average absolute miss while a few large misses raise its MSE above the linear model's.</p></div></details></li>
+<li><p class="review-question">If training error falls while validation error rises, what does that suggest about the model's capacity?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 6</span></summary>
+<div class="answer-body"><p>The model is fitting the training sample more closely while predicting the reserved examples less accurately. Compare checkpoints or capacities on the same validation rows. That pattern is evidence that added flexibility is fitting details specific to training.</p></div></details></li>
+<li><p class="review-question">How do the hospital, duplicate-image, and gene-selection examples let inappropriate information enter an evaluation?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 7</span></summary>
+<div class="answer-body"><p>Some hospital codes become available after the intended prediction time. Near-duplicate images on both sides of a split let a model recognize an example it has effectively seen. Selecting genes using all labels lets test outcomes influence feature selection before the split. Each evaluation exposes information that a genuinely new prediction would lack.</p></div></details></li>
+<li><p class="review-question">What changes about the test set's role if its results determine which model you select?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 8</span></summary>
+<div class="answer-body"><p>Choosing a model using those results makes the test set part of model selection. Freeze the choice, then evaluate it on fresh observations excluded from fitting and selection to obtain an independent final score.</p></div></details></li>
+</ol>
 
 <section class="sources-block"><h2 class="act" id="sources">Sources and data</h2>
 <p>The bike example uses the UCI <a href="https://doi.org/10.24432/C5W894">Bike Sharing dataset</a>, Hadi Fanaee-T, distributed under CC BY 4.0. It contains 731 daily records from 2011–2012; adding yesterday's count leaves 730 usable rows. The constant example and polynomial experiment are synthetic. Their figures and the rental comparisons use the meeting's numerical data.</p>
@@ -444,9 +469,9 @@ function render(){constant();forecast();polynomial();selection();}
 let printState;
 function preparePrint(){
  if(printState)return;
- printState={c:$('constant').value,f:$('forecast').value,d:$('degree').value,details:[...document.querySelectorAll('details')].map(e=>e.open)};
+ printState={c:$('constant').value,f:$('forecast').value,d:$('degree').value,details:[...document.querySelectorAll('details:not(.review-answer)')].map(e=>e.open)};
  $('constant').value='5';$('forecast').value='yesterday';$('degree').value='3';
- document.querySelectorAll('details').forEach(e=>e.open=true);render();
+ document.querySelectorAll('details:not(.review-answer)').forEach(e=>e.open=true);render();
  document.querySelectorAll('.math-access').forEach(e=>{e.setAttribute('role','img');e.setAttribute('aria-label','Mathematical expression: '+e.dataset.spoken);});
  // Include a contrasting high-capacity fit in the printed notes.
  const extra=document.createElement('figure');extra.setAttribute('role','group');extra.className='demo print-only';extra.id='poly-print';
@@ -457,7 +482,7 @@ function preparePrint(){
  plot('poly-print-chart',{title:'Degree 13: a closer training fit',xmin:-1,xmax:1,...polynomialRange(m),xticks:[-1,-.5,0,.5,1].map(x=>[x,''+x]),xlabel:'Input x',ylabel:'Target / prediction',legend:[['Training',BLUE],['Validation',ORANGE],['Fitted curve',INK]],series:[{type:'line',color:INK,points:t.grid.map((x,i)=>[x,m.curve[i]])},{type:'cross',color:ORANGE,points:t.xv.map((x,i)=>[x,t.yv[i]])},{type:'dot',color:BLUE,points:t.x.map((x,i)=>[x,t.y[i]])}]});
 }
 window.addEventListener('beforeprint',preparePrint);
-window.addEventListener('afterprint',()=>{if(!printState)return;$('constant').value=printState.c;$('forecast').value=printState.f;$('degree').value=printState.d;document.querySelectorAll('details').forEach((e,i)=>e.open=printState.details[i]);document.querySelectorAll('.math-access').forEach(e=>{e.removeAttribute('role');e.removeAttribute('aria-label');e.querySelector('math').removeAttribute('aria-hidden');});$('poly-print')?.remove();printState=null;render();});
+window.addEventListener('afterprint',()=>{if(!printState)return;$('constant').value=printState.c;$('forecast').value=printState.f;$('degree').value=printState.d;document.querySelectorAll('details:not(.review-answer)').forEach((e,i)=>e.open=printState.details[i]);document.querySelectorAll('.math-access').forEach(e=>{e.removeAttribute('role');e.removeAttribute('aria-label');e.querySelector('math').removeAttribute('aria-hidden');});$('poly-print')?.remove();printState=null;render();});
 $('constant').addEventListener('input',constant);$('forecast').addEventListener('change',forecast);$('degree').addEventListener('change',polynomial);
 render();document.documentElement.dataset.ready='yes';
 </script><!-- CS301 contents -->
@@ -501,12 +526,58 @@ render();document.documentElement.dataset.ready='yes';
   }
   @media (min-width:1141px) { #reader-close { display:none } }
 }
+/* Each question has its own native disclosure. */
+.review-answer { margin: 4px 0 16px; }
+.review-answer > summary {
+  display: list-item;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 8px 4px;
+  color: #174f85;
+  cursor: pointer;
+  font: 600 0.95em/1.45 var(--sans, system-ui, sans-serif);
+}
+.review-answer > summary:focus-visible { outline: 2px solid #174f85; outline-offset: 2px; }
+.review-answer > summary:hover { text-decoration: underline; }
+.review-answer .answer-hide, .review-answer .answer-print,
+.review-answer[open] .answer-show { display: none; }
+.review-answer[open] .answer-hide { display: inline; }
+.review-answer .answer-number {
+  position: absolute; width: 1px; height: 1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.review-answer > .answer-body {
+  padding: 6px 14px; border-left: 2px solid #bdcee0;
+}
+.review-answer > .answer-body > p { display: block; margin: 0 0 0.4em; }
+.review-answer > .answer-body > :last-child { margin-bottom: 0; }
+@media print {
+  .chapter-questions > li { break-inside: avoid; }
+  .review-answer { margin: 4px 0 10px; }
+  .review-answer > summary { display: block; color: inherit; padding: 0; break-after: avoid; }
+  .review-answer .answer-show, .review-answer[open] .answer-hide, .review-answer .answer-number { display: none; }
+  .review-answer .answer-print { display: inline; }
+  .review-answer::details-content { display: block; content-visibility: visible; }
+  .review-answer > .answer-body { padding: 0; border: 0; }
+}
 </style>
 <script type="application/json" id="reader-data">{"unit": "III", "current": "meeting-21.html", "readings": [["meeting-21.html", "Models, data, and validation"], ["meeting-22.html", "Neural machines"], ["meeting-23.html", "Memory, similarity, and search"], ["meeting-24.html", "Attention, Fixed and Learned"], ["meeting-25.html", "Learning together"], ["meeting-26.html", "Decision trees and attribute importance"], ["meeting-27.html", "Learning without teachers"]]}</script>
 <script>// The builder supplies the unit catalog. Keep the document usable without JS.
 (() => {
   const {unit, current, readings} = JSON.parse(document.getElementById('reader-data').textContent);
   const main = document.querySelector('main.page');
+  // Include all explanations in print and restore the reader's choices afterward.
+  let closedAnswers;
+  window.addEventListener('beforeprint', () => {
+    if (closedAnswers) return;
+    closedAnswers = [...main.querySelectorAll('details.review-answer:not([open])')];
+    closedAnswers.forEach(answer => { answer.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    closedAnswers?.forEach(answer => { answer.open = false; });
+    closedAnswers = undefined;
+  });
   const rail = document.createElement('div');
   rail.id = 'reader-rail';
   rail.className = 'reader-ui';

@@ -246,7 +246,7 @@ table.tt th { background:#f0f4f8; }
 <p>The things we study do not begin as arrays on a computer. A photograph records a scene; a network records relationships; genetic measurements describe selected features of people. How do we turn these into objects we can calculate with, and what becomes visible when we change the representation? An image will let us follow this process from pixel colors to a graph and then to a system of equations.</p>
 <p>Consider a plot in which each point represents a person and the two coordinates come from genetic measurements. The points resemble a map of Europe, although geographic coordinates were not inputs to the PCA calculation. Understanding this result requires several distinctions: the person and their measurements, the measurements and their numerical encoding, and the full collection of features and its two-dimensional summary. We will return to this example after developing the same ideas with images and graphs.</p>
 
-<aside class="links"><p class="lead">Read and explore.</p><p>The figures below are interactive. Change a setting, predict its effect, and compare the result with the explanation. Reset restores the stated example. The <a href="https://ikoutis.github.io/cs301-labs/unit-2/slides/m17-representations.html" data-deck-link>slide deck</a> presents the same demonstrations. <a href="https://colab.research.google.com/github/ikoutis/cs301-labs/blob/main/unit-2/assignments/image-segmentation.ipynb">Assignment 3</a> develops the image and graph computations. The PDF preserves representative figure states and includes the expanded mathematical explanations.</p></aside>
+<aside class="links"><p class="lead">Read and explore.</p><p>The figures below are interactive. Change a setting, predict its effect, and compare the result with the explanation. Reset restores the stated example. The <a href="../../../slides/unit-2/meeting-17/m17-representations.html" data-deck-link>slide deck</a> presents the same demonstrations. <a href="https://colab.research.google.com/github/ikoutis/cs301-labs/blob/main/unit-2/assignments/image-segmentation.ipynb">Assignment 3</a> develops the image and graph computations. The PDF preserves representative figure states and includes the expanded mathematical explanations.</p></aside>
 
 <h2 class="act" id="main">The main points</h2>
 <ol class="ideas">
@@ -417,6 +417,19 @@ positions = nx.spectral_layout(G, weight="weight")</code></pre><p><code>W</code>
 <tr><td>Genotype counts → PCA scores</td><td>Display leading patterns of variation among people.</td><td>Two coordinates omit most measured variation.</td></tr>
 </tbody></table>
 <p>In the image example, we began by asking whether a pixel belonged to foreground or background. Representing pixels as nodes let us ask which seed a walk would reach first, and the linear system supplied those probabilities. For the tangled graph, new drawing coordinates exposed a pattern in the same connections. In the genetic example, two scores gave each person a position in a plot that we could compare with geography. Each calculation became understandable by following what its entries represented at every step.</p>
+
+<h2 class="act" id="practice">G. Check your understanding</h2>
+<ol class="review chapter-questions">
+<li><p class="review-question">A query has vector (1, 0). Its candidates are A = (10, 0) and B = (1, 1). Predict which candidate is closer by Euclidean distance and which has greater cosine similarity. Compute both comparisons. Which would you use if multiplying a vector by a positive constant should preserve its meaning?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 1</span></summary>
+<div class="answer-body"><p>The distances are 9 to A and 1 to B. The cosine scores are 1 for A and 1/√2 for B. Cosine treats the direction shared by A and the query as a perfect match. Normalizing length is appropriate under the stated assumption about positive rescaling.</p></div></details></li>
+<li><p class="review-question">An unlabeled pixel has two neighbors, a red seed joined by an edge of weight 3 and a blue seed joined by an edge of weight 1. A walk stops at the first seed it reaches. Find the probability of red. What happens if both weights are multiplied by ten? How would the calculation change if one neighbor were also unlabeled?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 2</span></summary>
+<div class="answer-body"><p>Both destinations are seeds, so the red probability is 3/(3 + 1) = 0.75. Multiplying both weights by ten preserves the transition probabilities. With an unlabeled neighbor, a walk may continue beyond the first step. Its first-arrival probability enters the weighted average and must be solved together with the other unknown pixel probabilities.</p></div></details></li>
+<li><p class="review-question">Three nodes have a spectral coordinate of −1, 0, and 1. Another run returns 1, 0, and −1 for the same nodes. Compare all three pairwise distances in the two plots. Does the sign reversal establish that the graph or its grouping changed? What can you compare across runs?</p>
+<details class="review-answer"><summary><span class="answer-show">Reveal explanation</span><span class="answer-hide">Hide explanation</span><span class="answer-print">Worked explanation</span><span class="answer-number"> for question 3</span></summary>
+<div class="answer-body"><p>In both plots the first and second nodes are one unit apart, the second and third are one apart, and the two endpoints are two apart. Reversing an eigenvector's sign reflects the plot while preserving these relationships. Compare relative positions and distances, or align the axes before comparing their signed coordinates.</p></div></details></li>
+</ol>
 
 <section class="sources-block"><h2 class="act" id="sources">Sources and data</h2>
 <ol class="references">
@@ -1122,7 +1135,7 @@ document.documentElement.dataset.ready='yes';
 // Printing uses readable representative states, independent of the last interaction.
 function prepareNotesPrint(){stopNoteWalk();for(const item of noteDemos){Object.assign(item.st,noteInitial(item.d,item.initialStep));if(['untangle','communities'].includes(item.d.id)){item.st.layout=100;item.st.cluster=item.d.id==='communities';}if(item.d.id==='walk')item.st.samples=sampleWalks(item.st.walkbeta);drawNote(item);
  if(['untangle','communities'].includes(item.d.id)){const g=item.st.g,isRing=item.d.id==='untangle',graph=isRing?DATA.ring:DATA.communities[0],random=isRing?DATA.ring.random:DATA.graphRandom;g.clearRect(0,0,720,560);heading(g,'The same graph before and after changing coordinates');plotGraph(g,graph,random,0,null,[18,115,325,310]);plotGraph(g,graph,random,1,isRing?null:graph.labels,[377,115,325,310]);txt(g,'Random coordinates',180,85,24,C.ink,650,'center');txt(g,'Laplacian coordinates',540,85,24,C.purple,650,'center');bottom(g,isRing?'40 nodes and 40 edges in both drawings.':'54 nodes; the same edges in both drawings.',isRing?'Only the drawing coordinates change.':'The three-cluster coloring uses k = 3 supplied.');}
- }document.querySelectorAll('details').forEach(el=>el.open=true);}
+ }document.querySelectorAll('details:not(.review-answer)').forEach(el=>el.open=true);}
 window.addEventListener('beforeprint',prepareNotesPrint);
 window.Notes17={demos:noteDemos,draw:drawNote,preparePrint:prepareNotesPrint,stopWalk:stopNoteWalk,solveHitting,sampleWalks,gridEdges,DATA};
 </script><!-- CS301 contents -->
@@ -1166,12 +1179,58 @@ window.Notes17={demos:noteDemos,draw:drawNote,preparePrint:prepareNotesPrint,sto
   }
   @media (min-width:1141px) { #reader-close { display:none } }
 }
+/* Each question has its own native disclosure. */
+.review-answer { margin: 4px 0 16px; }
+.review-answer > summary {
+  display: list-item;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 8px 4px;
+  color: #174f85;
+  cursor: pointer;
+  font: 600 0.95em/1.45 var(--sans, system-ui, sans-serif);
+}
+.review-answer > summary:focus-visible { outline: 2px solid #174f85; outline-offset: 2px; }
+.review-answer > summary:hover { text-decoration: underline; }
+.review-answer .answer-hide, .review-answer .answer-print,
+.review-answer[open] .answer-show { display: none; }
+.review-answer[open] .answer-hide { display: inline; }
+.review-answer .answer-number {
+  position: absolute; width: 1px; height: 1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.review-answer > .answer-body {
+  padding: 6px 14px; border-left: 2px solid #bdcee0;
+}
+.review-answer > .answer-body > p { display: block; margin: 0 0 0.4em; }
+.review-answer > .answer-body > :last-child { margin-bottom: 0; }
+@media print {
+  .chapter-questions > li { break-inside: avoid; }
+  .review-answer { margin: 4px 0 10px; }
+  .review-answer > summary { display: block; color: inherit; padding: 0; break-after: avoid; }
+  .review-answer .answer-show, .review-answer[open] .answer-hide, .review-answer .answer-number { display: none; }
+  .review-answer .answer-print { display: inline; }
+  .review-answer::details-content { display: block; content-visibility: visible; }
+  .review-answer > .answer-body { padding: 0; border: 0; }
+}
 </style>
 <script type="application/json" id="reader-data">{"unit": "II", "current": "meeting-17.html", "readings": [["meeting-10.html", "Data as Arrays"], ["meeting-11.html", "Neurons as Matrices"], ["meeting-12.html", "Big O and the Machine"], ["meeting-13.html", "Solving Linear Systems"], ["meeting-14.html", "Exploring Data with Matrix Products"], ["meeting-15.html", "Unit II Essentials"], ["meeting-16.html", "Dimensionality, PCA, and PageRank"], ["meeting-17.html", "Representations"], ["meeting-18.html", "Random Projections and Streaming"]]}</script>
 <script>// The builder supplies the unit catalog. Keep the document usable without JS.
 (() => {
   const {unit, current, readings} = JSON.parse(document.getElementById('reader-data').textContent);
   const main = document.querySelector('main.page');
+  // Include all explanations in print and restore the reader's choices afterward.
+  let closedAnswers;
+  window.addEventListener('beforeprint', () => {
+    if (closedAnswers) return;
+    closedAnswers = [...main.querySelectorAll('details.review-answer:not([open])')];
+    closedAnswers.forEach(answer => { answer.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    closedAnswers?.forEach(answer => { answer.open = false; });
+    closedAnswers = undefined;
+  });
   const rail = document.createElement('div');
   rail.id = 'reader-rail';
   rail.className = 'reader-ui';
